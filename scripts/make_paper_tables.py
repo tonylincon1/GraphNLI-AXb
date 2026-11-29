@@ -560,11 +560,25 @@ LEXICON_SOURCES = [
 ]
 
 
+# Base-size encoders from experiment 0011 ([CLS] and COVER only). No base encoder was trained for English
+# monolingual, so the BERTimbau-base rows have only the Portuguese half.
+_B = lambda name, v: ([f"{E11}/{name}"], v)
+BASE_ROWS = [
+    ("\\cls{}", None, _B("inferbr_pt_ablation", "pair_cls")),
+    ("\\model{}", None, _B("inferbr_pt_ablation", "coverage_pl_v1")),
+    ("\\cls{}", _B("xling_pt_to_en_ablation", "pair_cls"), _B("xling_en_to_pt_ablation", "pair_cls")),
+    ("\\model{}", _B("xling_pt_to_en_ablation", "coverage_pl_v1"),
+     _B("xling_en_to_pt_ablation", "coverage_pl_v1")),
+]
+
+
 def write_combined() -> None:
     main_systems = [MAIN_SYSTEMS[0], *MAIN_SYSTEMS[1:]]  # [CLS] first: reference of the daggers
     (OUT / "main.tex").write_text(combined_main([
         ("Monolingual: RoBERTa-large on SICK (EN) / Albertina-900M on InferBR (PT)", rows_for("mono", main_systems)),
         ("Cross-lingual, XLM-R-large: trained on InferBR (EN tests) / on SICK (PT tests)", rows_for("xl", main_systems)),
+        ("Base-size encoders: BERTimbau-base on InferBR (PT)", BASE_ROWS[:2]),
+        ("Base-size encoders, cross-lingual: XLM-R-base", BASE_ROWS[2:]),
     ]), encoding="utf-8")
     abl = [a for a in ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
     cls = [a for a in ABLATIONS if a[0] == "pair_cls"]

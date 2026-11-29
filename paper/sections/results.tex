@@ -15,7 +15,8 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
   \input{tables/main}
   \caption{Main results: MCC of \E{} \emph{vs.} $\neg$\E{} ($\times100$), mean and seed standard deviation
   over 10 seeds; best per group in bold. Each half of a row comes from the model trained for that half;
-  cross-lingual rows are zero-shot transfer. $^{\dagger}$Paired Wilcoxon $p<0.05$ against \cls{}.
+  cross-lingual rows are zero-shot transfer. The base-size encoders (no English monolingual run) are
+  given for comparison. $^{\dagger}$Paired Wilcoxon $p<0.05$ against \cls{}.
   \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running.}}
   \label{tab:main}
 \end{table*}
@@ -47,6 +48,12 @@ on every Portuguese test set, and \model{} is above all three by 6.4 to 15.3 poi
 In the opposite direction, trained on InferBR and tested in English, the gains are smaller than in
 the monolingual setting: \model{} ties \cls{} on SICK, improves ConjNLI (+3.4, $p<0.05$), AX-b (+2.0) and
 FraCaS (+0.9, both not significant), and again loses on Breaking NLI ($-6.0$, $p<0.05$).
+
+With base-size encoders the gains of \model{} are larger. On BERTimbau-base it improves ASSIN (+3.3),
+ASSIN~2 (+4.6) and SICK-BR (+5.3), all with $p<0.05$, so that it reaches Albertina-900M \cls{} on ASSIN~2
+and SICK-BR. With XLM-R-base, transfer from Portuguese to English improves SICK (+4.8) and ConjNLI (+6.3,
+both $p<0.05$), and transfer to Portuguese is tied with \cls{} on all four sets instead of losing on two.
+The structured branch thus helps most when the encoder is weaker.
 
 \subsection{Ablation}
 \label{sec:ablation-results}
