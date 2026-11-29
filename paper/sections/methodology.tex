@@ -58,7 +58,7 @@ token). The baseline classifier is
   \label{eq:cls}
 \end{equation}
 \model{} is encoder-agnostic; we use RoBERTa~\citep{liu2019roberta} for English,
-Albertina~\citep{rodrigues2023albertina} and BERTimbau~\citep{souza2020bertimbau} for Portuguese and XLM-R~\citep{conneau2020unsupervised} for the
+Albertina~\citep{rodrigues2023albertina,santos2024fostering} for Portuguese and XLM-R~\citep{conneau2020unsupervised} for the
 cross-lingual setting (\cref{sec:protocol}).
 
 \subsubsection{Token graph}
@@ -262,14 +262,14 @@ text their lexical evidence reduces to word identity.
 \label{sec:data}
 
 We evaluate three settings (\cref{fig:design,tab:data}), each with a large encoder, used for all
-systems, and a base-size encoder, used for \cls{} and \model{} only, to see how the effect depends on
-encoder size. \emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick}, tested on
+systems, and a base-size encoder, used for the main comparison (\cls{}, \model{} and the knowledge-graph
+baselines, without ablations), to see how the effect depends on encoder size. \emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick}, tested on
 the SICK test set, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue}, which annotates pairs
 with linguistic phenomena (lexical semantics, predicate--argument structure, logic, knowledge), and on
 three challenge sets described below.
 
 \emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina}, a DeBERTa-v2 encoder pretrained on
-Brazilian Portuguese, and BERTimbau-base~\citep{souza2020bertimbau}, trained on InferBR~\citep{bencke2024inferbr}, tested on the InferBR test set and, out of distribution, on the ASSIN
+Brazilian Portuguese, and Albertina PT-BR 100M~\citep{santos2024fostering}, a DeBERTa-v1 base encoder, trained on InferBR~\citep{bencke2024inferbr}, tested on the InferBR test set and, out of distribution, on the ASSIN
 \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr} test sets.
 
 \emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or on InferBR and tested on
@@ -326,7 +326,7 @@ improvement.
 
 The large encoders (355M parameters for RoBERTa-large, 560M for XLM-R-large and 900M for Albertina)
 use a learning rate of $10^{-5}$ with 6\% warm-up, since large encoders are unstable at larger rates on
-small datasets \citep{mosbach2021stability}; the base-size encoders (110M to 280M) use $2\times10^{-5}$
+small datasets \citep{mosbach2021stability}; the base-size encoders (100M to 280M) use $2\times10^{-5}$
 without gradient accumulation. The effective batch of 32 is reached by
 gradient accumulation: two micro-batches of 16 for RoBERTa-large and four of 8 for Albertina and XLM-R-large.
 To fit the latter two in 12\,GB of GPU memory, they are trained with 8-bit AdamW optimizer

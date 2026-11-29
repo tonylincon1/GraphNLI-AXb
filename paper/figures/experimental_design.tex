@@ -46,7 +46,7 @@
 \node[setting, anchor=north west] (en) at (0,\ptop-1.2) {%
   \textbf{English}\\ encoders: RoBERTa-large, -base\\ train / dev: SICK\\ lexicon: WordNet, Wiktionary\textsubscript{EN}};
 \node[setting, anchor=north west] (pt) at ($(en.south west)+(0,-0.22)$) {%
-  \textbf{Portuguese}\\ encoders: Albertina-900M,\\ \phantom{encoders: }BERTimbau-base\\ train / dev: InferBR\\ lexicon: PT-LKB, Wiktionary\textsubscript{PT}};
+  \textbf{Portuguese}\\ encoders: Albertina-900M, -100M\\ train / dev: InferBR\\ lexicon: PT-LKB, Wiktionary\textsubscript{PT}};
 \node[setting, anchor=north west] (xl) at ($(pt.south west)+(0,-0.22)$) {%
   \textbf{Cross-lingual} (two directions)\\ encoders: XLM-R-large, -base\\ train / dev: SICK \emph{or} InferBR\\ lexicon: union of EN and PT};
 
@@ -63,12 +63,12 @@
 \node[card=symb, text width=3.3cm, anchor=north west, ] (sys3) at ($(sys2.south west)+(0,-0.22)$) {%
   \textbf{Knowledge-graph baselines}\\ K-BERT, KGAnet, KGNLI\\ (rules + English WordNet)};
 \node[font=\tiny, text=black!60, text width=3.4cm, align=left, anchor=north west]
-  at ($(sys3.south west)+(0,-0.12)$) {Large encoders: all systems. Base-size\\ encoders: \cls{} and \model{} only.\\ Hyperparameters fixed per setting,\\ shared by all systems; no tuning.};
+  at ($(sys3.south west)+(0,-0.12)$) {Large encoders: all systems. Base-size\\ encoders: no ablations.\\ Hyperparameters fixed per setting,\\ shared by all systems; no tuning.};
 
 % runs counter between (b) and (c)
 \node[font=\small, align=center] (runs) at (9.05,3.15) {$\times$\\[-1pt]{\scriptsize 10 seeds}\\[-1pt]{\tiny 1001--1010}};
 \draw[flow] (8.35,3.15) -- (runs.west);
-\node[font=\tiny, text=black!60, align=center, anchor=north] at (9.05,2.45) {560 runs\\ paired\\ by seed};
+\node[font=\tiny, text=black!60, align=center, anchor=north] at (9.05,2.45) {680 runs\\ paired\\ by seed};
 
 % =====================================================================
 % (c) One training run

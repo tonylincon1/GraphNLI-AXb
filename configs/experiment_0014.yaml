@@ -216,6 +216,26 @@ language_blocks:
     - {name: assin_test, dataset: manifest, path: data/raw/portuguese/assin_test.jsonl, split: test}
     - *sick_br
 
+  # base-size encoders (pipelines at the end of the file)
+  en_base_training: &en_base_training
+    <<: *en_training
+    lr: 0.00002
+    grad_accum_steps: 1
+  en_base_training_kbert: &en_base_training_kbert
+    <<: *en_training_kbert
+    lr: 0.00002
+    grad_accum_steps: 1
+  pt_base_training: &pt_base_training
+    <<: *pt_training
+    lr: 0.00002
+    warmup_ratio: 0.06
+    max_len: 96          # Albertina tokenizer, as the 900M model
+    eval_max_len: 128
+  pt_base_training_kbert: &pt_base_training_kbert
+    <<: *pt_training_kbert
+    lr: 0.00002
+    warmup_ratio: 0.06
+
 pipelines:
   # ---------------------------------------------------------------- Portuguese, Albertina 900M
   # Estimated ~2 h per run on the RTX 3060 (17 min/epoch + evaluation); needs >= 10.5 GB free.
@@ -502,10 +522,11 @@ pipelines:
     test: *xling_test
     save_explanations: false
 
-  # ---------------------------------------------------------------- Base-size encoder, English
-  # roberta-base, [CLS] and COVER only: the English counterpart of the base-size rows of 0011
-  # (BERTimbau-base, XLM-R-base). Learning rate 2e-5 as those base encoders (XLM-R-base: 2e-5, 6% warm-up);
-  # a base model fits a full batch of 32 without accumulation.
+  # ---------------------------------------------------------------- Base-size encoders
+  # [CLS], COVER and the three graph baselines with one base-size encoder per monolingual setting:
+  # roberta-base (EN) and Albertina 100M PT-BR (PT, DeBERTa-v1 base). The cross-lingual base rows are
+  # XLM-R-base from experiment 0011. Learning rate 2e-5 with 6% warm-up, as XLM-R-base in 0011;
+  # base models fit a full batch of 32 without accumulation, in fp32 AdamW.
   sick_en_base:
     enabled: true
     est_minutes_per_run: 10
@@ -513,11 +534,60 @@ pipelines:
     batch_size: 32
     model_names: [FacebookAI/roberta-base]
     variants: [pair_cls, coverage_pl_v1]
-    training:
-      <<: *en_training
-      lr: 0.00002
-      grad_accum_steps: 1
+    training: *en_base_training
     train: {dataset: sick, split: train}
     validation: {dataset: sick, split: dev}
     test: *en_test
+    save_explanations: false
+
+  sick_en_base_graph_baselines:   # as 0011 sick_en_graph_baselines (KGAnet, KGNLI at max_len 64)
+    enabled: true
+    est_minutes_per_run: 12
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: *graph_baselines_en_short
+    training: *en_base_training
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false
+
+  sick_en_base_kbert:             # as 0011 sick_en_kbert (160-token window)
+    enabled: true
+    est_minutes_per_run: 20
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: [kbert_injection]
+    training: *en_base_training_kbert
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false
+
+  inferbr_pt_base:
+    enabled: true
+    est_minutes_per_run: 20
+    device: cuda
+    batch_size: 32
+    model_names: [PORTULAN/albertina-100m-portuguese-ptbr-encoder]
+    variants: [pair_cls, coverage_pl_v1]
+    training: *pt_base_training
+    train: *pt_train
+    validation: *pt_validation
+    test: *pt_test
+    save_explanations: false
+
+  inferbr_pt_base_graph_baselines:
+    enabled: true
+    est_minutes_per_run: 30
+    device: cuda
+    batch_size: 32
+    model_names: [PORTULAN/albertina-100m-portuguese-ptbr-encoder]
+    variants: *graph_baselines
+    training: *pt_base_training_kbert
+    train: *pt_train
+    validation: *pt_validation
+    test: *pt_test
     save_explanations: false
