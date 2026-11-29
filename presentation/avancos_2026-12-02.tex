@@ -87,8 +87,8 @@ Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \que
 \end{tabular}}\\[8pt]
 \raggedright\footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Previsão: máquina A (baselines e léxicos XL) $\sim$3/12; máquina B (baselines PT) $\sim$5/12.
-\item A máquina B ainda roda 27 runs de ConceptNet no português, que saiu do artigo: cancelar adianta a B em $\sim$3 dias.
+\item Previsão: máquina A (baselines e léxicos XL) $\sim$3/12; máquina B (baselines PT) $\sim$3/12.
+\item Runs de ConceptNet no português cancelados; a seed que divergiu (só Wiktionary, 1010) está rodando de novo.
 \end{itemize}
 \end{frame}
 
@@ -151,7 +151,7 @@ Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \que
 \item \textbf{Inglês:} o ganho vem da \textbf{cobertura} e da regra lógica; léxico e grafo importam pouco.
 \item \textbf{Português (Albertina):} o \model{} ganha do [CLS] no ASSIN\,2 e no SICK-BR, mas \textbf{nenhum componente sozinho} explica o ganho.
 \item \textbf{O conflito nunca ajuda} e, no PT$\to$EN, atrapalha o Breaking NLI.
-\item \textbf{Transferência:} é o ponto fraco do \model{}, mas os baselines de grafo transferem muito pior.
+\item \textbf{Transferência entre línguas é o ponto mais fraco:} PT$\to$EN ainda ganha no ConjNLI, mas EN$\to$PT perde no InferBR e no ASSIN. Mesmo assim, o \model{} transfere muito melhor que os baselines de grafo.
 \end{enumerate}
 \end{frame}
 
@@ -160,7 +160,7 @@ Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \que
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item Terminar o 0014: baselines de grafo (PT e XL) e léxicos XL.
-\item Decidir: cancelar os runs de ConceptNet no português? Rodar de novo a seed que divergiu?
+\item Conferir se a seed 1010 do só Wiktionary converge no novo treino.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
