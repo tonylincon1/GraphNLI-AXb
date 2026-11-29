@@ -56,12 +56,13 @@
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
 \begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 274 de 380 runs prontos (215 na última reunião).
+\item \textbf{Experimento 0014:} 375 de 480 runs prontos, contando os novos encoders base (215 de 380 na última reunião).
   \begin{itemize}\small
   \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
   \item Ablação \textbf{PT$\to$EN} completa.
   \item Léxicos do português (só PT-LKB / só Wiktionary): 19 de 20; falta repetir a seed que divergiu.
   \item Primeiros \textbf{baselines de grafo} com XLM-R-large (EN$\to$PT).
+  \item \textbf{Encoders base} em todos os cenários: RoBERTa-base, Albertina-100M e XLM-R-base (do 0011), com [CLS], \model{} e baselines de grafo.
   \end{itemize}
 \item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders grandes.
 \end{enumerate}
@@ -74,20 +75,25 @@
 \toprule
 Bloco & Encoder & Treino & O que compara & Runs & Status \\
 \midrule
-Ablação de léxicos & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
+Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
 Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \running{} (19) \\
 Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \queued{} \\
 \midrule
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
-Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (25) \\
+Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (26) \\
 Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
+\midrule
+Encoder base EN & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+Encoder base PT & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
 \bottomrule
 \end{tabular}}\\[8pt]
 \raggedright\footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Previsão (pelo ritmo atual, $\sim$1\,h por run na A e $\sim$2,4\,h na B): máquina A $\sim$3/12 (35 baselines + 40 léxicos XL); máquina B $\sim$2/12 (1 seed + 30 baselines PT).
+\item Máquina A ($\sim$1\,h por run): 34 baselines XL + 40 léxicos XL, previsão $\sim$3/12.
+\item Máquina B: 1 seed + 30 baselines PT ($\sim$2,4\,h por run, até $\sim$2/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$4/12.
 \end{itemize}
 \end{frame}
 
@@ -158,7 +164,7 @@ Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \que
 \begin{frame}{Próximos passos}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Terminar o 0014: baselines de grafo (PT e XL) e léxicos XL.
+\item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e encoders base (RoBERTa-base e Albertina-100M).
 \item Conferir se a seed 1010 do só Wiktionary converge no novo treino.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável.
 \item Cortar o artigo para 8 páginas.
