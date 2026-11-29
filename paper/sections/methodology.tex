@@ -264,7 +264,7 @@ checkpointing to fit a 12\,GB GPU, for every system of their setting. Training i
 The main metric is the MCC of the binary decision \E{} \emph{vs.} $\neg$\E{}. It is the only metric
 defined for all test sets (AX-b, ASSIN and ASSIN~2 are binary; MCC is the official AX-b metric), and it
 is needed for Breaking NLI, whose contradictions SICK-trained models label as neutral, following the SICK
-convention. For SICK and InferBR we also report three-way macro-F1. Every system is trained with the same
+convention. Every system is trained with the same
 10 seeds (1001--1010); two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
 per-seed differences~\citep{wilcoxon1945individual}, with Holm's correction~\citep{holm1979simple} within
 the ablation family.
