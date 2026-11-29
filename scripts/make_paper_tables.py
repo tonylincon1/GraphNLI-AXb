@@ -313,7 +313,7 @@ def predictions(pipeline: str, variant: str, test: str) -> list[list[dict]] | No
     return out
 
 
-AXB_TOP_GAINS, AXB_TOP_LOSSES = 8, 5
+AXB_TOP_GAINS, AXB_TOP_LOSSES = 6, 5
 AXB_COARSE = [("Lexical Semantics", "Lexical semantics"), ("Predicate-Argument Structure", "Predicate--argument structure"),
               ("Logic", "Logic"), ("Knowledge", "Knowledge")]
 

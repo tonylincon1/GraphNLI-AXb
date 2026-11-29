@@ -75,7 +75,7 @@ significantly.
 \subsection{Error analysis}
 \label{sec:error-analysis}
 
-\begin{table}[tp]
+\begin{table}[t]
   \centering\footnotesize
   \setlength{\tabcolsep}{2pt}
   \input{tables/analysis_axb_en}
@@ -99,9 +99,9 @@ as a requirement, so it cannot represent that ``every dog barks'' entails ``ever
 \subsection{Interpretability}
 \label{sec:interpretability}
 
-\begin{figure}[t]
+\begin{figure}[tb]
   \centering
-  \includegraphics[width=\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
+  \includegraphics[width=0.88\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
   \caption{A \model{} decision on an AX-b pair that swaps the verb's arguments (RoBERTa-large, seed 1001).
   Lines: alignment (width: attention; label: relation). Bars: support $s_j$, conflict $c_j$, weight
   $\omega_j$. No word is supported in its role, so $\Pcov\approx0$ (not entailed); \cls{} predicts
