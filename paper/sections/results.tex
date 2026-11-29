@@ -23,17 +23,16 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
 \end{table*}
 
 \Cref{tab:main} reports the main results. In English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
-86.0 MCC; 90.0 \emph{vs.} 90.2 macro-F1) and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6), all
+86.0) and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6), all
 with $p<0.05$; Breaking NLI is tied. The knowledge-graph baselines match \cls{} in distribution but fall
 below it out of distribution, and \model{} outperforms all three on AX-b and ConjNLI by 9.7 to 21.1
-points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.} 94.7 MCC) and improves
+points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.} 94.7) and improves
 ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with about half the seed standard
 deviation.
 \todo{Portuguese knowledge-graph baselines (experiment 0014, queued).}
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR ($-3.3$)
-and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR, although the same SICK-trained models
-reproduce the monolingual gains on the English sets (e.g.\ +12.8 on ConjNLI). From Portuguese to English,
+and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR. From Portuguese to English,
 it improves ConjNLI (+3.4, $p<0.05$), AX-b and FraCaS (n.s.), and loses on Breaking NLI ($-6.0$,
 $p<0.05$). The knowledge-graph baselines transfer much worse, 10 to 32 points below \cls{} on every
 Portuguese set. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
