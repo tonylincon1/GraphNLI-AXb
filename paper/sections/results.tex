@@ -7,20 +7,18 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
 % cross-lingual: runs/experiment_0014); rerun it after each pull. Partial results carry n=k; empty rows:
 % runs not started yet. Numbers in the text follow the tables; update both together.
 
-\subsection{Main results}
-\label{sec:main-results}
-
 \begin{table*}[t]
   \centering\footnotesize\setlength{\tabcolsep}{3pt}
-  \input{tables/main}
-  \caption{Main results: MCC of \E{} \emph{vs.} $\neg$\E{} ($\times100$), mean and seed standard deviation
-  over 10 seeds; best per group in bold. Each group header names the model behind each half of the rows.
-  \emph{Monolingual}: trained and tested in the same language. \emph{Cross-lingual}: zero-shot, trained
-  only on the other language. In each group, top: large encoder; bottom: base-size encoder. $^{\dagger}$Paired
-  Wilcoxon $p<0.05$ against \cls{}.
-  \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running (RoBERTa-base and Albertina-100M queued).}}
-  \label{tab:main}
+  \input{tables/ablation}
+  \caption{Ablation (binary MCC $\times100$): full model, then mean paired difference to it (decreases in
+  red; variants in \cref{sec:ablations}), large encoders; groups as in \cref{tab:main}. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
+  $^{*}$Holm-corrected (within each block) and $^{\dagger}$uncorrected paired Wilcoxon $p<0.05$ against
+  the full model. \todo{$^{\S}$ as in \cref{tab:main}.}}
+  \label{tab:ablation}
 \end{table*}
+
+\subsection{Main results}
+\label{sec:main-results}
 
 \Cref{tab:main} reports the main results. In English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
 86.0) and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6), all
@@ -41,16 +39,6 @@ Portuguese set. With XLM-R-base the picture is more favourable: \model{} improve
 
 \subsection{Ablation}
 \label{sec:ablation-results}
-
-\begin{table*}[t]
-  \centering\footnotesize\setlength{\tabcolsep}{3pt}
-  \input{tables/ablation}
-  \caption{Ablation (binary MCC $\times100$): full model, then mean paired difference to it (decreases in
-  red; variants in \cref{sec:ablations}), large encoders; groups as in \cref{tab:main}. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
-  $^{*}$Holm-corrected (within each block) and $^{\dagger}$uncorrected paired Wilcoxon $p<0.05$ against
-  the full model. \todo{$^{\S}$ as in \cref{tab:main}.}}
-  \label{tab:ablation}
-\end{table*}
 
 \Cref{tab:ablation} isolates the components. In English, removing coverage costs 6.7 points on AX-b,
 8.5 on ConjNLI and 9.6 on FraCaS (Holm-corrected $p<0.05$), as much as the whole gap to \cls{}, and

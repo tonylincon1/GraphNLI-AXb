@@ -8,6 +8,16 @@
 We first state the task and the decision rule behind \model{}, then describe its architecture and
 training, the ablations and baselines it is compared with, and the experimental protocol.
 
+\begin{figure*}[t]
+  \centering
+  \includestandalone[width=\textwidth]{figures/cover_architecture}
+  \caption{\model{}. (a)~Token graph with typed lexical relations $r_{ij}$. (b)~Pretrained encoder.
+  (c)~Bipartite relational attention, with a \emph{null} target. (d)~Support $s_k$, conflict $c_k$ and
+  importance $\omega_k$ per hypothesis node. (e)~Coverage and noisy-OR conflict give a distribution $z$,
+  added to the \cls{} logits.}
+  \label{fig:architecture}
+\end{figure*}
+
 \subsection{Task formulation}
 \label{sec:task}
 
@@ -29,16 +39,6 @@ hypothesis span and combine them with logical rules~\citep{stacey2022logical,wu2
 
 \subsection{The \model{} architecture}
 \label{sec:architecture}
-
-\begin{figure*}[t]
-  \centering
-  \includestandalone[width=\textwidth]{figures/cover_architecture}
-  \caption{\model{}. (a)~Token graph with typed lexical relations $r_{ij}$. (b)~Pretrained encoder.
-  (c)~Bipartite relational attention, with a \emph{null} target. (d)~Support $s_k$, conflict $c_k$ and
-  importance $\omega_k$ per hypothesis node. (e)~Coverage and noisy-OR conflict give a distribution $z$,
-  added to the \cls{} logits.}
-  \label{fig:architecture}
-\end{figure*}
 
 The pair is encoded jointly as \texttt{[CLS]}~$\Prem$~\texttt{[SEP]}~$\Hyp$~\texttt{[SEP]} by a
 pretrained Transformer, yielding contextual states $\vect{h}_t\in\mathbb{R}^{d}$ for every subword $t$
@@ -163,6 +163,15 @@ The encoder and the new parameters are optimised with AdamW~\citep{loshchilov201
 linear warm-up/decay schedule; the graph and head parameters use a learning rate $10\times$ larger than
 the encoder's, since they start from scratch.
 
+\begin{figure*}[t]
+  \centering
+  \includestandalone[width=\textwidth]{figures/experimental_design}
+  \caption{Experimental design: three settings (cross-lingual in both directions), each with a large and a
+  base-size encoder; fixed hyperparameters, 10 seeds per system, one evaluation per selected checkpoint,
+  and paired tests over seeds.}
+  \label{fig:design}
+\end{figure*}
+
 \subsection{Ablations}
 \label{sec:ablations}
 
@@ -184,50 +193,6 @@ We also remove the lexical resources one at a time: \model{} is trained
 without Wiktionary, keeping WordNet (English) or PT-LKB (Portuguese), and without WordNet or PT-LKB,
 keeping Wiktionary. Rule-based relations (identity, numbers, stems) and operators are kept in both
 variants. The \cls{} baseline (\cref{eq:cls} alone) is trained with the same hyperparameters.
-
-\subsection{Knowledge-graph baselines}
-\label{sec:baselines}
-
-We also compare with three knowledge-enhanced NLI architectures, re-implemented on the same encoders
-and trained under the same protocol and seeds. K-BERT-style injection~\citep{liu2020kbert} appends the
-retrieved relations to the premise as text, with a 160-token window so that they are not truncated.
-
-The KGAnet-style model~\citep{song2020kganet} encodes a relation-labelled word graph with a relation-aware graph attention
-network, and the KGNLI-style model~\citep{wang2020knowledge} keeps separate semantic and knowledge branches. All three take their
-knowledge from rule-based relations (numbers, operators, scope) and English WordNet, so on Portuguese
-text their lexical evidence reduces to word identity.
-
-\subsection{Experimental protocol}
-\label{sec:protocol}
-\label{sec:data}
-% Values below follow configs/experiment_0011.yaml (English) and configs/experiment_0014.yaml
-% (Portuguese: Albertina-900M; cross-lingual: XLM-R-large). Update if the final runs change.
-
-\begin{figure*}[t]
-  \centering
-  \includestandalone[width=\textwidth]{figures/experimental_design}
-  \caption{Experimental design: three settings (cross-lingual in both directions), each with a large and a
-  base-size encoder; fixed hyperparameters, 10 seeds per system, one evaluation per selected checkpoint,
-  and paired tests over seeds.}
-  \label{fig:design}
-\end{figure*}
-
-We evaluate three settings (\cref{fig:design,tab:data}), each with a large encoder, used for all
-systems, and a base-size encoder, used for the main comparison without ablations.
-\emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
-tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets:
-Breaking NLI~\citep{glockner2018breaking}, single-word substitutions in SNLI premises; ConjNLI
-\citep{saha2020conjnli}, conjunctive sentences (labelled development set); and FraCaS
-\citep{cooper1996fracas}, formal semantic phenomena (premises concatenated, 11 problems without a
-definite answer discarded).
-
-\emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina} (DeBERTa-v2) and 100M
-\citep{santos2024fostering} (DeBERTa-v1) trained on InferBR~\citep{bencke2024inferbr}, tested on InferBR,
-ASSIN \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr}.
-\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or
-InferBR and tested on all nine sets, with the union of both lexicons; relation types are shared across
-languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK training or
-trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
 
 \begin{table}[t]
   \centering\small
@@ -252,6 +217,53 @@ trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
   entailment. $^{\ddagger}$1{,}578 pairs for SICK-trained models.}
   \label{tab:data}
 \end{table}
+
+\begin{table*}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \input{tables/main}
+  \caption{Main results: MCC of \E{} \emph{vs.} $\neg$\E{} ($\times100$), mean and seed standard deviation
+  over 10 seeds; best per group in bold. Each group header names the model behind each half of the rows.
+  \emph{Monolingual}: trained and tested in the same language. \emph{Cross-lingual}: zero-shot, trained
+  only on the other language. In each group, top: large encoder; bottom: base-size encoder. $^{\dagger}$Paired
+  Wilcoxon $p<0.05$ against \cls{}.
+  \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running (RoBERTa-base and Albertina-100M queued).}}
+  \label{tab:main}
+\end{table*}
+
+\subsection{Knowledge-graph baselines}
+\label{sec:baselines}
+
+We also compare with three knowledge-enhanced NLI architectures, re-implemented on the same encoders
+and trained under the same protocol and seeds. K-BERT-style injection~\citep{liu2020kbert} appends the
+retrieved relations to the premise as text, with a 160-token window so that they are not truncated.
+
+The KGAnet-style model~\citep{song2020kganet} encodes a relation-labelled word graph with a relation-aware graph attention
+network, and the KGNLI-style model~\citep{wang2020knowledge} keeps separate semantic and knowledge branches. All three take their
+knowledge from rule-based relations (numbers, operators, scope) and English WordNet, so on Portuguese
+text their lexical evidence reduces to word identity.
+
+\subsection{Experimental protocol}
+\label{sec:protocol}
+\label{sec:data}
+% Values below follow configs/experiment_0011.yaml (English) and configs/experiment_0014.yaml
+% (Portuguese: Albertina-900M; cross-lingual: XLM-R-large). Update if the final runs change.
+
+We evaluate three settings (\cref{fig:design,tab:data}), each with a large encoder, used for all
+systems, and a base-size encoder, used for the main comparison without ablations.
+\emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
+tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets:
+Breaking NLI~\citep{glockner2018breaking}, single-word substitutions in SNLI premises; ConjNLI
+\citep{saha2020conjnli}, conjunctive sentences (labelled development set); and FraCaS
+\citep{cooper1996fracas}, formal semantic phenomena (premises concatenated, 11 problems without a
+definite answer discarded).
+
+\emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina} (DeBERTa-v2) and 100M
+\citep{santos2024fostering} (DeBERTa-v1) trained on InferBR~\citep{bencke2024inferbr}, tested on InferBR,
+ASSIN \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr}.
+\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or
+InferBR and tested on all nine sets, with the union of both lexicons; relation types are shared across
+languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK training or
+trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
 
 Hyperparameters are fixed in advance and shared by all systems of a setting, without tuning: at most 8
 epochs, effective batch 32, weight decay $3.5\times10^{-4}$, dropout $0.103$, and the checkpoint with the
