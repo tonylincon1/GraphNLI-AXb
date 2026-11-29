@@ -24,7 +24,7 @@ overlapping pairs. The AX-b phenomenon groups are small, and their differences a
 The knowledge-graph baselines are re-implementations under our
 protocol, not the original systems, and they take their knowledge from English WordNet. Hyperparameters
 are fixed in advance and not tuned per encoder, which may favour some systems. Albertina and XLM-R-large
-are trained with 8-bit optimizer states and gradient checkpointing to fit a 12\,GB GPU.
+are trained with 8-bit optimizer states and gradient checkpointing to fit a 12\,GB GPU; one Albertina seed diverged under this setup, and we keep it in the means.
 
 The per-word scores explain the structured branch exactly, but the final
 prediction also includes the \cls{} logits, which are not explained. The scores show which words drive

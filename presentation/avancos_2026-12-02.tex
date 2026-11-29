@@ -1,0 +1,208 @@
+% Progress presentation, 27/11 -> 02/12/2026 (experiment 0014, partial; paper text written).
+% Tables: poetry run python scripts/make_presentation_0014_tables.py
+%   cd presentation && latexmk -pdf avancos_2026-12-02.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs,multirow,array,graphicx,amsmath,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\input{../paper/macros}
+\renewcommand{\todo}[1]{}
+\renewcommand{\cls}{[CLS]}
+\usepackage{amssymb}
+% best value of each column in the result tables: bold with a red box
+\renewcommand{\best}[1]{{\setlength{\fboxsep}{0.8pt}\setlength{\fboxrule}{0.7pt}\fcolorbox{red}{white}{\textbf{#1}}}}
+
+\definecolor{neural}{HTML}{2F6DB5}
+\definecolor{symb}{HTML}{D9822B}
+\definecolor{logic}{HTML}{2E8B57}
+\definecolor{relneg}{HTML}{C0392B}
+
+\usetheme{default}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=neural}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\textcolor{black!45}{\scriptsize\insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+
+\newcommand{\up}[1]{\textcolor{logic}{\textbf{#1}}}
+\newcommand{\down}[1]{\textcolor{relneg}{\textbf{#1}}}
+\newcommand{\take}[1]{\vspace{4pt}\begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small #1\end{beamercolorbox}}
+\setbeamercolor{take}{bg=black!5,fg=black}
+\newcommand{\tab}[2][1]{\resizebox{#1\linewidth}{!}{\input{tables_0014/#2}}}
+\newcommand{\done}{\textcolor{logic}{\textbf{completo}}}
+\newcommand{\running}{\textcolor{symb}{\textbf{rodando}}}
+\newcommand{\queued}{\textcolor{black!50}{na fila}}
+
+\title{Experimentos em Natural Language Inference (NLI)}
+\author{}
+\date{2 de dezembro de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \centering\vfill
+  {\fontsize{30}{36}\selectfont\bfseries Experimentos em\\[4pt] Natural Language Inference (NLI)\par}
+  \vspace{1.2cm}
+  {\large 2 de dezembro de 2026\par}
+  \vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{O que aconteceu desde 27/11}
+\begin{enumerate}\setlength{\itemsep}{6pt}
+\item \textbf{Experimento 0014:} 275 de 380 runs prontos (215 na última reunião).
+  \begin{itemize}\small
+  \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
+  \item Ablação \textbf{PT$\to$EN} completa.
+  \item Léxicos do português (só PT-LKB / só Wiktionary) completos.
+  \item Primeiros \textbf{baselines de grafo} com XLM-R-large (EN$\to$PT).
+  \end{itemize}
+\item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders grandes.
+\end{enumerate}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Experimento 0014: o que falta}
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllrl@{}}
+\toprule
+Bloco & Encoder & Treino & O que compara & Runs & Status \\
+\midrule
+Ablação de léxicos & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
+Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
+Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
+Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \queued{} \\
+\midrule
+Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
+Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
+Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (25) \\
+Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
+\bottomrule
+\end{tabular}}\\[8pt]
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Previsão: máquina A (baselines e léxicos XL) $\sim$3/12; máquina B (baselines PT) $\sim$5/12.
+\item A máquina B ainda roda 27 runs de ConceptNet no português, que saiu do artigo: cancelar adianta a B em $\sim$3 dias.
+\end{itemize}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Português: ablação completa do Albertina-900M (MCC)}
+\textit{\small Treino no InferBR; cada linha tira uma parte do \model{}} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} completo}\\[3pt]
+\centering\tab[0.78]{pt_ablation}
+\take{\textbf{Nenhuma parte faz falta sozinha:} cada ablação muda no máximo 1,3 ponto, nenhuma significativa. No inglês (RoBERTa-large) é diferente: tirar a cobertura custa \down{$-$6.7 a $-$9.6} e trocar a regra por um MLP \down{$-$5.1 a $-$11.8}. Com o encoder grande do português o ganho do \model{} não se explica por nenhum componente isolado.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Português: qual léxico importa? (Albertina-900M, MCC)}
+\textit{\small Treino no InferBR; cada linha é o \model{} com um léxico diferente} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
+\centering\tab[0.78]{lex_pt}
+\take{\textbf{Como no inglês, o léxico quase não importa:} só PT-LKB fica a menos de meio ponto do modelo completo. A queda de \textbf{só Wiktionary} (e o desvio de $\pm$22) vem de \textbf{uma seed que divergiu} no treino (seed 1010, MCC $<$25 em tudo); nas outras 9 a diferença é de no máximo 1 ponto.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Entre línguas PT$\to$EN: ablação completa (XLM-R-large, MCC)}
+\textit{\small Treino no InferBR (português), testes em inglês} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} completo}\\[3pt]
+\centering\tab[0.82]{xl_pt_to_en_ablation}
+\take{\textbf{A perda no Breaking NLI vem do ramo estruturado inteiro:} tirar o conflito \up{+6.3}, a cobertura \up{+6.6} ou a regra \up{+7.8} recupera o Breaking (com correção de Holm). Já o ganho no ConjNLI depende da cobertura: sem ela cai \down{$-$3.2} ($p<.05$ sem correção). Sem léxico ou sem grafo só o Breaking sobe (+4.0 a +4.5), sem significância após Holm.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo na transferência EN$\to$PT (XLM-R-large, MCC)}
+\textit{\small Treino no SICK (inglês), testes em português} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o XLM-R-large [CLS]}\\[3pt]
+\centering\tab[0.8]{xl_baselines_pt}
+\take{\textbf{Os baselines de grafo transferem muito pior:} ficam \down{10 a 32 pontos} abaixo do [CLS] e com desvio de até $\pm$11. O \model{} também perde do [CLS] no InferBR e no ASSIN, mas fica \up{6 a 15 pontos} acima de todos os baselines. KGNLI ainda parcial (5 seeds); PT$\to$EN rodando.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Artigo: estado atual}
+\begin{columns}[c]
+\column{0.42\textwidth}
+\centering
+\fbox{\includegraphics[page=1,width=0.44\linewidth]{../paper/main.pdf}}\hspace{2pt}%
+\fbox{\includegraphics[page=6,width=0.44\linewidth]{../paper/main.pdf}}
+\column{0.55\textwidth}
+\footnotesize
+\textbf{Feito}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Encoders trocados no artigo inteiro: \textbf{Albertina-900M} e \textbf{XLM-R-large}.
+\item Introdução, resultados, conclusão e limitações escritos (com resultados parciais marcados).
+\item Tabelas de resultados e ablação juntando inglês e português; ablação por léxico incluída.
+\item Apêndice removido; ConceptNet fora do artigo.
+\end{itemize}
+\textbf{Falta}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Baselines de grafo no português e entre línguas.
+\item Cortar de 14 para \textbf{8 páginas} (prazo do ARR: 4/1/2027).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Conclusões parciais do 0014}
+\small
+\begin{enumerate}\setlength{\itemsep}{5pt}
+\item \textbf{Inglês:} o ganho vem da \textbf{cobertura} e da regra lógica; léxico e grafo importam pouco.
+\item \textbf{Português (Albertina):} o \model{} ganha do [CLS] no ASSIN\,2 e no SICK-BR, mas \textbf{nenhum componente sozinho} explica o ganho.
+\item \textbf{O conflito nunca ajuda} e, no PT$\to$EN, atrapalha o Breaking NLI.
+\item \textbf{Transferência:} é o ponto fraco do \model{}, mas os baselines de grafo transferem muito pior.
+\end{enumerate}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Próximos passos}
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Terminar o 0014: baselines de grafo (PT e XL) e léxicos XL.
+\item Decidir: cancelar os runs de ConceptNet no português? Rodar de novo a seed que divergiu?
+\item Discutir a mensagem do artigo no português: ganho sem um componente responsável.
+\item Cortar o artigo para 8 páginas.
+\end{itemize}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[t]{Referências}
+\fontsize{6.3}{7.4}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+{\usebeamercolor[fg]{frametitle}\bfseries Encoders}\par
+Liu et al. (2019). RoBERTa: A Robustly Optimized BERT Pretraining Approach. arXiv:1907.11692.\par
+Rodrigues et al. (2023). Advancing Neural Encoding of Portuguese with Transformer Albertina PT-*. EPIA.\par
+Conneau et al. (2020). Unsupervised Cross-lingual Representation Learning at Scale (XLM-R). ACL.\par
+Souza, Nogueira \& Lotufo (2020). BERTimbau: Pretrained BERT Models for Brazilian Portuguese. BRACIS.\par
+\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Léxicos}\par
+Miller (1995). WordNet: A Lexical Database for English. Communications of the ACM.\par
+Gonçalo Oliveira (2018). Learning Word Embeddings from Portuguese Lexical-Semantic Knowledge Bases (PT-LKB). PROPOR.\par
+Ylonen (2022). Wiktextract: Wiktionary as Machine-Readable Structured Data. LREC.\par
+\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Baselines de grafo}\par
+Liu et al. (2020). K-BERT: Enabling Language Representation with Knowledge Graph. AAAI.\par
+Song, Zhao \& E (2020). KGAnet: A Knowledge Graph Attention Network for Enhancing NLI. Neural Computing and Applications.\par
+Wang, Li \& Zeng (2020). Knowledge-Enhanced Natural Language Inference Based on Knowledge Graphs (KGNLI). COLING.\par
+\end{column}
+\begin{column}{0.49\textwidth}
+{\usebeamercolor[fg]{frametitle}\bfseries Dados de treino}\par
+Marelli et al. (2014). A SICK Cure for the Evaluation of Compositional Distributional Semantic Models. LREC.\par
+Bencke et al. (2024). InferBR: A Natural Language Inference Dataset in Portuguese. LREC-COLING.\par
+\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Testes}\par
+Wang et al. (2019). SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems (AX-b). NeurIPS.\par
+Saha, Nie \& Bansal (2020). ConjNLI: Natural Language Inference Over Conjunctive Sentences. EMNLP.\par
+Cooper et al. (1996). Using the Framework (FraCaS). Relatório técnico.\par
+Glockner, Shwartz \& Goldberg (2018). Breaking NLI Systems with Sentences that Require Simple Lexical Inferences. ACL.\par
+Fonseca et al. (2016). ASSIN: Avaliação de Similaridade Semântica e Inferência Textual. PROPOR.\par
+Real, Fonseca \& Gonçalo Oliveira (2020). The ASSIN 2 Shared Task: A Quick Overview. PROPOR.\par
+Real et al. (2018). SICK-BR: A Portuguese Corpus for Inference. PROPOR.\par
+\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Estatística}\par
+Wilcoxon (1945). Individual Comparisons by Ranking Methods. Biometrics Bulletin.\par
+Holm (1979). A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics.\par
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

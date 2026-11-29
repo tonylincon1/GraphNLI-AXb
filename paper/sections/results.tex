@@ -40,12 +40,13 @@ Cross-lingual transfer gives a mixed picture. Trained on SICK and tested in Port
 below \cls{} on InferBR ($-3.3$) and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR
 (cross-lingual rows of \cref{tab:main}). On the English test sets, the same SICK-trained XLM-R-large models reproduce the
 monolingual pattern: tied on SICK, +9.3 on AX-b, +12.8 on ConjNLI and +6.3 on FraCaS, but $-5.4$ on
-Breaking NLI.
+Breaking NLI. The knowledge-graph baselines transfer much worse: they fall 10 to 32 points below \cls{}
+on every Portuguese test set, and \model{} is above all three by 6.4 to 15.3 points.
+\todo{KGNLI EN$\to$PT: partial; PT$\to$EN baselines (experiment 0014, running).}
 
 In the opposite direction, trained on InferBR and tested in English, the gains are smaller than in
 the monolingual setting: \model{} ties \cls{} on SICK, improves ConjNLI (+3.4, $p<0.05$), AX-b (+2.0) and
 FraCaS (+0.9, both not significant), and again loses on Breaking NLI ($-6.0$, $p<0.05$).
-\todo{Cross-lingual knowledge-graph baselines (experiment 0014).}
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -69,26 +70,27 @@ Removing the conflict term does not hurt in either monolingual setting: in Engli
 ($+2.0$) and Breaking NLI ($+2.8$), and in Portuguese on all four sets ($+0.2$ to $+1.0$), none
 significant. The conflict detector adds nothing measurable, even on Breaking NLI, which was designed to
 test lexical contradictions; in transfer from Portuguese to English, removing it even improves Breaking NLI
-by 6.3 points (Holm-corrected $p<0.05$).
+by 6.3 points (Holm-corrected $p<0.05$), and removing coverage or the logical rule has the same effect
+(+6.6 and +7.8), so that loss comes from the structured branch as a whole.
 
 The lexicon and the graph matter less. Without lexical relations the English model changes by at most
 1.6 points, and without the relational attention it loses 1.8 on AX-b and 4.8 on ConjNLI, neither
 significant after Holm correction. In Portuguese, with the larger encoder, no single component is needed: removing the lexicon, the graph
 or the coverage term, or replacing the rule by an MLP, changes every score by at most 1.3 points (none
 significant), although the full model stays above \cls{} on ASSIN~2 and SICK-BR.
-\todo{PT$\to$EN coverage and MLP head (experiment 0014, running).}
 
 No single resource is responsible either. In English, removing Wiktionary or WordNet changes AX-b,
 ConjNLI and FraCaS by at most 1.4 points (none significant), and both variants remain above \cls{} on
 these three sets ($p<0.05$). Wiktionary alone links only 19\% of the training pairs, against 52\% for
-the default.
-\todo{Portuguese lexicon-source variants (experiment 0014, queued).}
+the default. In Portuguese, removing Wiktionary changes every score by at most half a point. Removing
+PT-LKB lowers the means by 5.6 to 7.4 points, but only because one of the ten seeds diverged during
+training (MCC below 25 on every set); in the other nine the difference is at most one point.
 
 In cross-lingual transfer to Portuguese, no ablation closes the gap to \cls{}: every variant stays 3 to
 7 points below it on InferBR. The loss is therefore not due to one component, such as edges built
 from the Portuguese lexicon, but to the structured branch as a whole, trained on English pairs. In the
 opposite direction, removing all lexical resources or the relational attention changes no English score
-significantly (at most 4.5 points, on Breaking NLI), so the transferred gains depend on neither.
+significantly, so the transferred gains depend on neither.
 
 \subsection{Error analysis}
 \label{sec:error-analysis}

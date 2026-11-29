@@ -1,13 +1,13 @@
-updated   2026-11-27 07:19
-runs      71/140
-progress  48.1% (weighted by est_minutes_per_run)
-left      ~7d 02h51 (estimate x1.12 observed speed)
-ETA       2026-12-04 10:10 (machine local time)
-running   inferbr_pt_large_lex_ptlkb/coverage_pl_v1/seed_1002
+updated   2026-11-29 09:28
+runs      93/140
+progress  63.1% (weighted by est_minutes_per_run)
+left      ~5d 02h19 (estimate x1.12 observed speed)
+ETA       2026-12-04 11:47 (machine local time)
+running   inferbr_pt_large_lex_conceptnet/coverage_pl_v1/seed_1004
 
   inferbr_pt_large_ablation           70/70
-  inferbr_pt_large_lex_ptlkb           1/10
-  inferbr_pt_large_lex_wiktionary      0/10
-  inferbr_pt_large_lex_conceptnet      0/10
+  inferbr_pt_large_lex_ptlkb          10/10
+  inferbr_pt_large_lex_wiktionary     10/10
+  inferbr_pt_large_lex_conceptnet      3/10
   inferbr_pt_large_lex_all             0/10
   inferbr_pt_large_graph_baselines     0/30

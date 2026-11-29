@@ -63,6 +63,12 @@ ALB = "PORTULAN__albertina-900m-portuguese-ptbr-encoder"
 XLR = "FacebookAI__xlm-roberta-large"
 
 
+def ABL(exp, pipeline):
+    return [(lab, exp, pipeline, f"coverage_pl_v1_{v}") for lab, v in [
+        ("$-$ conflito", "no_conflict"), ("$-$ léxico", "no_symbolic"), ("$-$ grafo", "no_graph"),
+        ("$-$ cobertura", "no_coverage"), ("MLP no lugar da regra", "mlp_head")]]
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -96,6 +102,27 @@ def main() -> None:
             ("XLM-R-large \\cls{}", E14, "xling_large_pt_to_en_ablation", "pair_cls"),
             ("XLM-R-large \\model{}", E14, "xling_large_pt_to_en_ablation", "coverage_pl_v1"),
         ], EN, ref=2, midrules=(2,)),
+        "pt_ablation": table([
+            ("\\cls{}", E14, "inferbr_pt_large_ablation", "pair_cls"),
+            ("\\model{} (completo)", E14, "inferbr_pt_large_ablation", "coverage_pl_v1"),
+        ] + ABL(E14, "inferbr_pt_large_ablation"), PT, ref=1, midrules=(1, 2)),
+        "lex_pt": table([
+            ("\\cls{}", E14, "inferbr_pt_large_ablation", "pair_cls"),
+            ("PT-LKB + Wiktionary", E14, "inferbr_pt_large_ablation", "coverage_pl_v1"),
+            ("só PT-LKB", E14, "inferbr_pt_large_lex_ptlkb", "coverage_pl_v1"),
+            ("só Wiktionary", E14, "inferbr_pt_large_lex_wiktionary", "coverage_pl_v1"),
+        ], PT, ref=0, midrules=(1, 2)),
+        "xl_pt_to_en_ablation": table([
+            ("\\cls{}", E14, "xling_large_pt_to_en_ablation", "pair_cls"),
+            ("\\model{} (completo)", E14, "xling_large_pt_to_en_ablation", "coverage_pl_v1"),
+        ] + ABL(E14, "xling_large_pt_to_en_ablation"), EN, ref=1, midrules=(1, 2)),
+        "xl_baselines_pt": table([
+            ("XLM-R-large \\cls{}", E14, "xling_large_en_to_pt_ablation", "pair_cls"),
+            ("K-BERT", E14, "xling_large_en_to_pt_graph_baselines", "kbert_injection"),
+            ("KGAnet", E14, "xling_large_en_to_pt_graph_baselines", "kganet_rel_gat"),
+            ("KGNLI", E14, "xling_large_en_to_pt_graph_baselines", "kgnli_dual"),
+            ("\\model{}", E14, "xling_large_en_to_pt_ablation", "coverage_pl_v1"),
+        ], PT, ref=0, midrules=(1, 4)),
     }
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
