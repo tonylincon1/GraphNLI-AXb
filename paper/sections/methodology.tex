@@ -246,6 +246,7 @@ text their lexical evidence reduces to word identity.
 
 \subsection{Experimental protocol}
 \label{sec:protocol}
+\label{sec:data}
 % Values below follow configs/experiment_0011.yaml (English) and configs/experiment_0014.yaml
 % (Portuguese: Albertina-900M; cross-lingual: XLM-R-large). Update if the final runs change.
 
@@ -258,38 +259,22 @@ text their lexical evidence reduces to word identity.
   \label{fig:design}
 \end{figure*}
 
-\subsubsection{Settings and data}
-\label{sec:data}
-
 We evaluate three settings (\cref{fig:design,tab:data}), each with a large encoder, used for all
-systems, and a base-size encoder, used for the main comparison (\cls{}, \model{} and the knowledge-graph
-baselines, without ablations), to see how the effect depends on encoder size. \emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick}, tested on
-the SICK test set, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue}, which annotates pairs
-with linguistic phenomena (lexical semantics, predicate--argument structure, logic, knowledge), and on
-three challenge sets described below.
+systems, and a base-size encoder, used for the main comparison without ablations.
+\emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
+tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets:
+Breaking NLI~\citep{glockner2018breaking}, single-word substitutions in SNLI premises; ConjNLI
+\citep{saha2020conjnli}, conjunctive sentences (labelled development set); and FraCaS
+\citep{cooper1996fracas}, formal semantic phenomena (premises concatenated, 11 problems without a
+definite answer discarded).
 
-\emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina}, a DeBERTa-v2 encoder pretrained on
-Brazilian Portuguese, and Albertina PT-BR 100M~\citep{santos2024fostering}, a DeBERTa-v1 base encoder, trained on InferBR~\citep{bencke2024inferbr}, tested on the InferBR test set and, out of distribution, on the ASSIN
-\citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr} test sets.
-
-\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or on InferBR and tested on
-all nine test sets, with the union of the English and Portuguese lexicons in both directions. Relation
-types are shared across languages, so relation parameters learned in one language are applied to edges
-of the other.
-
-The English challenge sets each isolate one kind of inference. Breaking NLI~\citep{glockner2018breaking}
-changes a single word of an SNLI premise (antonyms, co-hyponyms, hypernyms), a direct test of lexical
-knowledge and of the conflict detector.
-
-ConjNLI~\citep{saha2020conjnli} tests conjunctive sentences; we use its labelled development set, since the
-test labels are not public. The FraCaS suite~\citep{cooper1996fracas} covers formal semantic
-phenomena such as quantifiers, plurals and attitudes; multiple premises are concatenated, and the 11
-problems without a definite answer are discarded.
-
-SICK-BR is the Portuguese translation of SICK; its test partition is aligned pair by pair with the SICK
-test set, so the same pairs can be compared in both languages. ASSIN~2 was built from SICK-BR, and about
-36\% of its test pairs (870 of 2{,}448) are translations of SICK training or trial pairs. Models trained on
-SICK are therefore scored on the remaining 1{,}578 pairs of ASSIN~2.
+\emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina} (DeBERTa-v2) and 100M
+\citep{santos2024fostering} (DeBERTa-v1) trained on InferBR~\citep{bencke2024inferbr}, tested on InferBR,
+ASSIN \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr}.
+\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or
+InferBR and tested on all nine sets, with the union of both lexicons; relation types are shared across
+languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK training or
+trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
 
 \begin{table}[t]
   \centering\small
@@ -311,56 +296,22 @@ SICK are therefore scored on the remaining 1{,}578 pairs of ASSIN~2.
     \bottomrule
   \end{tabular}
   \caption{Datasets; only SICK and InferBR are used for training. $^{\dagger}$Paraphrase counted as
-  entailment. $^{\ddagger}$1{,}578 pairs for SICK-trained models (see \cref{sec:data}).}
+  entailment. $^{\ddagger}$1{,}578 pairs for SICK-trained models.}
   \label{tab:data}
 \end{table}
 
-\subsubsection{Training details}
-\label{sec:hyper}
+Hyperparameters are fixed in advance and shared by all systems of a setting, without tuning: at most 8
+epochs, effective batch 32, weight decay $3.5\times10^{-4}$, dropout $0.103$, and the checkpoint with the
+best development macro-F1, with early stopping after 3 epochs. The learning rate is $10^{-5}$ with 6\%
+warm-up for large encoders \citep{mosbach2021stability} and $2\times10^{-5}$ for base-size ones.
+Albertina-900M and XLM-R-large use 8-bit AdamW states~\citep{dettmers2022optimizers} and gradient
+checkpointing to fit a 12\,GB GPU, for every system of their setting. Training inputs are truncated to
+64 (SICK) or 96 tokens (InferBR), K-BERT uses 160, and no test pair is truncated.
 
-Hyperparameters are fixed in advance and shared by all variants of a setting; no per-variant tuning is
-performed, so that differences reflect architecture rather than search budget. We train for at most 8
-epochs with batch size 32, weight decay $3.5\times10^{-4}$, dropout $0.103$, gradient clipping at $1.0$,
-and select the checkpoint with the best development macro-F1, with early stopping after 3 epochs without
-improvement.
-
-The large encoders (355M parameters for RoBERTa-large, 560M for XLM-R-large and 900M for Albertina)
-use a learning rate of $10^{-5}$ with 6\% warm-up, since large encoders are unstable at larger rates on
-small datasets \citep{mosbach2021stability}; the base-size encoders (100M to 280M) use $2\times10^{-5}$
-without gradient accumulation. The effective batch of 32 is reached by
-gradient accumulation: two micro-batches of 16 for RoBERTa-large and four of 8 for Albertina and XLM-R-large.
-To fit the latter two in 12\,GB of GPU memory, they are trained with 8-bit AdamW optimizer
-states~\citep{dettmers2022optimizers} and gradient checkpointing, for every system of their setting,
-\cls{} baseline included.
-
-Inputs are truncated to 64 tokens for training on SICK and 96 on InferBR, which keeps every training pair
-whole except one InferBR pair under the Albertina tokenizer; evaluation uses longer windows (up to
-192 tokens) so that no test pair is truncated. K-BERT uses a 160-token window in every setting so that
-the injected relations are not truncated.
-
-\subsubsection{Evaluation}
-\label{sec:evaluation}
-
-Our main metric, for every test set, is the Matthews correlation coefficient (MCC) of the binary
-decision \E{} \emph{vs.} $\neg$\E{}, obtained by merging \N{} and \C{} predictions. It is the only metric
-defined for all our test sets: AX-b, ASSIN and ASSIN~2 only distinguish entailment from non-entailment,
-and MCC is the official AX-b metric. It is also robust to the label imbalance of these sets.
-
-The binary view is also required for Breaking NLI: models trained on SICK label most of its
-contradictions as neutral, following the annotation convention of SICK, so only the entailment decision
-is comparable across training sets. For the in-distribution test sets (SICK and InferBR) we additionally
-report three-way macro-F1 in the text.
-
-We further break AX-b results down by the coarse categories of the diagnostic and their fine-grained
-phenomena. With 18--140 pairs per phenomenon, these breakdowns are exploratory.
-
-Every system is trained with the same 10 seeds (1001--1010), and results are paired by seed. The seed
-fixes all random number generators at the start of a run; because variants create different numbers of
-parameters, initialisation and data order are not identical across variants for the same seed, so pairing
-blocks run-level variance only partially.
-
-We compare two systems
-with the two-sided exact Wilcoxon signed-rank test on the 10 per-seed differences~\citep{wilcoxon1945individual}
-and report the mean paired difference with a 95\% percentile bootstrap interval over seeds. Within the
-ablation family, $p$-values are corrected with Holm's method~\citep{holm1979simple}. Rankings of more than
-two systems use the Friedman test with the Nemenyi post-hoc test~\citep{demsar2006statistical}.
+The main metric is the MCC of the binary decision \E{} \emph{vs.} $\neg$\E{}. It is the only metric
+defined for all test sets (AX-b, ASSIN and ASSIN~2 are binary; MCC is the official AX-b metric), and it
+is needed for Breaking NLI, whose contradictions SICK-trained models label as neutral, following the SICK
+convention. For SICK and InferBR we also report three-way macro-F1. Every system is trained with the same
+10 seeds (1001--1010); two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
+per-seed differences~\citep{wilcoxon1945individual}, with Holm's correction~\citep{holm1979simple} within
+the ablation family.

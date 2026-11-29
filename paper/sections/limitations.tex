@@ -2,31 +2,19 @@
 % does not count towards the page limit.
 \section*{Limitations}
 
-We study two languages, and the lexical resources differ between
-them: the Portuguese lexicon links fewer pairs, and PT-LKB contains no antonyms, so antonymy comes only
-from Wiktionary. Results may differ for languages with poorer resources or a different
-morphology, and the lexical relations are looked up without word-sense disambiguation.
+We study two languages with unequal lexical resources: the Portuguese lexicon links fewer pairs, PT-LKB
+has no antonyms, and relations are looked up without word-sense disambiguation. Coverage treats every
+hypothesis word as a requirement, so it cannot represent downward-monotone contexts, restrictive modifiers
+or universal quantifiers, where \model{} loses to the baseline on AX-b; the conflict term brought no
+measurable benefit.
 
-Coverage treats every hypothesis word as a requirement. It cannot represent
-downward-monotone contexts, restrictive modifiers or universal quantifiers, where removing or adding a
-word preserves the inference, and \model{} loses to the baseline on these AX-b phenomena. The conflict
-term, motivated by the label semantics, brought no measurable benefit in our experiments.
+The structured branch transfers poorly: from English to Portuguese \model{} is below \cls{} on two of four
+test sets, and from Portuguese to English it gains only on ConjNLI; we do not claim that it helps
+zero-shot transfer. Training uses only two small corpora, SICK and InferBR, several test sets are binary,
+and the AX-b phenomenon groups are small, so their differences are exploratory.
 
-The structured branch learned on English data does not transfer to
-Portuguese: in that direction \model{} is below the \cls{} baseline on two of four test sets, and no
-ablation removes the gap; from Portuguese to English the gains are limited to ConjNLI. We do not claim that the method helps zero-shot transfer.
-
-Training uses only SICK and InferBR, two small corpora; we have not
-tested larger training sets such as MNLI. Several test sets are only binary, so out-of-distribution
-results use the entailment decision, and ASSIN~2 overlaps with SICK, which we handle by removing the
-overlapping pairs. The AX-b phenomenon groups are small, and their differences are exploratory.
-
-The knowledge-graph baselines are re-implementations under our
-protocol, not the original systems, and they take their knowledge from English WordNet. Hyperparameters
-are fixed in advance and not tuned per encoder, which may favour some systems. Albertina and XLM-R-large
-are trained with 8-bit optimizer states and gradient checkpointing to fit a 12\,GB GPU; one Albertina seed diverged under this setup, and we keep it in the means.
-
-The per-word scores explain the structured branch exactly, but the final
-prediction also includes the \cls{} logits, which are not explained. The scores show which words drive
-the structured decision, not why the encoder assigns them.
-\todo{update when experiment 0014 finishes (Portuguese and cross-lingual baselines).}
+The knowledge-graph baselines are re-implementations under our protocol, with English WordNet as their
+knowledge source, and hyperparameters are not tuned per encoder. Seeds pair runs only partially, since
+variants create different numbers of parameters. The per-word scores explain the structured branch, but
+not the \cls{} logits added to it, nor why the encoder assigns them.
+\todo{update when experiment 0014 finishes (baselines, base-size encoders, rerun of the diverged seed).}

@@ -141,9 +141,9 @@
 \node[stp, text width=2.7cm, below=0.3cm of e1] (e2)
   {\textbf{paired} differences over the 10 seeds};
 \node[stp, text width=2.7cm, below=0.3cm of e2] (e3)
-  {exact Wilcoxon signed-rank\\ + 95\% bootstrap CI};
+  {exact Wilcoxon\\ signed-rank test};
 \node[stp, text width=2.7cm, below=0.3cm of e3] (e4)
-  {Holm over the 5 ablations;\\ Friedman/Nemenyi ranks};
+  {Holm correction\\ over the ablations};
 \draw[flow] (e1) -- (e2);
 \draw[flow] (e2) -- (e3);
 \draw[flow] (e3) -- (e4);
