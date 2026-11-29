@@ -155,10 +155,6 @@ The auxiliary term keeps $\vect{z}$ a meaningful classifier on its own instead o
 With a single gold label, $Y=\{y^{*}\}$ and \cref{eq:loss} is the usual cross-entropy, which is the case in
 all experiments reported here.
 
-The set formulation also allows training on corpora whose negative class
-merges neutral and contradiction (e.g.\ the \textsc{none} label of ASSIN), with $Y=\{\N,\C\}$; we leave
-this mixed-corpus training to future work.\todo{keep or drop depending on the final experiments.}
-
 The encoder and the new parameters are optimised with AdamW~\citep{loshchilov2019decoupled} and a
 linear warm-up/decay schedule; the graph and head parameters use a learning rate $10\times$ larger than
 the encoder's, since they start from scratch.
