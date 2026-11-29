@@ -501,3 +501,23 @@ pipelines:
     validation: *pt_validation
     test: *xling_test
     save_explanations: false
+
+  # ---------------------------------------------------------------- Base-size encoder, English
+  # roberta-base, [CLS] and COVER only: the English counterpart of the base-size rows of 0011
+  # (BERTimbau-base, XLM-R-base). Learning rate 2e-5 as those base encoders (XLM-R-base: 2e-5, 6% warm-up);
+  # a base model fits a full batch of 32 without accumulation.
+  sick_en_base:
+    enabled: true
+    est_minutes_per_run: 10
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: [pair_cls, coverage_pl_v1]
+    training:
+      <<: *en_training
+      lr: 0.00002
+      grad_accum_steps: 1
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false

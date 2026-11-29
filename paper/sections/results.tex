@@ -14,10 +14,11 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
   \centering\footnotesize\setlength{\tabcolsep}{3pt}
   \input{tables/main}
   \caption{Main results: MCC of \E{} \emph{vs.} $\neg$\E{} ($\times100$), mean and seed standard deviation
-  over 10 seeds; best per group in bold. Each half of a row comes from the model trained for that half;
-  cross-lingual rows are zero-shot transfer. The base-size encoders (no English monolingual run) are
-  given for comparison. $^{\dagger}$Paired Wilcoxon $p<0.05$ against \cls{}.
-  \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running.}}
+  over 10 seeds; best per group in bold. Each group header names the model behind each half of the rows.
+  \emph{Monolingual}: trained and tested in the same language. \emph{Cross-lingual}: zero-shot, trained
+  only on the other language. Top: large encoders; bottom: base-size encoders. $^{\dagger}$Paired
+  Wilcoxon $p<0.05$ against \cls{}.
+  \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running (RoBERTa-base queued).}}
   \label{tab:main}
 \end{table*}
 
@@ -62,7 +63,7 @@ The structured branch thus helps most when the encoder is weaker.
   \centering\footnotesize\setlength{\tabcolsep}{3pt}
   \input{tables/ablation}
   \caption{Ablation (binary MCC $\times100$): full model, then mean paired difference to it (decreases in
-  red; variants in \cref{sec:ablations}). $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
+  red; variants in \cref{sec:ablations}), large encoders; groups as in \cref{tab:main}. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
   $^{*}$Holm-corrected (within each block) and $^{\dagger}$uncorrected paired Wilcoxon $p<0.05$ against
   the full model. \todo{$^{\S}$ as in \cref{tab:main}.}}
   \label{tab:ablation}

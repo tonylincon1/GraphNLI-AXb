@@ -466,8 +466,13 @@ def header() -> list[str]:
             "System & " + " & ".join(h for _, h, _ in TESTS) + " \\\\"]
 
 
-def group_title(text: str) -> str:
-    return f"\\multicolumn{{{len(TESTS) + 1}}}{{@{{}}l}}{{\\textit{{{text}}}}} \\\\"
+def group_title(title) -> str:
+    """title: text, or (label, English-half text, Portuguese-half text) spread over the two halves."""
+    if isinstance(title, str):
+        return f"\\multicolumn{{{len(TESTS) + 1}}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\"
+    label, en, pt = title
+    return (f"\\textbf{{{label}}} & \\multicolumn{{{len(EN_TESTS)}}}{{c}}{{\\textit{{{en}}}}} & "
+            f"\\multicolumn{{{len(PT_TESTS)}}}{{c}}{{\\textit{{{pt}}}}} \\\\")
 
 
 def combined_main(groups) -> str:
@@ -560,12 +565,19 @@ LEXICON_SOURCES = [
 ]
 
 
-# Base-size encoders from experiment 0011 ([CLS] and COVER only). No base encoder was trained for English
-# monolingual, so the BERTimbau-base rows have only the Portuguese half.
+# Group headers: (left label, English-half model, Portuguese-half model). Monolingual = trained and tested
+# in the same language; cross-lingual = zero-shot, trained in the other language.
+MONO_L = ("Monolingual", "RoBERTa-large, trained on SICK", "Albertina-900M, trained on InferBR")
+XL_L = ("Cross-lingual", "XLM-R-large, trained on InferBR (PT)", "XLM-R-large, trained on SICK (EN)")
+MONO_B = ("Monolingual", "RoBERTa-base, trained on SICK", "BERTimbau-base, trained on InferBR")
+XL_B = ("Cross-lingual", "XLM-R-base, trained on InferBR (PT)", "XLM-R-base, trained on SICK (EN)")
+
+# Base-size encoders ([CLS] and COVER only): BERTimbau-base and XLM-R-base from experiment 0011,
+# roberta-base from experiment 0014 (sick_en_base).
 _B = lambda name, v: ([f"{E11}/{name}"], v)
 BASE_ROWS = [
-    ("\\cls{}", None, _B("inferbr_pt_ablation", "pair_cls")),
-    ("\\model{}", None, _B("inferbr_pt_ablation", "coverage_pl_v1")),
+    ("\\cls{}", ([f"{E14}/sick_en_base"], "pair_cls"), _B("inferbr_pt_ablation", "pair_cls")),
+    ("\\model{}", ([f"{E14}/sick_en_base"], "coverage_pl_v1"), _B("inferbr_pt_ablation", "coverage_pl_v1")),
     ("\\cls{}", _B("xling_pt_to_en_ablation", "pair_cls"), _B("xling_en_to_pt_ablation", "pair_cls")),
     ("\\model{}", _B("xling_pt_to_en_ablation", "coverage_pl_v1"),
      _B("xling_en_to_pt_ablation", "coverage_pl_v1")),
@@ -575,10 +587,10 @@ BASE_ROWS = [
 def write_combined() -> None:
     main_systems = [MAIN_SYSTEMS[0], *MAIN_SYSTEMS[1:]]  # [CLS] first: reference of the daggers
     (OUT / "main.tex").write_text(combined_main([
-        ("Monolingual: RoBERTa-large on SICK (EN) / Albertina-900M on InferBR (PT)", rows_for("mono", main_systems)),
-        ("Cross-lingual, XLM-R-large: trained on InferBR (EN tests) / on SICK (PT tests)", rows_for("xl", main_systems)),
-        ("Base-size encoders: BERTimbau-base on InferBR (PT)", BASE_ROWS[:2]),
-        ("Base-size encoders, cross-lingual: XLM-R-base", BASE_ROWS[2:]),
+        (MONO_L, rows_for("mono", main_systems)),
+        (XL_L, rows_for("xl", main_systems)),
+        (MONO_B, BASE_ROWS[:2]),
+        (XL_B, BASE_ROWS[2:]),
     ]), encoding="utf-8")
     abl = [a for a in ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
     cls = [a for a in ABLATIONS if a[0] == "pair_cls"]
@@ -602,9 +614,9 @@ def write_combined() -> None:
                 + [("row", 0, j, False) for j in range(lex_pos + 1, len(abl))]
                 + [("rule",), ("row", 1, 0, False)])
     (OUT / "ablation.tex").write_text(combined_ablation([
-        ("Monolingual: RoBERTa-large (EN) / Albertina-900M (PT)", rows_for("mono", [ABLATIONS[0]])[0],
+        (MONO_L, rows_for("mono", [ABLATIONS[0]])[0],
          [(rows_for("mono", abl), "holm"), (lex, "holm"), (rows_for("mono", cls), "raw")], mono_order),
-        ("Cross-lingual, XLM-R-large", rows_for("xl", [ABLATIONS[0]])[0],
+        (XL_L, rows_for("xl", [ABLATIONS[0]])[0],
          [(rows_for("xl", abl), "holm"), (rows_for("xl", cls), "raw"), (xl_lex, "holm")], xl_order),
     ]), encoding="utf-8")
 
