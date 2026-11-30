@@ -26,16 +26,19 @@ with $p<0.05$; Breaking NLI is tied. The knowledge-graph baselines match \cls{} 
 below it out of distribution, and \model{} outperforms all three on AX-b and ConjNLI by 9.7 to 21.1
 points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.} 94.7) and improves
 ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with about half the seed standard
-deviation.
-\todo{Portuguese knowledge-graph baselines (experiment 0014, queued).}
+deviation. K-BERT, the only Portuguese knowledge-graph baseline finished so far (7 of 10 seeds), is
+the strongest system out of distribution: it improves on \cls{} on ASSIN, ASSIN~2 and SICK-BR
+($p<0.05$) and is 1.0 to 1.9 points above \model{} there, but 0.8 below it on InferBR.
+\todo{KGAnet and KGNLI in Portuguese, and K-BERT's last seeds (experiment 0014, running).}
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR ($-3.3$)
 and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR. From Portuguese to English,
 it improves ConjNLI (+3.4, $p<0.05$), AX-b and FraCaS (n.s.), and loses on Breaking NLI ($-6.0$,
-$p<0.05$). The knowledge-graph baselines transfer much worse, 10 to 32 points below \cls{} on every
-Portuguese set. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
+$p<0.05$). The knowledge-graph baselines transfer much worse: from English to Portuguese they are 12 to
+33 points below \cls{} on every set, and from Portuguese to English K-BERT is 4.4 to 12.9 points below
+it, while KGAnet failed to train in two of its first three seeds. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
 (+6.3, both $p<0.05$) from Portuguese to English and ties \cls{} on all four Portuguese sets.
-\todo{KGNLI EN$\to$PT partial; PT$\to$EN baselines; monolingual base-size rows (experiment 0014).}
+\todo{PT$\to$EN KGAnet and KGNLI; monolingual base-size rows (experiment 0014, running).}
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -53,7 +56,7 @@ Holm correction, and removing Wiktionary or WordNet changes AX-b, ConjNLI and Fr
 points, although Wiktionary alone links only 19\% of the training pairs (52\% for both). In Portuguese,
 with the larger encoder, no single component is needed: every ablation changes every score by at most
 1.3 points, yet the full model stays above \cls{} on ASSIN~2 and SICK-BR. Removing PT-LKB lowers the
-means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 on every set).
+means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 on every set), also when rerun.
 
 In transfer to Portuguese, every variant stays 3 to 7 points below \cls{} on InferBR, so the loss comes
 from the structured branch trained on English pairs, not from one component such as the Portuguese

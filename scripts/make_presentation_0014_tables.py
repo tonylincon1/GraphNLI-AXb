@@ -123,6 +123,20 @@ def main() -> None:
             ("KGNLI", E14, "xling_large_en_to_pt_graph_baselines", "kgnli_dual"),
             ("\\model{}", E14, "xling_large_en_to_pt_ablation", "coverage_pl_v1"),
         ], PT, ref=0, midrules=(1, 4)),
+        "pt_baselines": table([
+            ("Albertina-900M \\cls{}", E14, "inferbr_pt_large_ablation", "pair_cls"),
+            ("K-BERT", E14, "inferbr_pt_large_graph_baselines", "kbert_injection"),
+            ("KGAnet", E14, "inferbr_pt_large_graph_baselines", "kganet_rel_gat"),
+            ("KGNLI", E14, "inferbr_pt_large_graph_baselines", "kgnli_dual"),
+            ("\\model{}", E14, "inferbr_pt_large_ablation", "coverage_pl_v1"),
+        ], PT, ref=0, midrules=(1, 4)),
+        "xl_baselines_en": table([
+            ("XLM-R-large \\cls{}", E14, "xling_large_pt_to_en_ablation", "pair_cls"),
+            ("K-BERT", E14, "xling_large_pt_to_en_graph_baselines", "kbert_injection"),
+            ("KGAnet", E14, "xling_large_pt_to_en_graph_baselines", "kganet_rel_gat"),
+            ("KGNLI", E14, "xling_large_pt_to_en_graph_baselines", "kgnli_dual"),
+            ("\\model{}", E14, "xling_large_pt_to_en_ablation", "coverage_pl_v1"),
+        ], EN, ref=0, midrules=(1, 4)),
     }
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")

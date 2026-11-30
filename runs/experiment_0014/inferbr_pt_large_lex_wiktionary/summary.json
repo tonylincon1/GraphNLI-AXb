@@ -5031,7 +5031,7 @@
       "best_validation_metric": 0.5284681795844985,
       "early_stopped": false,
       "stopped_epoch": 0,
-      "elapsed_seconds": 8975.389558076859,
+      "elapsed_seconds": 9003.053008794785,
       "history": [
         {
           "epoch": 1,

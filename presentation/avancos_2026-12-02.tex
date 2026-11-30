@@ -56,12 +56,12 @@
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
 \begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 375 de 480 runs prontos, contando os novos encoders base (215 de 380 na última reunião).
+\item \textbf{Experimento 0014:} 400 de 580 runs prontos, contando os encoders base (215 de 380 na última reunião, sem eles).
   \begin{itemize}\small
   \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
   \item Ablação \textbf{PT$\to$EN} completa.
-  \item Léxicos do português (só PT-LKB / só Wiktionary): 19 de 20; falta repetir a seed que divergiu.
-  \item Primeiros \textbf{baselines de grafo} com XLM-R-large (EN$\to$PT).
+  \item Léxicos do português completos; a seed que divergiu deu \textbf{o mesmo resultado} ao ser repetida.
+  \item \textbf{Baselines de grafo} EN$\to$PT completos; PT$\to$EN e português (Albertina) rodando.
   \item \textbf{Encoders base} em todos os cenários: RoBERTa-base, Albertina-100M e XLM-R-base (do 0011), com [CLS], \model{} e baselines de grafo.
   \end{itemize}
 \item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders grandes.
@@ -77,12 +77,12 @@ Bloco & Encoder & Treino & O que compara & Runs & Status \\
 \midrule
 Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
-Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \running{} (19) \\
-Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \queued{} \\
+Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
+Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (7) \\
 \midrule
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
-Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (26) \\
+Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (43) \\
 Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
 \midrule
 Encoder base EN & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
@@ -92,8 +92,8 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{tabular}}\\[8pt]
 \raggedright\footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Máquina A ($\sim$1\,h por run): 34 baselines XL + 40 léxicos XL, previsão $\sim$3/12.
-\item Máquina B: 1 seed + 30 baselines PT ($\sim$2,4\,h por run, até $\sim$2/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$4/12.
+\item Máquina A: 17 baselines PT$\to$EN ($\sim$2\,h por run, até $\sim$2/12) + 40 léxicos XL ($\sim$1,1\,h por run), previsão $\sim$4/12.
+\item Máquina B: 23 baselines PT ($\sim$3 a 5\,h por run com o Albertina-900M, até $\sim$4/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$6/12.
 \end{itemize}
 \end{frame}
 
@@ -108,7 +108,14 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \begin{frame}{Português: qual léxico importa? (Albertina-900M, MCC)}
 \textit{\small Treino no InferBR; cada linha é o \model{} com um léxico diferente} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
 \centering\tab[0.78]{lex_pt}
-\take{\textbf{Como no inglês, o léxico quase não importa:} só PT-LKB fica a menos de meio ponto do modelo completo. A queda de \textbf{só Wiktionary} (e o desvio de $\pm$22) vem de \textbf{uma seed que divergiu} no treino (seed 1010, MCC $<$25 em tudo); nas outras 9 a diferença é de no máximo 1 ponto.}
+\take{\textbf{Como no inglês, o léxico quase não importa:} só PT-LKB fica a menos de meio ponto do modelo completo. A queda de \textbf{só Wiktionary} (e o desvio de $\pm$22) vem de \textbf{uma seed que divergiu} no treino (seed 1010, MCC $<$25 em tudo); repetida, ela diverge do mesmo jeito (o treino é determinístico). Nas outras 9 a diferença é de no máximo 1 ponto.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Português: baselines de grafo (Albertina-900M, MCC)}
+\textit{\small Treino no InferBR; testes em português} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o Albertina-900M [CLS]}\\[3pt]
+\centering\tab[0.8]{pt_baselines}
+\take{\textbf{Resultado novo e desfavorável:} com 7 de 10 seeds, o \textbf{K-BERT} é o melhor sistema fora da distribuição, \textbf{1.0 a 1.9 pontos} acima do \model{} no ASSIN, ASSIN\,2 e SICK-BR, e só perde no InferBR ($-$0.8). Diferente do inglês, onde o \model{} ganha de todos os baselines. KGAnet e KGNLI ainda na fila.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -122,7 +129,14 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \begin{frame}{Baselines de grafo na transferência EN$\to$PT (XLM-R-large, MCC)}
 \textit{\small Treino no SICK (inglês), testes em português} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o XLM-R-large [CLS]}\\[3pt]
 \centering\tab[0.8]{xl_baselines_pt}
-\take{\textbf{Os baselines de grafo transferem muito pior:} ficam \down{10 a 32 pontos} abaixo do [CLS] e com desvio de até $\pm$11. O \model{} também perde do [CLS] no InferBR e no ASSIN, mas fica \up{6 a 15 pontos} acima de todos os baselines. KGNLI ainda parcial (5 seeds); PT$\to$EN rodando.}
+\take{\textbf{Os baselines de grafo transferem muito pior:} ficam \down{12 a 33 pontos} abaixo do [CLS] e com desvio de até $\pm$14. O \model{} também perde do [CLS] no InferBR e no ASSIN, mas fica \up{6 a 15 pontos} acima de todos os baselines.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo na transferência PT$\to$EN (XLM-R-large, MCC)}
+\textit{\small Treino no InferBR (português), testes em inglês} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o XLM-R-large [CLS]}\\[3pt]
+\centering\tab[0.85]{xl_baselines_en}
+\take{\textbf{Mesmo padrão do EN$\to$PT:} o K-BERT fica \down{4.4 a 12.9 pontos} abaixo do [CLS] em todos os testes, e o \model{} fica acima dele em todos. O KGAnet \textbf{não treinou} em 2 das 3 primeiras seeds (a loss parou em $\sim$1,02, MCC perto de zero ou negativo). KGNLI ainda na fila.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -143,7 +157,7 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{itemize}
 \textbf{Falta}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Baselines de grafo no português e entre línguas.
+\item Baselines de grafo: KGAnet e KGNLI no português e no PT$\to$EN.
 \item Cortar de 14 para \textbf{8 páginas} (prazo do ARR: 4/1/2027).
 \end{itemize}
 \end{columns}
@@ -154,7 +168,7 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \small
 \begin{enumerate}\setlength{\itemsep}{5pt}
 \item \textbf{Inglês:} o ganho vem da \textbf{cobertura} e da regra lógica; léxico e grafo importam pouco.
-\item \textbf{Português (Albertina):} o \model{} ganha do [CLS] no ASSIN\,2 e no SICK-BR, mas \textbf{nenhum componente sozinho} explica o ganho.
+\item \textbf{Português (Albertina):} o \model{} ganha do [CLS] no ASSIN\,2 e no SICK-BR, mas \textbf{nenhum componente sozinho} explica o ganho, e o K-BERT (parcial) fica um pouco acima dele fora da distribuição.
 \item \textbf{O conflito nunca ajuda} e, no PT$\to$EN, atrapalha o Breaking NLI.
 \item \textbf{Transferência entre línguas é o ponto mais fraco:} PT$\to$EN ainda ganha no ConjNLI, mas EN$\to$PT perde no InferBR e no ASSIN. Mesmo assim, o \model{} transfere muito melhor que os baselines de grafo.
 \end{enumerate}
@@ -165,8 +179,7 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e encoders base (RoBERTa-base e Albertina-100M).
-\item Conferir se a seed 1010 do só Wiktionary converge no novo treino.
-\item Discutir a mensagem do artigo no português: ganho sem um componente responsável.
+\item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
 \end{frame}
