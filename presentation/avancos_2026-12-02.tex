@@ -99,25 +99,25 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 
 % --------------------------------------------------------------------------
 \begin{frame}{Ablação: resumo dos quatro cenários}
-\textit{\small O que acontece fora da distribuição ao tirar cada parte do \model{}}\\[4pt]
+\textit{\small O que muda fora da distribuição ao tirar cada parte do \model{}} \hfill {\scriptsize $^*$ $p<.05$ (Wilcoxon pareado, Holm)}\\[4pt]
 \centering\footnotesize
-\renewcommand{\arraystretch}{1.5}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\renewcommand{\arraystretch}{1.3}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R-large)} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 Tirar\ldots & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
 \midrule
-conflito & \textcolor{gray}{não muda} & \textcolor{gray}{não muda} & \up{melhora} o Breaking & \textcolor{gray}{não muda} \\
-léxico & \textcolor{gray}{não muda} & \textcolor{gray}{não muda}$^{\ddagger}$ & \textcolor{gray}{não muda} & \textcolor{gray}{não muda} \\
-grafo & \textcolor{gray}{não muda} & \textcolor{gray}{não muda} & \textcolor{gray}{não muda} & \textcolor{gray}{não muda} \\
-cobertura & \down{piora muito} (AX-b, Conj., FraCaS) & \textcolor{gray}{não muda} & \up{melhora} o Breaking & \textcolor{gray}{não muda} \\
-regra (MLP) & \down{piora muito} (AX-b, Conj.) & \textcolor{gray}{não muda} & \up{melhora} o Breaking, \down{piora} o FraCaS & \down{piora um pouco}$^{\S}$ \\
+conflito & \shortstack{\up{$\uparrow$} AX-b, Break.} & \shortstack{\up{$\uparrow$} ASSIN, SICK-BR} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} FraCaS} & \shortstack{\down{$\downarrow$} InferBR, ASSIN, SICK-BR} \\[3pt]
+léxico & \shortstack{\down{$\downarrow$} Conj.} & \textcolor{gray}{igual} & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} Conj.} & \shortstack{\down{$\downarrow$} ASSIN} \\[3pt]
+grafo & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} AX-b, Conj.} & \shortstack{\up{$\uparrow$} ASSIN, SICK-BR} & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} Conj.} & \shortstack{\up{$\uparrow$} ASSIN} \\[3pt]
+cobertura & \shortstack{\down{$\downarrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \textcolor{gray}{igual} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} Conj.} & \textcolor{gray}{igual} \\[3pt]
+regra (MLP) & \shortstack{\down{$\downarrow$} AX-b$^*$, Break., Conj.$^*$, FraCaS} & \shortstack{\up{$\uparrow$} ASSIN} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} FraCaS$^*$} & \shortstack{\down{$\downarrow$} os quatro} \\[3pt]
 \midrule
-\model{} vs.\ [CLS] & \up{melhor} no AX-b, Conj. e FraCaS & \up{melhor} no ASSIN\,2 e SICK-BR & \up{melhor} no Conj., \down{pior} no Breaking & \down{pior} no InferBR e ASSIN \\
+\model{} vs.\ [CLS] & \shortstack{\up{$\uparrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \shortstack{\up{$\uparrow$} ASSIN, ASSIN\,2$^*$, SICK-BR$^*$} & \shortstack{\up{$\uparrow$} AX-b, Conj.$^*$\\\down{$\downarrow$} Break.$^*$} & \shortstack{\down{$\downarrow$} InferBR$^*$, ASSIN$^*$} \\
 \bottomrule
 \end{tabular}}\\[3pt]
-\raggedright\scriptsize Melhora/piora: $p<.05$ com Holm; não muda: sem diferença significativa. $^{\S}$Sem significância. $^{\ddagger}$Tirando a seed 1010 do só Wiktionary, que diverge (também quando repetida).
-\take{\textbf{No inglês, o ganho vem da cobertura e da regra lógica.} No português, o ganho vem do ramo estruturado como um todo; tirar uma parte sozinha não faz falta. O \textbf{conflito nunca ajuda}, e no PT$\to$EN é o ramo estruturado inteiro que derruba o Breaking NLI.}
+\raggedright\scriptsize \up{$\uparrow$} melhora, \down{$\downarrow$} piora: testes em que a média muda pelo menos 1 ponto de MCC; igual: todas as mudanças abaixo de 1 ponto. Sem $^*$: diferença sem significância estatística.
+\take{\textbf{Só no inglês tirar uma parte piora com significância} (cobertura e regra). No português nada piora 1 ponto ou mais. O conflito só parece ajudar no EN$\to$PT, sem significância.}
 \end{frame}
 
 % --------------------------------------------------------------------------
