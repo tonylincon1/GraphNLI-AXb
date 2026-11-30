@@ -164,6 +164,29 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
+\begin{frame}{Resultados até agora}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & EN & PT & PT$\to$EN & EN$\to$PT \\
+\midrule
+\begin{tabular}[c]{@{}l@{}}\model{} ganha do [CLS]\\fora da distribuição?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny AX-b, Conj., FraCaS}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny ASSIN\,2, SICK-BR}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny ganha Conj., perde Break.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny perde InferBR, ASSIN}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}O ganho vem da\\cobertura e da regra?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny ablação com Holm}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny nenhuma parte sozinha}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny Conj. cai sem cobertura}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{--}\\[-1pt]{\tiny sem ganho}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}O conflito ajuda?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny parece, sem signif.}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}Léxico e grafo importam?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny K-BERT à frente (parcial)}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 6 a 15 pontos}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny metade do desvio}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[4pt]
+\begin{tabular}[c]{@{}l@{}}Com encoder base,\\ganha do [CLS]?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny SICK, Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny empata}\end{tabular} \\[4pt]
+\bottomrule
+\end{tabular}\\[0pt]
+{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad Encoders grandes, exceto na última linha.}
+\take{\textbf{No inglês o \model{} funciona como proposto.} No português ganha, mas sem mecanismo identificável e com o K-BERT à frente. A transferência é o ponto fraco.}
+\end{frame}
+
+% --------------------------------------------------------------------------
 \begin{frame}{Artigo: estado atual}
 \begin{columns}[c]
 \column{0.42\textwidth}
@@ -185,17 +208,6 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \item Cortar de 14 para \textbf{8 páginas} (prazo do ARR: 4/1/2027).
 \end{itemize}
 \end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Conclusões parciais do 0014}
-\small
-\begin{enumerate}\setlength{\itemsep}{5pt}
-\item \textbf{Inglês:} o ganho vem da \textbf{cobertura} e da regra lógica; léxico e grafo importam pouco.
-\item \textbf{Português (Albertina):} o \model{} ganha do [CLS] no ASSIN\,2 e no SICK-BR, mas \textbf{nenhum componente sozinho} explica o ganho, e o K-BERT (parcial) fica um pouco acima dele fora da distribuição.
-\item \textbf{O conflito nunca ajuda} e, no PT$\to$EN, atrapalha o Breaking NLI.
-\item \textbf{Transferência entre línguas é o ponto mais fraco:} PT$\to$EN ainda ganha no ConjNLI, mas EN$\to$PT perde no InferBR e no ASSIN. Mesmo assim, o \model{} transfere muito melhor que os baselines de grafo.
-\end{enumerate}
 \end{frame}
 
 % --------------------------------------------------------------------------
