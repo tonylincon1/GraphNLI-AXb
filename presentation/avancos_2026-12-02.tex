@@ -98,17 +98,26 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Português: ablação completa do Albertina-900M (MCC)}
-\textit{\small Treino no InferBR; cada linha tira uma parte do \model{}} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} completo}\\[3pt]
-\centering\tab[0.78]{pt_ablation}
-\take{\textbf{Nenhuma parte faz falta sozinha:} cada ablação muda no máximo 1,3 ponto, nenhuma significativa. No inglês (RoBERTa-large) é diferente: tirar a cobertura custa \down{$-$6.7 a $-$9.6} e trocar a regra por um MLP \down{$-$5.1 a $-$11.8}. Com o encoder grande do português o ganho do \model{} não se explica por nenhum componente isolado.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Português: qual léxico importa? (Albertina-900M, MCC)}
-\textit{\small Treino no InferBR; cada linha é o \model{} com um léxico diferente} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
-\centering\tab[0.78]{lex_pt}
-\take{\textbf{Como no inglês, o léxico quase não importa:} só PT-LKB fica a menos de meio ponto do modelo completo. A queda de \textbf{só Wiktionary} (e o desvio de $\pm$22) vem de \textbf{uma seed que divergiu} no treino (seed 1010, MCC $<$25 em tudo); repetida, ela diverge do mesmo jeito (o treino é determinístico). Nas outras 9 a diferença é de no máximo 1 ponto.}
+\begin{frame}{Ablação: resumo dos quatro cenários (MCC)}
+\textit{\small Diferença para o \model{} completo ao tirar cada parte, fora da distribuição} \hfill {\scriptsize $^*$ $p<.05$ com Holm}\\[4pt]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.45}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R-large)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Tirar\ldots & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
+\midrule
+conflito & $\approx$0 & $\approx$0 & Break. \up{+6.3$^*$} & $\approx$0 (ASSIN $-$4.1) \\
+léxico & $\approx$0 & $\approx$0$^{\ddagger}$ & $\approx$0 (Break. +4.5) & $\approx$0 \\
+grafo & $\approx$0 (Conj. $-$4.8) & $\approx$0 & $\approx$0 (Break. +4.0) & $\approx$0 \\
+cobertura & \down{$-$6.7 a $-$9.6$^*$} & $\approx$0 & Break. \up{+6.6$^*$}, Conj. \down{$-$3.2} & $\approx$0 \\
+regra (MLP) & \down{$-$5.1 e $-$11.8$^*$} & $\approx$0 & Break. \up{+7.8$^*$}, FraCaS \down{$-$2.9$^*$} & \down{$-$2.6 a $-$4.0} \\
+\midrule
+\model{} vs.\ [CLS] & \up{+4.9 a +8.6} & \up{+2.3 e +2.4} (ASSIN\,2, SICK-BR) & Conj. \up{+3.4}, Break. \down{$-$6.0} & InferBR, ASSIN \down{$-$3.3 e $-$4.0} \\
+\bottomrule
+\end{tabular}}\\[3pt]
+\raggedright\scriptsize $\approx$0: nenhuma diferença significativa e no máximo 3 pontos. $^{\ddagger}$Tirando a seed 1010 do só Wiktionary, que diverge (também quando repetida).
+\take{\textbf{No inglês, o ganho vem da cobertura e da regra lógica.} No português nenhuma parte faz falta sozinha. O \textbf{conflito nunca ajuda}, e no PT$\to$EN é o ramo estruturado inteiro que derruba o Breaking NLI. Léxico e grafo quase não importam em nenhum cenário.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -116,13 +125,6 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \textit{\small Treino no InferBR; testes em português} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o Albertina-900M [CLS]}\\[3pt]
 \centering\tab[0.8]{pt_baselines}
 \take{\textbf{Resultado novo e desfavorável:} com 7 de 10 seeds, o \textbf{K-BERT} é o melhor sistema fora da distribuição, \textbf{1.0 a 1.9 pontos} acima do \model{} no ASSIN, ASSIN\,2 e SICK-BR, e só perde no InferBR ($-$0.8). Diferente do inglês, onde o \model{} ganha de todos os baselines. KGAnet e KGNLI ainda na fila.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Entre línguas PT$\to$EN: ablação completa (XLM-R-large, MCC)}
-\textit{\small Treino no InferBR (português), testes em inglês} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} completo}\\[3pt]
-\centering\tab[0.82]{xl_pt_to_en_ablation}
-\take{\textbf{A perda no Breaking NLI vem do ramo estruturado inteiro:} tirar o conflito \up{+6.3}, a cobertura \up{+6.6} ou a regra \up{+7.8} recupera o Breaking (com correção de Holm). Já o ganho no ConjNLI depende da cobertura: sem ela cai \down{$-$3.2} ($p<.05$ sem correção). Sem léxico ou sem grafo só o Breaking sobe (+4.0 a +4.5), sem significância após Holm.}
 \end{frame}
 
 % --------------------------------------------------------------------------
