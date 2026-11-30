@@ -113,10 +113,11 @@ grafo & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} AX-b, Conj.} & \
 cobertura & \shortstack{\down{$\downarrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \textcolor{gray}{igual} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} Conj.} & \textcolor{gray}{igual} \\[3pt]
 regra (MLP) & \shortstack{\down{$\downarrow$} AX-b$^*$, Break., Conj.$^*$, FraCaS} & \shortstack{\up{$\uparrow$} ASSIN} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} FraCaS$^*$} & \shortstack{\down{$\downarrow$} os quatro} \\[3pt]
 \midrule
-\model{} vs.\ [CLS] & \shortstack{\up{$\uparrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \shortstack{\up{$\uparrow$} ASSIN, ASSIN\,2$^*$, SICK-BR$^*$} & \shortstack{\up{$\uparrow$} AX-b, Conj.$^*$\\\down{$\downarrow$} Break.$^*$} & \shortstack{\down{$\downarrow$} InferBR$^*$, ASSIN$^*$} \\
+\model{} vs.\ [CLS] (grandes) & \shortstack{\up{$\uparrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \shortstack{\up{$\uparrow$} ASSIN, ASSIN\,2$^*$, SICK-BR$^*$} & \shortstack{\up{$\uparrow$} AX-b, Conj.$^*$\\\down{$\downarrow$} Break.$^*$} & \shortstack{\down{$\downarrow$} InferBR$^*$, ASSIN$^*$} \\[12pt]
+\model{} vs.\ [CLS] (base) & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \shortstack{\up{$\uparrow$} SICK$^*$, AX-b, Conj.$^*$, FraCaS\\\down{$\downarrow$} Break.} & \down{$\downarrow$} ASSIN \\
 \bottomrule
 \end{tabular}}\\[3pt]
-\raggedright\scriptsize \up{$\uparrow$} melhora, \down{$\downarrow$} piora: testes em que a média muda pelo menos 1 ponto de MCC; igual: todas as mudanças abaixo de 1 ponto. Sem $^*$: diferença sem significância estatística.
+\raggedright\scriptsize \up{$\uparrow$} melhora, \down{$\downarrow$} piora: testes em que a média muda pelo menos 1 ponto de MCC; igual: todas as mudanças abaixo de 1 ponto. Sem $^*$: diferença sem significância estatística. Ablação só com encoders grandes; base: RoBERTa-base, Albertina-100M, XLM-R-base.
 \take{\textbf{Só no inglês tirar uma parte piora com significância} (cobertura e regra). No português nada piora 1 ponto ou mais. O conflito só parece ajudar no EN$\to$PT, sem significância.}
 \end{frame}
 
@@ -139,22 +140,27 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder grande, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. Mesmo assim, transfere muito melhor que os baselines de grafo.}
 \end{frame}
 
+% --------------------------------------------------------------------------
 \begin{frame}{Baselines de grafo: resumo}
 \textit{\small K-BERT, KGAnet e KGNLI com o mesmo encoder e o mesmo treino do \model{}, fora da distribuição}\\[4pt]
 \centering\footnotesize
-\renewcommand{\arraystretch}{1.6}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\renewcommand{\arraystretch}{1.3}\resizebox{\linewidth}{!}{\begin{tabular}{@{}llcccc@{}}
 \toprule
- & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R-large)} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
+ & & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+ & & EN & PT & PT$\to$EN & EN$\to$PT \\
 \midrule
-K-BERT & \multirow{3}{*}{\shortstack{\down{abaixo do [CLS]}\\e do \model{}}} & \textbf{o melhor}: um pouco acima do \model{}$^{\S}$ & \down{abaixo do [CLS]} e do \model{} & \multirow{3}{*}{\shortstack{\down{muito abaixo do [CLS]}\\e do \model{} em tudo}} \\
-KGAnet & & \textcolor{gray}{na fila} & \down{não treinou} em 2 de 3 seeds$^{\S}$ & \\
-KGNLI & & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \\
+\multirow{3}{*}{\rotatebox{90}{\scriptsize grandes}} & K-BERT & \multirow{3}{*}{\shortstack{\down{abaixo do [CLS]}\\e do \model{}}} & \textbf{o melhor}: um pouco acima do \model{}$^{\S}$ & \down{abaixo do [CLS]} e do \model{} & \multirow{3}{*}{\shortstack{\down{muito abaixo do [CLS]}\\e do \model{} em tudo}} \\
+ & KGAnet & & \textcolor{gray}{na fila} & \down{não treinou} em 2 de 3 seeds$^{\S}$ & \\
+ & KGNLI & & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \\
+\midrule
+\multirow{3}{*}{\rotatebox{90}{\scriptsize base}} & K-BERT & \multirow{3}{*}{\textcolor{gray}{na fila}} & \multirow{3}{*}{\textcolor{gray}{na fila}} & \down{abaixo do [CLS]} e do \model{} & \multirow{3}{*}{\shortstack{\down{muito abaixo do [CLS]}\\e do \model{} (20 a 30 pontos)}} \\
+ & KGAnet & & & \multirow{2}{*}{\shortstack{perto do [CLS], \down{abaixo do \model{}}\\no SICK e no FraCaS}} & \\
+ & KGNLI & & & & \\
 \bottomrule
 \end{tabular}}\\[3pt]
-\raggedright\scriptsize Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes fora da distribuição. $^{\S}$Parcial: K-BERT no PT com 7 de 10 seeds, KGAnet no PT$\to$EN com 3.
-\take{\textbf{Os baselines de grafo perdem do \model{} em quase todo lugar}, principalmente na transferência entre línguas. \textbf{A exceção é o português:} o K-BERT com o Albertina-900M fica um pouco acima do \model{} no ASSIN, ASSIN\,2 e SICK-BR. KGAnet e KGNLI ainda vão dizer se isso vale para os outros baselines.}
+\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: K-BERT no PT com 7 de 10 seeds, KGAnet no PT$\to$EN com 3.
+\take{\textbf{Os baselines de grafo perdem do \model{} em quase todo lugar}, principalmente na transferência, com os dois tamanhos de encoder. \textbf{A exceção é o português com o Albertina-900M:} o K-BERT fica um pouco acima do \model{}.}
 \end{frame}
 
 % --------------------------------------------------------------------------
