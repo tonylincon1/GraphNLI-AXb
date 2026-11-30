@@ -164,7 +164,7 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Resultados até agora}
+\begin{frame}{Resultados até agora: encoders grandes}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -180,11 +180,33 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \begin{tabular}[c]{@{}l@{}}WordNet / PT-LKB\\fazem falta?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny até 0,6 ponto}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny sem a seed que diverge}\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} \\[1pt]
 \begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny K-BERT à frente (parcial)}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 6 a 15 pontos}\end{tabular} \\[1pt]
 \begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny metade do desvio}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}Com encoder base,\\ganha do [CLS]?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny SICK, Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny empata}\end{tabular} \\[1pt]
 \bottomrule
 \end{tabular}\\[0pt]
-{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad Encoders grandes, exceto na última linha.}
+{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad RoBERTa-large (EN), Albertina-900M (PT), XLM-R-large (entre línguas).}
 \take{\textbf{No inglês o \model{} funciona como proposto.} No português ganha, mas sem mecanismo identificável e com o K-BERT à frente. A transferência é o ponto fraco.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Resultados até agora: encoders base}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & EN & PT & PT$\to$EN & EN$\to$PT \\
+\midrule
+\begin{tabular}[c]{@{}l@{}}\model{} ganha do [CLS]\\fora da distribuição?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny SICK, Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny empata}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}O ganho vem da\\cobertura e da regra?\end{tabular} & \textcolor{gray}{sem ablação} & \textcolor{gray}{sem ablação} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny cobertura com Holm, regra sem}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{--}\\[-1pt]{\tiny sem ganho}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}O conflito ajuda?\end{tabular} & \textcolor{gray}{sem ablação} & \textcolor{gray}{sem ablação} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny parece, sem signif.}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}Léxico (todo) e grafo\\importam?\end{tabular} & \textcolor{gray}{sem ablação} & \textcolor{gray}{sem ablação} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny SICK e Conj., com Holm}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny tirar o grafo melhora SICK-BR}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}WordNet / PT-LKB\\fazem falta?\end{tabular} & \textcolor{gray}{sem ablação} & \textcolor{gray}{sem ablação} & \textcolor{gray}{não testado} & \textcolor{gray}{não testado} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 20 a 30 pontos}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny no SICK e no Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} \\[1pt]
+\bottomrule
+\end{tabular}\\[0pt]
+{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad RoBERTa-base (EN), Albertina-100M (PT), XLM-R-base (entre línguas, do 0011).}
+\take{\textbf{Com o encoder menor o mecanismo aparece:} no PT$\to$EN tirar cobertura, léxico ou grafo piora com significância, ao contrário do XLM-R-large. RoBERTa-base e Albertina-100M ainda na fila ($\sim$6/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------
