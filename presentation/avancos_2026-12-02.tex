@@ -150,16 +150,16 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
  & & EN & PT & PT$\to$EN & EN$\to$PT \\
 \midrule
-\multirow{3}{*}{\rotatebox{90}{\scriptsize grandes}} & K-BERT & \multirow{3}{*}{\shortstack{\down{abaixo do [CLS]}\\e do \model{}}} & \textbf{o melhor}: um pouco acima do \model{} & \down{abaixo do [CLS]} e do \model{} & \multirow{3}{*}{\shortstack{\down{muito abaixo do [CLS]}\\e do \model{} em tudo}} \\
- & KGAnet & & \textcolor{gray}{rodando (1 seed)} & \down{não treinou} em 2 de 8 seeds$^{\S}$ & \\
+\multirow{3}{*}{\rotatebox{90}{\scriptsize grandes}} & K-BERT & \multirow{3}{*}{\shortstack{\up{abaixo do [CLS]}\\\up{e do \model{}}}} & \down{o melhor: um pouco acima do \model{}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{} em tudo}}} \\
+ & KGAnet & & \textcolor{gray}{rodando (1 seed)} & \textbf{não treinou} em 2 de 8 seeds$^{\S}$ & \\
  & KGNLI & & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \\
 \midrule
-\multirow{3}{*}{\rotatebox{90}{\scriptsize base}} & K-BERT & \multirow{3}{*}{\textcolor{gray}{na fila}} & \multirow{3}{*}{\textcolor{gray}{na fila}} & \down{abaixo do [CLS]} e do \model{} & \multirow{3}{*}{\shortstack{\down{muito abaixo do [CLS]}\\e do \model{} (20 a 30 pontos)}} \\
- & KGAnet & & & \multirow{2}{*}{\shortstack{perto do [CLS], \down{abaixo do \model{}}\\no SICK e no FraCaS}} & \\
+\multirow{3}{*}{\rotatebox{90}{\scriptsize base}} & K-BERT & \multirow{3}{*}{\textcolor{gray}{na fila}} & \multirow{3}{*}{\textcolor{gray}{na fila}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{}} (20 a 30 pontos)}} \\
+ & KGAnet & & & \multirow{2}{*}{\shortstack{perto do [CLS], \up{abaixo do \model{}}\\no SICK e no FraCaS}} & \\
  & KGNLI & & & & \\
 \bottomrule
 \end{tabular}}\\[3pt]
-\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: KGAnet no PT$\to$EN com 8 de 10 seeds.
+\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). \up{Verde}: bom para o \model{}; \down{vermelho}: baseline melhor que o \model{}. Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: KGAnet no PT$\to$EN com 8 de 10 seeds.
 \take{\textbf{Os baselines de grafo perdem do \model{} em quase todo lugar}, principalmente na transferência, com os dois tamanhos de encoder. \textbf{A exceção é o português com o Albertina-900M:} o K-BERT fica um pouco acima do \model{}.}
 \end{frame}
 
