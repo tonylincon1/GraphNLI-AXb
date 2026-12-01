@@ -126,11 +126,13 @@ def with_n(label: str, data: dict | None) -> str:
 
 
 def cell(values: list[float], bold: bool, mark: str) -> str:
-    mean, sd = 100 * np.mean(values), 100 * np.std(values, ddof=1)
+    mean = 100 * np.mean(values)
     text = f"{mean:.1f}"
     if bold:
         text = f"\\best{{{text}}}"
-    return f"{text}{mark}\\,{{\\tiny$\\pm${sd:.1f}}}"
+    if len(values) < 2:  # a single seed has no SD
+        return f"{text}{mark}"
+    return f"{text}{mark}\\,{{\\tiny$\\pm${100 * np.std(values, ddof=1):.1f}}}"
 
 
 def delta_cell(variant: dict, full: dict, key: str, mark: str) -> str:

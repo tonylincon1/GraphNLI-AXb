@@ -26,17 +26,17 @@ with $p<0.05$; Breaking NLI is tied. The knowledge-graph baselines match \cls{} 
 below it out of distribution, and \model{} outperforms all three on AX-b and ConjNLI by 9.7 to 21.1
 points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.} 94.7) and improves
 ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with about half the seed standard
-deviation. K-BERT, the only Portuguese knowledge-graph baseline finished so far (7 of 10 seeds), is
+deviation. K-BERT, the first Portuguese knowledge-graph baseline to finish, is
 the strongest system out of distribution: it improves on \cls{} on ASSIN, ASSIN~2 and SICK-BR
-($p<0.05$) and is 1.0 to 1.9 points above \model{} there, but 0.8 below it on InferBR.
-\todo{KGAnet and KGNLI in Portuguese, and K-BERT's last seeds (experiment 0014, running).}
+($p<0.05$) and is 0.7 to 1.5 points above \model{} there, but 0.7 below it on InferBR.
+\todo{KGAnet and KGNLI in Portuguese (experiment 0014, running).}
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR ($-3.3$)
 and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR. From Portuguese to English,
 it improves ConjNLI (+3.4, $p<0.05$), AX-b and FraCaS (n.s.), and loses on Breaking NLI ($-6.0$,
 $p<0.05$). The knowledge-graph baselines transfer much worse: from English to Portuguese they are 12 to
 33 points below \cls{} on every set, and from Portuguese to English K-BERT is 4.4 to 12.9 points below
-it, while KGAnet failed to train in two of its first three seeds. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
+it, while KGAnet failed to train in two of its first eight seeds. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
 (+6.3, both $p<0.05$) from Portuguese to English and ties \cls{} on all four Portuguese sets.
 \todo{PT$\to$EN KGAnet and KGNLI; monolingual base-size rows (experiment 0014, running).}
 
