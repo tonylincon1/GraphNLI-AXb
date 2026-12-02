@@ -69,6 +69,38 @@ def ABL(exp, pipeline):
         ("$-$ cobertura", "no_coverage"), ("MLP no lugar da regra", "mlp_head")]]
 
 
+def half(exp, pipeline, tests):
+    """Cells for [CLS] and COVER on one half of the main table; dagger = COVER vs [CLS]."""
+    cls, cov = (load(exp, pipeline, v, tests) for v in ("pair_cls", "coverage_pl_v1"))
+    out = [[], []]
+    for key, _, _ in tests:
+        m = [np.mean([s[key] for s in d.values()]) for d in (cls, cov)]
+        p = mpt.paired_p(cov, cls, key)
+        out[0].append(mpt.cell([s[key] for s in cls.values()], m[0] > m[1], ""))
+        out[1].append(mpt.cell([s[key] for s in cov.values()], m[1] > m[0],
+                               "$^{\\dagger}$" if p is not None and p < 0.05 else ""))
+    return out
+
+
+def main_large() -> str:
+    """CLS vs COVER with the large encoders, English tests left and Portuguese right."""
+    groups = [("Monolíngue", "RoBERTa-large (treino SICK)", "Albertina-900M (treino InferBR)",
+               half(E11, "sick_en_ablation", EN), half(E14, "inferbr_pt_large_ablation", PT)),
+              ("Entre línguas", "XLM-R-large (treino InferBR)", "XLM-R-large (treino SICK)",
+               half(E14, "xling_large_pt_to_en_ablation", EN), half(E14, "xling_large_en_to_pt_ablation", PT))]
+    lines = [f"\\begin{{tabular}}{{@{{}}l{'c' * len(EN)}{'c' * len(PT)}@{{}}}}", "\\toprule",
+             f" & \\multicolumn{{{len(EN)}}}{{c}}{{Testes em inglês}} & \\multicolumn{{{len(PT)}}}{{c}}{{Testes em português}} \\\\",
+             f"\\cmidrule(lr){{2-{len(EN) + 1}}}\\cmidrule(l){{{len(EN) + 2}-{len(EN) + len(PT) + 1}}}",
+             "Sistema & " + " & ".join(h for _, h, _ in EN + PT) + " \\\\"]
+    for title, en, pt, (cen, ccov), (pcls, pcov) in [(g[0], g[1], g[2], g[3], g[4]) for g in groups]:
+        lines += ["\\midrule", f"\\textbf{{{title}}} & \\multicolumn{{{len(EN)}}}{{c}}{{\\textit{{{en}}}}} & "
+                  f"\\multicolumn{{{len(PT)}}}{{c}}{{\\textit{{{pt}}}}} \\\\",
+                  "\\cls{} & " + " & ".join(cen + pcls) + " \\\\",
+                  "\\model{} & " + " & ".join(ccov + pcov) + " \\\\"]
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -138,6 +170,7 @@ def main() -> None:
             ("\\model{}", E14, "xling_large_pt_to_en_ablation", "coverage_pl_v1"),
         ], EN, ref=0, midrules=(1, 4)),
     }
+    tables["main_large"] = main_large()
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
         print(OUT / f"{name}.tex")
