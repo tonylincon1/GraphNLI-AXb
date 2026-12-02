@@ -176,14 +176,14 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{
 \begin{frame}{Baselines de grafo: \eL{encoders large} (MCC)}
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_large}
-\take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT eles ficam \up{12 a 33 pontos} abaixo do [CLS]. \textbf{Português:} K-BERT e KGAnet ficam no nível do \model{} (o K-BERT ganha no SICK-BR e perde no InferBR). \textbf{PT$\to$EN:} o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
+\take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT fica \up{6 a 15 pontos} acima do melhor deles. \textbf{Português:} K-BERT e KGAnet ficam no nível do \model{} (o K-BERT ganha no SICK-BR e perde no InferBR). \textbf{PT$\to$EN:} o KGNLI fica 1 a 3 pontos abaixo do \model{}, mas \down{5.5 acima} no Breaking.}
 \end{frame}
 
 % --------------------------------------------------------------------------
 \begin{frame}{Baselines de grafo: \eB{encoders base} (MCC)}
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_base}
-\take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN o K-BERT fica abaixo do [CLS], e KGAnet e KGNLI ficam perto dele, todos abaixo do \model{} no SICK. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
+\take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN todos ficam abaixo dele no SICK, e o K-BERT também no Breaking e no ConjNLI. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------

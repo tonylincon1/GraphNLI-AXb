@@ -101,7 +101,7 @@ def main_large() -> str:
     return "\n".join(lines) + "\n"
 
 
-SYSTEMS = [("\\cls{}", "pair_cls"), ("K-BERT", "kbert_injection"), ("KGAnet", "kganet_rel_gat"),
+SYSTEMS = [("K-BERT", "kbert_injection"), ("KGAnet", "kganet_rel_gat"),
            ("KGNLI", "kgnli_dual"), ("\\model{}", "coverage_pl_v1")]
 
 
