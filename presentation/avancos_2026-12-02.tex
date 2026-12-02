@@ -56,7 +56,7 @@
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
 \begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 409 de 580 runs prontos, contando os encoders base (215 de 380 na última reunião, sem eles).
+\item \textbf{Experimento 0014:} 429 de 580 runs prontos, contando os encoders base (215 de 380 na última reunião, sem eles).
   \begin{itemize}\small
   \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
   \item Ablação \textbf{PT$\to$EN} completa.
@@ -78,11 +78,11 @@ Bloco & Encoder & Treino & O que compara & Runs & Status \\
 Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
 Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
-Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (11) \\
+Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (20) \\
 \midrule
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
-Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (48) \\
+Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (59) \\
 Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
 \midrule
 Encoder base EN & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
@@ -92,8 +92,8 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{tabular}}\\[8pt]
 \raggedright\footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Máquina A: 12 baselines PT$\to$EN ($\sim$1,5 a 2\,h por run, até $\sim$2/12) + 40 léxicos XL ($\sim$1,1\,h por run), previsão $\sim$4/12.
-\item Máquina B: 19 baselines PT ($\sim$3 a 4\,h por run com o Albertina-900M, até $\sim$4/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$6/12.
+\item Máquina A: 1 baseline PT$\to$EN + 40 léxicos XL ($\sim$1,1\,h por run), previsão $\sim$4/12.
+\item Máquina B: 10 runs do KGNLI no PT ($\sim$3,5\,h por run, até $\sim$3/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$5/12.
 \end{itemize}
 \end{frame}
 
@@ -137,7 +137,7 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \bottomrule
 \end{tabular}}\\[3pt]
 \raggedright\scriptsize Melhor/pior: paired Wilcoxon $p<.05$ (10 seeds). XLM-R-base do experimento 0011.
-\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder grande, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. Mesmo assim, transfere muito melhor que os baselines de grafo.}
+\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder grande, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -151,16 +151,16 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
  & & EN & PT & PT$\to$EN & EN$\to$PT \\
 \midrule
 \multirow{3}{*}{\rotatebox{90}{\scriptsize grandes}} & K-BERT & \multirow{3}{*}{\shortstack{\up{abaixo do [CLS]}\\\up{e do \model{}}}} & \down{o melhor: um pouco acima do \model{}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{} em tudo}}} \\
- & KGAnet & & \textcolor{gray}{rodando (1 seed)} & \textbf{não treinou} em 2 de 8 seeds$^{\S}$ & \\
- & KGNLI & & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \\
+ & KGAnet & & empata com o [CLS] e o \model{} & \textbf{não treinou} em 2 de 10 seeds & \\[8pt]
+ & KGNLI & & \textcolor{gray}{rodando} & \shortstack{perto do [CLS]; \up{abaixo do \model{}},\\exceto no Breaking (\down{acima})$^{\S}$} & \\
 \midrule
 \multirow{3}{*}{\rotatebox{90}{\scriptsize base}} & K-BERT & \multirow{3}{*}{\textcolor{gray}{na fila}} & \multirow{3}{*}{\textcolor{gray}{na fila}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{}} (20 a 30 pontos)}} \\
  & KGAnet & & & \multirow{2}{*}{\shortstack{perto do [CLS], \up{abaixo do \model{}}\\no SICK e no FraCaS}} & \\
  & KGNLI & & & & \\
 \bottomrule
 \end{tabular}}\\[3pt]
-\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). \up{Verde}: bom para o \model{}; \down{vermelho}: baseline melhor que o \model{}. Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: KGAnet no PT$\to$EN com 8 de 10 seeds.
-\take{\textbf{Os baselines de grafo perdem do \model{} em quase todo lugar}, principalmente na transferência, com os dois tamanhos de encoder. \textbf{A exceção é o português com o Albertina-900M:} o K-BERT fica um pouco acima do \model{}.}
+\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). \up{Verde}: bom para o \model{}; \down{vermelho}: baseline melhor que o \model{}. Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: KGNLI no PT$\to$EN com 9 de 10 seeds.
+\take{\textbf{No inglês e no EN$\to$PT os baselines de grafo perdem do \model{}}, com os dois tamanhos de encoder. \textbf{No português eles empatam (KGAnet) ou ficam um pouco acima (K-BERT)}, e no PT$\to$EN o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -177,7 +177,7 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \begin{tabular}[c]{@{}l@{}}O ganho vem da\\cobertura e da regra?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny ablação com Holm}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny nenhuma parte sozinha}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny Conj. cai sem cobertura}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{--}\\[-1pt]{\tiny sem ganho}\end{tabular} \\[1pt]
 \begin{tabular}[c]{@{}l@{}}Léxico (todo) e grafo\\importam?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[1pt]
 \begin{tabular}[c]{@{}l@{}}WordNet / PT-LKB\\fazem falta?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny até 0,6 ponto}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny sem ele cai 5,6 a 7,4, sem signif.}\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny K-BERT um pouco à frente}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 6 a 15 pontos}\end{tabular} \\[1pt]
+\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny K-BERT um pouco à frente}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny KGNLI ganha no Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 6 a 15 pontos}\end{tabular} \\[1pt]
 \begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny metade do desvio}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[1pt]
 \bottomrule
 \end{tabular}\\[0pt]
