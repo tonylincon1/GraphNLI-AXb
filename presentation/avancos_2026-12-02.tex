@@ -69,31 +69,28 @@
 \vspace{-10pt}
 \begin{columns}[T,onlytextwidth]
 \column{0.325\textwidth}
-\begin{tcolorbox}[colback=logic!8, colframe=logic, title=\textbf{Concluído}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
-\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item Ablação do \textbf{Albertina-900M}
-\item Ablação \textbf{PT$\to$EN}
-\item \textbf{Léxicos} do português\\{\color{black!55}seed 1010 repetida diverge de novo}
-\item Baselines de grafo \textbf{EN$\to$PT}
-\item \textbf{K-BERT} e \textbf{KGAnet} no PT e no PT$\to$EN
+\begin{tcolorbox}[colback=logic!8, colframe=logic, title=\textbf{Concluído}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=3.9cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{Encoders large}: \model{} vs [CLS] e ablação, nos quatro cenários
+\item \textbf{Léxicos} no inglês e no português
+\item Quase todos os \textbf{baselines de grafo}
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
-\begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
-\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \textbf{KGNLI} no português\\{\color{black!55}máquina B, até $\sim$3/12}
-\item Última seed do \textbf{KGNLI PT$\to$EN}\\{\color{black!55}máquina A}
-\item \textbf{Léxicos} com XLM-R-large\\{\color{black!55}máquina A, até $\sim$4/12}
+\begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=3.9cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Últimos \textbf{baselines de grafo} (KGNLI)
+\item \textbf{Léxicos} na transferência entre línguas
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
-\begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
-\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \textbf{RoBERTa-base} e \textbf{Albertina-100M}: [CLS], \model{} e baselines\\{\color{black!55}$\sim$5/12}
-\item \textbf{Ablação} e \textbf{léxicos} dos três encoders base\\{\color{black!55}$\sim$6/12}
+\begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=3.9cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{Encoders base} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
+\item \textbf{Ablação e léxicos} dos encoders base
 \end{itemize}
 \end{tcolorbox}
 \end{columns}
