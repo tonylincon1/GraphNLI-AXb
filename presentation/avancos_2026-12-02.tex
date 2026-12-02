@@ -64,7 +64,7 @@
   \item \textbf{Baselines de grafo} EN$\to$PT completos; PT$\to$EN e português (Albertina) rodando; K-BERT no português completo.
   \item \textbf{Encoders base} em todos os cenários: RoBERTa-base, Albertina-100M e XLM-R-base (do 0011), com [CLS], \model{} e baselines de grafo.
   \end{itemize}
-\item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders grandes.
+\item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders large.
 \end{enumerate}
 \end{frame}
 
@@ -98,14 +98,36 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Resultados principais: encoders grandes (MCC)}
-\textit{\small [CLS] contra o \model{} com o mesmo encoder, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
-\centering\tab[0.98]{main_large}
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries \model{} vs [CLS]\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{\model{} vs [CLS]: encoders large (MCC)}
+\textit{\small Mesmo encoder, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
+\centering\tab[0.98]{cls_large}
 \take{\textbf{Monolíngue:} o \model{} empata no InferBR e no SICK e ganha fora da distribuição (\up{+4.9 a +8.6} no inglês, \up{+2.3} no ASSIN\,2 e no SICK-BR). \textbf{Entre línguas:} ganha só no ConjNLI (PT$\to$EN) e perde no Breaking, no InferBR e no ASSIN.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: encoders grandes (MCC)}
+\begin{frame}{\model{} vs [CLS]: encoders base (MCC)}
+\textit{\small Mesmo encoder, 10 seeds; XLM-R-base do experimento 0011} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
+\centering\tab[0.98]{cls_base}
+\take{\textbf{XLM-R-base:} o \model{} ganha no SICK e no ConjNLI (\up{+4.8} e \up{+6.3}) no PT$\to$EN e empata nos quatro testes do EN$\to$PT, melhor que o XLM-R-large na transferência. \textbf{Monolíngue} (RoBERTa-base, Albertina-100M): na fila, previsão $\sim$5/12.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{26}{32}\selectfont\bfseries \model{} vs métodos de grafo\par}
+\vspace{0.6cm}{\large K-BERT, KGAnet e KGNLI\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo: encoders large (MCC)}
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_large}
 \take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT eles ficam \up{12 a 33 pontos} abaixo do [CLS]. \textbf{Português:} K-BERT e KGAnet ficam no nível do \model{} (o K-BERT ganha no SICK-BR e perde no InferBR). \textbf{PT$\to$EN:} o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
@@ -116,6 +138,13 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_base}
 \take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN o K-BERT fica abaixo do [CLS], e KGAnet e KGNLI ficam perto dele, todos abaixo do \model{} no SICK. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Transferência entre línguas\par}
+\vfill
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -134,32 +163,40 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \bottomrule
 \end{tabular}}\\[3pt]
 \raggedright\scriptsize Melhor/pior: paired Wilcoxon $p<.05$ (10 seeds). XLM-R-base do experimento 0011.
-\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder grande, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
+\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder large, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: o que cada parte faz (encoders grandes)}
-\textit{\small Efeito de cada parte do \model{} fora da distribuição, medido ao tirá-la}\\[6pt]
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.2}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R-large)} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Parte & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
-\midrule
-conflito & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda o ASSIN}\end{tabular} \\[5pt]
-léxico & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
-grafo & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda o ConjNLI}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
-cobertura & \begin{tabular}[c]{@{}c@{}}\up{essencial}: AX-b, ConjNLI, FraCaS\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking\\[-1pt]{\tiny tendência: ajuda o ConjNLI}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
-regra lógica & \begin{tabular}[c]{@{}c@{}}\up{essencial}: AX-b, ConjNLI\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking,\\\up{ajuda} o FraCaS\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda nos quatro}\end{tabular} \\[5pt]
-\bottomrule
-\end{tabular}}\\[4pt]
-\raggedright\scriptsize \up{Essencial}/\up{ajuda}/\down{atrapalha}: $p<.05$ com Holm. Sem efeito: nenhuma diferença significativa. Tendência: diferença de 3 pontos ou mais, sem significância.
-\take{\textbf{Só no inglês há partes essenciais: a cobertura e a regra lógica.} No português nenhuma parte sozinha faz diferença. No PT$\to$EN o ramo estruturado atrapalha o Breaking NLI. Léxico, grafo e conflito não têm efeito significativo em nenhum cenário (fora o conflito no PT$\to$EN).}
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Ablação\par}
+\vspace{0.6cm}{\large O que cada parte do \model{} faz\par}
+\vfill
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Resultados até agora: encoders grandes}
+\begin{frame}{Ablação: grafo e léxico inteiro (encoders large)}
+\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_graph_lex}
+\take{\textbf{Nenhuma mudança é significativa.} As maiores: sem o grafo o ConjNLI cai 4.8 no inglês; no PT$\to$EN o Breaking sobe 4.0 a 4.5 sem o grafo ou sem o léxico. No português nada muda mais de 1 ponto.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: qual léxico (encoders large)}
+\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_lexicons}
+\take{\textbf{Inglês:} nenhuma fonte sozinha faz diferença (até 1.4 ponto). \textbf{Português:} sem o PT-LKB a média cai 5.6 a 7.4, sem significância: a queda vem de uma seed (1010), que não treina sem ele. \textbf{Entre línguas:} na fila ($\sim$4/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (encoders large)}
+\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_rule}
+\take{\textbf{Inglês:} cobertura e regra são essenciais (\down{$-$5.1 a $-$11.8}$^*$). \textbf{Português:} nada muda mais de 1.3 ponto. \textbf{PT$\to$EN:} tirar conflito, cobertura ou regra \up{melhora} o Breaking (+6.3 a +7.8$^*$), e a regra ajuda no FraCaS. O conflito nunca ajuda com significância.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Resultados até agora: encoders large}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lcccc@{}}

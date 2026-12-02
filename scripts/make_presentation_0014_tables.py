@@ -152,6 +152,61 @@ def baselines_grid(groups) -> str:
     return "\n".join(lines) + "\n"
 
 
+PT_LABELS = [("English tests", "Testes em inglês"), ("Portuguese tests", "Testes em português"),
+             ("System &", "Sistema &"), ("(full)", "(completo)"), ("$-$ conflict", "$-$ conflito"),
+             ("$-$ lexicon", "$-$ léxico"), ("$-$ graph", "$-$ grafo"), ("$-$ coverage", "$-$ cobertura"),
+             ("MLP head", "MLP no lugar da regra"), ("{all}", "{todo}"), (" all &", " todo &")]
+MONO_LP = ("Monolíngue", "RoBERTa-large (treino SICK)", "Albertina-900M (treino InferBR)")
+XL_LP = ("Entre línguas", "XLM-R-large (treino InferBR)", "XLM-R-large (treino SICK)")
+MONO_BP = ("Monolíngue", "RoBERTa-base (treino SICK)", "Albertina-100M (treino InferBR)")
+XL_BP = ("Entre línguas", "XLM-R-base (treino InferBR)", "XLM-R-base (treino SICK)")
+
+
+def paper_style(build):
+    """Run a make_paper_tables builder with its own settings (10 seeds, runs/ root); Portuguese labels."""
+    saved = mpt.EXP, mpt.N_SEEDS
+    mpt.EXP, mpt.N_SEEDS = ROOT / "runs", 10
+    try:
+        tex = build()
+    finally:
+        mpt.EXP, mpt.N_SEEDS = saved
+    for a, b in PT_LABELS:
+        tex = tex.replace(a, b)
+    tex = tex.replace("\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}l", "\\begin{tabular}{@{}l")
+    tex = tex.replace("\\end{tabular*}", "\\end{tabular}")
+    n = len(EN) + len(PT)
+    empty = " & " + " & ".join([""] * n) + " \\\\"  # a row whose runs have not finished
+    tex = "\n".join(l.split(" & ")[0] + f" & \\multicolumn{{{n}}}{{c}}{{\\textcolor{{gray}}{{na fila}}}} \\\\"
+                    if " & " in l and all(c.strip() in ("", "\\\\") for c in l.split(" & ")[1:]) else l
+                    for l in tex.split("\n"))
+    return tex
+
+
+def cls_vs_cover(base: bool) -> str:
+    systems = [mpt.MAIN_SYSTEMS[0], mpt.MAIN_SYSTEMS[-1]]
+    rows = mpt.base_rows if base else mpt.rows_for
+    mono, xl = (MONO_BP, XL_BP) if base else (MONO_LP, XL_LP)
+    return paper_style(lambda: mpt.combined_main([(mono, rows("mono", systems)), (xl, rows("xl", systems))]))
+
+
+def ablation_part(keep) -> str:
+    """Large-encoder ablation rows named in keep (variant names, or lexicon labels), with the paper's
+    Holm families (all five ablations; the two lexicon sources)."""
+    abl = [a for a in mpt.ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
+    E = mpt.E14
+    lex = [(lab, ([f"{E}/{en}"], "coverage_pl_v1"), ([f"{E}/{pt}"], "coverage_pl_v1"))
+           for lab, en, pt in mpt.LEXICON_SOURCES]
+    xl_lex = [(lab, ([f"{E}/xling_large_pt_to_en_lex_{n}"], "coverage_pl_v1"),
+               ([f"{E}/xling_large_en_to_pt_lex_{n}"], "coverage_pl_v1"))
+              for lab, n in (("Wiktionary", "no_wiktionary"), ("WordNet / PT-LKB", "no_wordnet_ptlkb"))]
+    order = [("row", 0, j, False) for j, (v, _) in enumerate(abl) if v in keep]
+    lex_order = [("row", 1, j, False, f"$-$ {lab}") for j, (lab, *_) in enumerate(lex) if lab in keep]
+    full = lambda h: mpt.rows_for(h, [mpt.ABLATIONS[0]])[0]
+    return paper_style(lambda: mpt.combined_ablation([
+        (MONO_LP, full("mono"), [(mpt.rows_for("mono", abl), "holm"), (lex, "holm")], order + lex_order),
+        (XL_LP, full("xl"), [(mpt.rows_for("xl", abl), "holm"), (xl_lex, "holm")], order + lex_order)]))
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -222,6 +277,12 @@ def main() -> None:
         ], EN, ref=0, midrules=(1, 4)),
     }
     tables["main_large"] = main_large()
+    tables["cls_large"] = cls_vs_cover(False)
+    tables["cls_base"] = cls_vs_cover(True)
+    tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
+    tables["abl_lexicons"] = ablation_part({"Wiktionary", "WordNet / PT-LKB"})
+    tables["abl_rule"] = ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
+                                        "coverage_pl_v1_mlp_head"})
     tables["baselines_large"] = baselines_grid([
         ("Monolíngue", "RoBERTa-large (treino SICK)", "Albertina-900M (treino InferBR)",
          (E11, "sick_en_ablation", ["sick_en_graph_baselines", "sick_en_kbert"]),

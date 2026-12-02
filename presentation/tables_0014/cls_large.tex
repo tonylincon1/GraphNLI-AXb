@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Testes em inglês} & \multicolumn{4}{c}{Testes em português} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-10}
+Sistema & SICK & AX-b & Break. & Conj. & FraCaS & InferBR & ASSIN & ASSIN\,2 & SICK-BR \\
+\midrule
+\textbf{Monolíngue} & \multicolumn{5}{c}{\textit{RoBERTa-large (treino SICK)}} & \multicolumn{4}{c}{\textit{Albertina-900M (treino InferBR)}} \\
+\cls{} & \best{86.0}\,{\tiny$\pm$0.9} & 38.2\,{\tiny$\pm$3.7} & \best{80.3}\,{\tiny$\pm$3.0} & 34.2\,{\tiny$\pm$4.5} & 19.6\,{\tiny$\pm$3.8} & 94.7\,{\tiny$\pm$1.0} & 67.7\,{\tiny$\pm$5.9} & 71.7\,{\tiny$\pm$2.6} & 63.9\,{\tiny$\pm$2.4} \\
+\model{} & 85.9\,{\tiny$\pm$0.6} & \best{43.1}$^{\dagger}$\,{\tiny$\pm$2.3} & 79.6\,{\tiny$\pm$4.2} & \best{40.1}$^{\dagger}$\,{\tiny$\pm$3.9} & \best{28.2}$^{\dagger}$\,{\tiny$\pm$3.3} & \best{95.1}\,{\tiny$\pm$0.5} & \best{70.7}\,{\tiny$\pm$3.5} & \best{74.0}$^{\dagger}$\,{\tiny$\pm$1.0} & \best{66.2}$^{\dagger}$\,{\tiny$\pm$1.2} \\
+\midrule
+\textbf{Entre línguas} & \multicolumn{5}{c}{\textit{XLM-R-large (treino InferBR)}} & \multicolumn{4}{c}{\textit{XLM-R-large (treino SICK)}} \\
+\cls{} & \best{72.2}\,{\tiny$\pm$1.4} & 36.8\,{\tiny$\pm$2.0} & \best{86.4}\,{\tiny$\pm$3.0} & 35.6\,{\tiny$\pm$2.7} & 25.8\,{\tiny$\pm$2.8} & \best{77.0}\,{\tiny$\pm$2.1} & \best{70.8}\,{\tiny$\pm$3.9} & \best{81.7}\,{\tiny$\pm$0.6} & \best{77.0}\,{\tiny$\pm$0.3} \\
+\model{} & 72.2\,{\tiny$\pm$1.7} & \best{38.8}\,{\tiny$\pm$1.6} & 80.4$^{\dagger}$\,{\tiny$\pm$5.2} & \best{39.0}$^{\dagger}$\,{\tiny$\pm$3.3} & \best{26.7}\,{\tiny$\pm$3.6} & 73.7$^{\dagger}$\,{\tiny$\pm$2.7} & 66.7$^{\dagger}$\,{\tiny$\pm$3.7} & 81.1\,{\tiny$\pm$1.3} & 76.6\,{\tiny$\pm$1.6} \\
+\bottomrule
+\end{tabular}
