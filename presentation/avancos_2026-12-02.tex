@@ -56,7 +56,7 @@
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
 \begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 529 de 780 runs prontos, contando os encoders base e as ablações deles (215 de 380 na última reunião, sem eles).
+\item \textbf{Experimento 0014:} 529 de 860 runs prontos, contando os encoders base com ablação e léxicos (215 de 380 na última reunião, sem eles).
   \begin{itemize}\small
   \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
   \item Ablação \textbf{PT$\to$EN} completa.
@@ -70,33 +70,39 @@
 
 % --------------------------------------------------------------------------
 \begin{frame}{Experimento 0014: o que falta}
-\centering\small
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllrl@{}}
+\centering
+\resizebox{\linewidth}{!}{\renewcommand{\arraystretch}{0.95}\begin{tabular}{@{}llllrl@{}}
 \toprule
 Bloco & Encoder & Treino & O que compara & Runs & Status \\
 \midrule
-Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
+\multicolumn{6}{@{}l}{\textbf{Encoders large --- monolíngue}} \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
+Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
 Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (20) \\
 \midrule
+\multicolumn{6}{@{}l}{\textbf{Encoders large --- entre línguas}} \\
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
-Baselines de grafo XL & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (59) \\
-Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
+Baselines de grafo & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (59) \\
+Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
 \midrule
-Encoder base EN & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
-Encoder base PT & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
-Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
-Ablação base EN & RoBERTa-base & SICK & 5 variantes & 50 & \queued{} (novo) \\
-Ablação base PT & Albertina-100M & InferBR & 5 variantes & 50 & \queued{} (novo) \\
-Ablação base XL & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
+\multicolumn{6}{@{}l}{\textbf{Encoders base --- monolíngue}} \\
+{[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \queued{} \\
+Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \queued{} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Encoders base --- entre línguas}} \\
+{[CLS]}, \model{}, baselines & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
+Ablação & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
+Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
 \bottomrule
-\end{tabular}}\\[8pt]
-\raggedright\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item Máquina A: 1 baseline PT$\to$EN + 40 léxicos XL ($\sim$1,1\,h por run, até $\sim$4/12), depois a ablação do RoBERTa-base, previsão $\sim$5/12.
-\item Máquina B: 10 runs do KGNLI no PT ($\sim$3,5\,h por run, até $\sim$3/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia) e a ablação do Albertina-100M, previsão $\sim$6/12.
+\end{tabular}}\\[4pt]
+\raggedright\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Máquina A: 1 baseline PT$\to$EN + 40 léxicos XL large (até $\sim$4/12), depois ablação e léxicos do RoBERTa-base e léxicos do XLM-R-base, previsão $\sim$6/12.
+\item Máquina B: KGNLI no PT (até $\sim$3/12), depois RoBERTa-base e Albertina-100M ($\sim$5/12), ablação e léxicos do Albertina-100M, previsão $\sim$6/12.
 \end{itemize}
 \end{frame}
 
@@ -203,6 +209,13 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_base_graph_lex}
 \take{\textbf{Com o XLM-R-base o léxico e o grafo importam no PT$\to$EN:} sem eles o SICK e o ConjNLI caem (\down{$-$3.7 a $-$7.0}). No EN$\to$PT, sem eles o SICK-BR sobe (+2.1$^*$). RoBERTa-base e Albertina-100M na fila ($\sim$5 e 6/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: qual léxico (encoders base)}
+\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_lexicons}
+\take{\textbf{Ainda na fila} para os três encoders base: RoBERTa-base e XLM-R-base na máquina A, Albertina-100M na B (previsão $\sim$6/12). Mesmo desenho do slide dos encoders large.}
 \end{frame}
 
 % --------------------------------------------------------------------------

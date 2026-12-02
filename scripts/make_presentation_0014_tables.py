@@ -189,32 +189,15 @@ def cls_vs_cover(base: bool) -> str:
     return paper_style(lambda: mpt.combined_main([(mono, rows("mono", systems)), (xl, rows("xl", systems))]))
 
 
-def ablation_part(keep) -> str:
-    """Large-encoder ablation rows named in keep (variant names, or lexicon labels), with the paper's
-    Holm families (all five ablations; the two lexicon sources)."""
-    abl = [a for a in mpt.ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
-    E = mpt.E14
-    lex = [(lab, ([f"{E}/{en}"], "coverage_pl_v1"), ([f"{E}/{pt}"], "coverage_pl_v1"))
-           for lab, en, pt in mpt.LEXICON_SOURCES]
-    xl_lex = [(lab, ([f"{E}/xling_large_pt_to_en_lex_{n}"], "coverage_pl_v1"),
-               ([f"{E}/xling_large_en_to_pt_lex_{n}"], "coverage_pl_v1"))
-              for lab, n in (("Wiktionary", "no_wiktionary"), ("WordNet / PT-LKB", "no_wordnet_ptlkb"))]
-    order = [("row", 0, j, False) for j, (v, _) in enumerate(abl) if v in keep]
-    lex_order = [("row", 1, j, False, f"$-$ {lab}") for j, (lab, *_) in enumerate(lex) if lab in keep]
-    full = lambda h: mpt.rows_for(h, [mpt.ABLATIONS[0]])[0]
-    return paper_style(lambda: mpt.combined_ablation([
-        (MONO_LP, full("mono"), [(mpt.rows_for("mono", abl), "holm"), (lex, "holm")], order + lex_order),
-        (XL_LP, full("xl"), [(mpt.rows_for("xl", abl), "holm"), (xl_lex, "holm")], order + lex_order)]))
+PT_TITLES = {"mono_l": MONO_LP, "xl_l": XL_LP, "mono_b": MONO_BP, "xl_b": XL_BP}
 
 
-def base_ablation_part(keep) -> str:
-    """Base-size encoders: same rows and Holm family (all five ablations) as ablation_part."""
-    abl = [a for a in mpt.ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
-    order = [("row", 0, j, False) for j, (v, _) in enumerate(abl) if v in keep]
-    full = lambda h: mpt.base_rows(h, [mpt.ABLATIONS[0]])[0]
-    return paper_style(lambda: mpt.combined_ablation([
-        (MONO_BP, full("mono"), [(mpt.base_rows("mono", abl), "holm")], order),
-        (XL_BP, full("xl"), [(mpt.base_rows("xl", abl), "holm")], order)]))
+def ablation_part(keep, size="l") -> str:
+    """Ablation rows named in keep (variant names and/or lexicon labels), for the large ("l") or base
+    ("b") encoders; full model on the first row; Holm families as in the paper."""
+    which = (f"mono_{size}", f"xl_{size}")
+    return paper_style(lambda: mpt.combined_ablation(
+        [g[:5] for g in mpt.ablation_groups(True, keep, which, PT_TITLES)]))
 
 
 def main() -> None:
@@ -291,9 +274,10 @@ def main() -> None:
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
     tables["abl_lexicons"] = ablation_part({"Wiktionary", "WordNet / PT-LKB"})
-    tables["abl_base_graph_lex"] = base_ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
-    tables["abl_base_rule"] = base_ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
-                                                  "coverage_pl_v1_mlp_head"})
+    tables["abl_base_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"}, "b")
+    tables["abl_base_lexicons"] = ablation_part({"Wiktionary", "WordNet / PT-LKB"}, "b")
+    tables["abl_base_rule"] = ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
+                                             "coverage_pl_v1_mlp_head"}, "b")
     tables["abl_rule"] = ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
                                         "coverage_pl_v1_mlp_head"})
     tables["baselines_large"] = baselines_grid([

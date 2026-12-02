@@ -621,3 +621,131 @@ pipelines:
     validation: *pt_validation
     test: *pt_test
     save_explanations: false
+
+  # ---------------------------------------------------------------- Base-size encoders: lexicon sources
+  # Added 2026-12-02, as the large-encoder lexicon ablation (one source removed). Full model:
+  # sick_en_base / inferbr_pt_base (this experiment), xling_*_ablation of experiment 0011 (same training).
+  sick_en_base_lex_wordnet:       # keeps WordNet (removes Wiktionary); machine A
+    enabled: true
+    est_minutes_per_run: 12
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *en_base_training
+      wordnet_cache: "data/cache/wordnet_relations_en.jsonl"
+      wiktionary_cache: ""
+      extra_lexicon_caches: []
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false
+  sick_en_base_lex_wiktionary:    # keeps Wiktionary (removes WordNet); machine A
+    enabled: true
+    est_minutes_per_run: 12
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *en_base_training
+      wordnet_cache: ""
+      wiktionary_cache: "data/cache/wiktionary_entries_sick_train_en.jsonl"
+      extra_lexicon_caches: []
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false
+  inferbr_pt_base_lex_ptlkb:      # keeps PT-LKB (removes Wiktionary); machine B
+    enabled: true
+    est_minutes_per_run: 20
+    device: cuda
+    batch_size: 32
+    model_names: [PORTULAN/albertina-100m-portuguese-ptbr-encoder]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *pt_base_training
+      pt_lkb_cache: "data/cache/pt_lkb_relations.jsonl"
+      wiktionary_cache: ""
+      extra_lexicon_caches: []
+    train: *pt_train
+    validation: *pt_validation
+    test: *pt_test
+    save_explanations: false
+  inferbr_pt_base_lex_wiktionary: # keeps Wiktionary (removes PT-LKB); machine B
+    enabled: true
+    est_minutes_per_run: 20
+    device: cuda
+    batch_size: 32
+    model_names: [PORTULAN/albertina-100m-portuguese-ptbr-encoder]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *pt_base_training
+      pt_lkb_cache: ""
+      wiktionary_cache: "data/cache/wiktionary_entries_pt.jsonl"
+      extra_lexicon_caches: []
+    train: *pt_train
+    validation: *pt_validation
+    test: *pt_test
+    save_explanations: false
+  xling_base_en_to_pt_lex_no_wiktionary:     # XLM-R-base as in 0011; keeps WordNet + PT-LKB; machine A
+    enabled: true
+    est_minutes_per_run: 26
+    device: cuda
+    batch_size: 32
+    model_names: [xlm-roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *xling_training
+      wiktionary_cache: ""
+      extra_lexicon_caches: []
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *xling_test
+    save_explanations: false
+  xling_base_en_to_pt_lex_no_wordnet_ptlkb:  # keeps Wiktionary EN + PT; machine A
+    enabled: true
+    est_minutes_per_run: 26
+    device: cuda
+    batch_size: 32
+    model_names: [xlm-roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *xling_training
+      wordnet_cache: ""
+      pt_lkb_cache: ""
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *xling_test
+    save_explanations: false
+  xling_base_pt_to_en_lex_no_wiktionary:     # keeps WordNet + PT-LKB; machine A
+    enabled: true
+    est_minutes_per_run: 33
+    device: cuda
+    batch_size: 32
+    model_names: [xlm-roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *xling_training
+      wiktionary_cache: ""
+      extra_lexicon_caches: []
+    train: *pt_train
+    validation: *pt_validation
+    test: *xling_test
+    save_explanations: false
+  xling_base_pt_to_en_lex_no_wordnet_ptlkb:  # keeps Wiktionary EN + PT; machine A
+    enabled: true
+    est_minutes_per_run: 33
+    device: cuda
+    batch_size: 32
+    model_names: [xlm-roberta-base]
+    variants: [coverage_pl_v1]
+    training:
+      <<: *xling_training
+      wordnet_cache: ""
+      pt_lkb_cache: ""
+    train: *pt_train
+    validation: *pt_validation
+    test: *xling_test
+    save_explanations: false

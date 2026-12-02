@@ -509,8 +509,10 @@ def combined_ablation(groups) -> str:
     families: list of (rows, marker); marker "holm": Holm over the family (asterisk), "raw": uncorrected
     (dagger). order: display items ("row", family, index, indent) or ("rule",)."""
     lines = header()
-    for title, full_row, families, order in groups:
-        lines += ["\\midrule", group_title(title)]
+    for title, full_row, families, order, *opts in groups:
+        show_full = opts[0] if opts else True
+        sep = opts[1] if len(opts) > 1 else "\\midrule"
+        lines += [sep, group_title(title)]
         full = row_data(full_row)
         cells = []
         for key, _, _ in TESTS:
@@ -519,7 +521,8 @@ def combined_ablation(groups) -> str:
                 continue
             mark = PARTIAL if len(full[key]) < N_SEEDS else ""
             cells.append(cell([v[key] for v in full[key].values()], False, mark))
-        lines.append(f"{full_row[0]} & " + " & ".join(cells) + " \\\\")
+        if show_full:
+            lines.append(f"{full_row[0]} & " + " & ".join(cells) + " \\\\")
         data, marks = [], []
         for rows, marker in families:
             fd = [row_data(r) for r in rows]
@@ -599,33 +602,45 @@ def write_combined() -> None:
         (XL_L, rows_for("xl", main_systems)),
         (XL_B, base_rows("xl", main_systems), "\\cmidrule(l){1-10}"),
     ]), encoding="utf-8")
-    abl = [a for a in ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
-    cls = [a for a in ABLATIONS if a[0] == "pair_cls"]
-    lex = [(label, ([f"{E14}/{en}"], "coverage_pl_v1"), ([f"{E14}/{pt}"], "coverage_pl_v1"))
-           for label, en, pt in LEXICON_SOURCES]
-    # Display: ablations, with the lexicon-source variants right below "- lexicon"; Holm stays per family.
-    lex_pos = [v for v, _ in abl].index("coverage_pl_v1_no_symbolic")
-    mono_order = ([("row", 0, j, False) for j in range(lex_pos)]
-                  + [("sub", "$-$ lexicon"),
-                     ("row", 0, lex_pos, True, "all")]
-                  + [("row", 1, j, True) for j in range(len(lex))]
-                  + [("row", 0, j, False) for j in range(lex_pos + 1, len(abl))]
-                  + [("rule",), ("row", 2, 0, False)])
-    # Cross-lingual lexicon ablation: EN half from the model trained on InferBR, PT half from SICK.
-    xl_lex = [(label, ([f"{E14}/xling_large_pt_to_en_lex_{name}"], "coverage_pl_v1"),
-               ([f"{E14}/xling_large_en_to_pt_lex_{name}"], "coverage_pl_v1"))
-              for label, name in (("Wiktionary", "no_wiktionary"), ("WordNet / PT-LKB", "no_wordnet_ptlkb"))]
-    xl_order = ([("row", 0, j, False) for j in range(lex_pos)]
-                + [("sub", "$-$ lexicon"), ("row", 0, lex_pos, True, "all")]
-                + [("row", 2, j, True) for j in range(len(xl_lex))]
-                + [("row", 0, j, False) for j in range(lex_pos + 1, len(abl))]
-                + [("rule",), ("row", 1, 0, False)])
-    (OUT / "ablation.tex").write_text(combined_ablation([
-        (MONO_L, rows_for("mono", [ABLATIONS[0]])[0],
-         [(rows_for("mono", abl), "holm"), (lex, "holm"), (rows_for("mono", cls), "raw")], mono_order),
-        (XL_L, rows_for("xl", [ABLATIONS[0]])[0],
-         [(rows_for("xl", abl), "holm"), (rows_for("xl", cls), "raw"), (xl_lex, "holm")], xl_order),
-    ]), encoding="utf-8")
+    (OUT / "ablation.tex").write_text(combined_ablation(ablation_groups(show_full=False)), encoding="utf-8")
+
+
+ABL_ROWS = [a for a in ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
+LEX_LABELS = ("Wiktionary", "WordNet / PT-LKB")
+# Lexicon-source pipelines per group, as (English half, Portuguese half) name templates; {r} = removed source.
+LEX_PIPES = {
+    "mono_l": [(f"{E14}/sick_en_lex_wordnet", f"{E14}/inferbr_pt_large_lex_ptlkb"),
+               (f"{E14}/sick_en_lex_wiktionary", f"{E14}/inferbr_pt_large_lex_wiktionary")],
+    "mono_b": [(f"{E14}/sick_en_base_lex_wordnet", f"{E14}/inferbr_pt_base_lex_ptlkb"),
+               (f"{E14}/sick_en_base_lex_wiktionary", f"{E14}/inferbr_pt_base_lex_wiktionary")],
+    "xl_l": [(f"{E14}/xling_large_pt_to_en_lex_no_{n}", f"{E14}/xling_large_en_to_pt_lex_no_{n}")
+             for n in ("wiktionary", "wordnet_ptlkb")],
+    "xl_b": [(f"{E14}/xling_base_pt_to_en_lex_no_{n}", f"{E14}/xling_base_en_to_pt_lex_no_{n}")
+             for n in ("wiktionary", "wordnet_ptlkb")],
+}
+
+
+def ablation_groups(show_full=True, keep=None, which=("mono_l", "mono_b", "xl_l", "xl_b"), titles=None):
+    """Ablation groups (large and base, monolingual and cross-lingual). keep: variant names and/or
+    lexicon labels to display (None = all, lexicon sources right below "- lexicon"); Holm stays over
+    the five ablations, and over the two lexicon sources."""
+    titles = titles or {"mono_l": MONO_L, "mono_b": MONO_B, "xl_l": XL_L, "xl_b": XL_B}
+    out = []
+    for g in which:
+        rows = rows_for if g.endswith("_l") else base_rows
+        half = "mono" if g.startswith("mono") else "xl"
+        lex = [(f"$-$ {lab}", ([en], "coverage_pl_v1"), ([pt], "coverage_pl_v1"))
+               for lab, (en, pt) in zip(LEX_LABELS, LEX_PIPES[g])]
+        order = []
+        for j, (v, _) in enumerate(ABL_ROWS):
+            if keep is None or v in keep:
+                order.append(("row", 0, j, False))
+            if v == "coverage_pl_v1_no_symbolic":
+                order += [("row", 1, k, False) for k, lab in enumerate(LEX_LABELS) if keep is None or lab in keep]
+        sep = "\\cmidrule(l){1-10}" if g.endswith("_b") else "\\midrule"
+        out.append((titles[g], rows(half, [ABLATIONS[0]])[0],
+                    [(rows(half, ABL_ROWS), "holm"), (lex, "holm")], order, show_full, sep))
+    return out
 
 
 def main() -> None:

@@ -244,8 +244,8 @@ text their lexical evidence reduces to word identity.
 % Values below follow configs/experiment_0011.yaml (English) and configs/experiment_0014.yaml
 % (Portuguese: Albertina-900M; cross-lingual: XLM-R-large). Update if the final runs change.
 
-We evaluate three settings (\cref{fig:design,tab:data}), each with a large encoder, used for all
-systems, and a base-size encoder, used for the main comparison without ablations.
+We evaluate three settings (\cref{fig:design,tab:data}), each with a large and a base-size encoder,
+both used for all systems and ablations.
 \emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
 tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets:
 Breaking NLI~\citep{glockner2018breaking}, single-word substitutions in SNLI premises; ConjNLI
