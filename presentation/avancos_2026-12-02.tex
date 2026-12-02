@@ -8,6 +8,7 @@
 \usepackage{booktabs,multirow,array,graphicx,amsmath,bm}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage[most]{tcolorbox}
 \input{../paper/macros}
 \renewcommand{\todo}[1]{}
 \renewcommand{\cls}{[CLS]}
@@ -55,17 +56,51 @@
 
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
-\begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 529 de 860 runs prontos, contando os encoders base com ablação e léxicos (215 de 380 na última reunião, sem eles).
-  \begin{itemize}\small
-  \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
-  \item Ablação \textbf{PT$\to$EN} completa.
-  \item Léxicos do português completos; a seed que divergiu deu \textbf{o mesmo resultado} ao ser repetida.
-  \item \textbf{Baselines de grafo} EN$\to$PT completos; PT$\to$EN e português (Albertina) rodando; K-BERT no português completo.
-  \item \textbf{Encoders base} em todos os cenários: RoBERTa-base, Albertina-100M e XLM-R-base (do 0011), com [CLS], \model{} e baselines de grafo.
-  \end{itemize}
-\item \textbf{Artigo:} introdução, resultados, conclusão e limitações escritos, já com os encoders large.
-\end{enumerate}
+% progress bar: 529 of 860 runs (experiment 0014 + base-size encoders)
+\begin{center}
+\begin{tikzpicture}
+\def\W{13.4}
+\fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*529/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {529 de 860 runs prontos (62\%)};
+\node[anchor=east, text=black!60, font=\scriptsize] at (\W-0.12,0.21) {previsão de término $\sim$6/12};
+\end{tikzpicture}
+\end{center}
+\vspace{-10pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=logic!8, colframe=logic, title=\textbf{Concluído}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Ablação do \textbf{Albertina-900M}
+\item Ablação \textbf{PT$\to$EN}
+\item \textbf{Léxicos} do português\\{\color{black!55}seed 1010 repetida diverge de novo}
+\item Baselines de grafo \textbf{EN$\to$PT}
+\item \textbf{K-BERT} e \textbf{KGAnet} no PT e no PT$\to$EN
+\end{itemize}
+\end{tcolorbox}
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{KGNLI} no português\\{\color{black!55}máquina B, até $\sim$3/12}
+\item Última seed do \textbf{KGNLI PT$\to$EN}\\{\color{black!55}máquina A}
+\item \textbf{Léxicos} com XLM-R-large\\{\color{black!55}máquina A, até $\sim$4/12}
+\end{itemize}
+\end{tcolorbox}
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.9cm]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{RoBERTa-base} e \textbf{Albertina-100M}: [CLS], \model{} e baselines\\{\color{black!55}$\sim$5/12}
+\item \textbf{Ablação} e \textbf{léxicos} dos três encoders base\\{\color{black!55}$\sim$6/12}
+\end{itemize}
+\end{tcolorbox}
+\end{columns}
+\vspace{4pt}
+\begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
+\textbf{Artigo:} texto completo com os resultados parciais; tabelas já com encoders large e base. Falta cortar para \textbf{8 páginas}.
+\end{beamercolorbox}
 \end{frame}
 
 % --------------------------------------------------------------------------
