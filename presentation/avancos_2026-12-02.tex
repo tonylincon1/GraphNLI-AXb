@@ -20,6 +20,11 @@
 \definecolor{symb}{HTML}{D9822B}
 \definecolor{logic}{HTML}{2E8B57}
 \definecolor{relneg}{HTML}{C0392B}
+% encoder sizes, same colour on every slide
+\definecolor{encL}{HTML}{2F6DB5}
+\definecolor{encB}{HTML}{8E44AD}
+\newcommand{\eL}[1]{\textcolor{encL}{#1}}
+\newcommand{\eB}[1]{\textcolor{encB}{#1}}
 
 \usetheme{default}
 \setbeamercolor{background canvas}{bg=white}
@@ -72,7 +77,7 @@
 \begin{tcolorbox}[colback=logic!8, colframe=logic, title=\textbf{Concluído}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=3.9cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item \textbf{Encoders large}: \model{} vs [CLS] e ablação, nos quatro cenários
+\item \textbf{\eL{Encoders large}}: \model{} vs [CLS] e ablação, nos quatro cenários
 \item \textbf{Léxicos} no inglês e no português
 \item Quase todos os \textbf{baselines de grafo}
 \end{itemize}
@@ -89,14 +94,14 @@
 \begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=3.9cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item \textbf{Encoders base} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
-\item \textbf{Ablação e léxicos} dos encoders base
+\item \textbf{\eB{Encoders base}} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
+\item \textbf{Ablação e léxicos} dos \eB{encoders base}
 \end{itemize}
 \end{tcolorbox}
 \end{columns}
 \vspace{4pt}
 \begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
-\textbf{Artigo:} texto completo com os resultados parciais; tabelas já com encoders large e base. Falta cortar para \textbf{8 páginas}.
+\textbf{Artigo:} texto completo com os resultados parciais; tabelas já com \eL{encoders large} e \eB{base}. Falta cortar para \textbf{8 páginas}.
 \end{beamercolorbox}
 \end{frame}
 
@@ -107,25 +112,25 @@
 \toprule
 Bloco & Encoder & Treino & O que compara & Runs & Status \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{Encoders large --- monolíngue}} \\
+\multicolumn{6}{@{}l}{\textbf{\eL{Encoders large} --- monolíngue}} \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
 Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
 Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (20) \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{Encoders large --- entre línguas}} \\
+\multicolumn{6}{@{}l}{\textbf{\eL{Encoders large} --- entre línguas}} \\
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
 Baselines de grafo & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \running{} (59) \\
 Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{Encoders base --- monolíngue}} \\
+\multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
 {[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 {[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \queued{} \\
 Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \queued{} \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{Encoders base --- entre línguas}} \\
+\multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- entre línguas}} \\
 {[CLS]}, \model{}, baselines & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
 Ablação & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
 Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
@@ -146,14 +151,14 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{\model{} vs [CLS]: encoders large (MCC)}
+\begin{frame}{\model{} vs [CLS]: \eL{encoders large} (MCC)}
 \textit{\small Mesmo encoder, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
 \centering\tab[0.98]{cls_large}
 \take{\textbf{Monolíngue:} o \model{} empata no InferBR e no SICK e ganha fora da distribuição (\up{+4.9 a +8.6} no inglês, \up{+2.3} no ASSIN\,2 e no SICK-BR). \textbf{Entre línguas:} ganha só no ConjNLI (PT$\to$EN) e perde no Breaking, no InferBR e no ASSIN.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{\model{} vs [CLS]: encoders base (MCC)}
+\begin{frame}{\model{} vs [CLS]: \eB{encoders base} (MCC)}
 \textit{\small Mesmo encoder, 10 seeds; XLM-R-base do experimento 0011} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
 \centering\tab[0.98]{cls_base}
 \take{\textbf{XLM-R-base:} o \model{} ganha no SICK e no ConjNLI (\up{+4.8} e \up{+6.3}) no PT$\to$EN e empata nos quatro testes do EN$\to$PT, melhor que o XLM-R-large na transferência. \textbf{Monolíngue} (RoBERTa-base, Albertina-100M): na fila, previsão $\sim$5/12.}
@@ -168,14 +173,14 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: encoders large (MCC)}
+\begin{frame}{Baselines de grafo: \eL{encoders large} (MCC)}
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_large}
 \take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT eles ficam \up{12 a 33 pontos} abaixo do [CLS]. \textbf{Português:} K-BERT e KGAnet ficam no nível do \model{} (o K-BERT ganha no SICK-BR e perde no InferBR). \textbf{PT$\to$EN:} o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: encoders base (MCC)}
+\begin{frame}{Baselines de grafo: \eB{encoders base} (MCC)}
 \textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
 \centering\tab[0.98]{baselines_base}
 \take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN o K-BERT fica abaixo do [CLS], e KGAnet e KGNLI ficam perto dele, todos abaixo do \model{} no SICK. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
@@ -204,7 +209,7 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \bottomrule
 \end{tabular}}\\[3pt]
 \raggedright\scriptsize Melhor/pior: paired Wilcoxon $p<.05$ (10 seeds). XLM-R-base do experimento 0011.
-\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o encoder large, perde no InferBR e no ASSIN. Com o encoder base ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
+\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o \eL{encoder large}, perde no InferBR e no ASSIN. Com o \eB{encoder base} ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -216,42 +221,42 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: grafo e léxico inteiro (encoders large)}
+\begin{frame}{Ablação: grafo e léxico inteiro (\eL{encoders large})}
 \textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_graph_lex}
 \take{\textbf{Nenhuma mudança é significativa.} As maiores: sem o grafo o ConjNLI cai 4.8 no inglês; no PT$\to$EN o Breaking sobe 4.0 a 4.5 sem o grafo ou sem o léxico. No português nada muda mais de 1 ponto.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: qual léxico (encoders large)}
+\begin{frame}{Ablação: qual léxico (\eL{encoders large})}
 \textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_lexicons}
 \take{\textbf{Inglês:} nenhuma fonte sozinha faz diferença (até 1.4 ponto). \textbf{Português:} sem o PT-LKB a média cai 5.6 a 7.4, sem significância: a queda vem de uma seed (1010), que não treina sem ele. \textbf{Entre línguas:} na fila ($\sim$4/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: cobertura, regra lógica e conflito (encoders large)}
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eL{encoders large})}
 \textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_rule}
 \take{\textbf{Inglês:} cobertura e regra são essenciais (\down{$-$5.1 a $-$11.8}$^*$). \textbf{Português:} nada muda mais de 1.3 ponto. \textbf{PT$\to$EN:} tirar conflito, cobertura ou regra \up{melhora} o Breaking (+6.3 a +7.8$^*$), e a regra ajuda no FraCaS. O conflito nunca ajuda com significância.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: grafo e léxico inteiro (encoders base)}
+\begin{frame}{Ablação: grafo e léxico inteiro (\eB{encoders base})}
 \textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_base_graph_lex}
 \take{\textbf{Com o XLM-R-base o léxico e o grafo importam no PT$\to$EN:} sem eles o SICK e o ConjNLI caem (\down{$-$3.7 a $-$7.0}). No EN$\to$PT, sem eles o SICK-BR sobe (+2.1$^*$). RoBERTa-base e Albertina-100M na fila ($\sim$5 e 6/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: qual léxico (encoders base)}
+\begin{frame}{Ablação: qual léxico (\eB{encoders base})}
 \textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_base_lexicons}
-\take{\textbf{Ainda na fila} para os três encoders base: RoBERTa-base e XLM-R-base na máquina A, Albertina-100M na B (previsão $\sim$6/12). Mesmo desenho do slide dos encoders large.}
+\take{\textbf{Ainda na fila} para os três \eB{encoders base}: RoBERTa-base e XLM-R-base na máquina A, Albertina-100M na B (previsão $\sim$6/12). Mesmo desenho do slide dos \eL{encoders large}.}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: cobertura, regra lógica e conflito (encoders base)}
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eB{encoders base})}
 \textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{abl_base_rule}
 \take{\textbf{XLM-R-base, PT$\to$EN:} a cobertura volta a importar (SICK e FraCaS$^*$) e a regra ajuda no ConjNLI$^*$; o conflito continua sem ajudar. No EN$\to$PT nada é significativo. RoBERTa-base e Albertina-100M na fila.}
@@ -292,7 +297,7 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \begin{frame}{Próximos passos}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e encoders base (RoBERTa-base e Albertina-100M), com as ablações deles.
+\item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e \eB{encoders base} (RoBERTa-base e Albertina-100M), com as ablações deles.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
