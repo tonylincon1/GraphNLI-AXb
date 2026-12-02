@@ -56,7 +56,7 @@
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 27/11}
 \begin{enumerate}\setlength{\itemsep}{6pt}
-\item \textbf{Experimento 0014:} 429 de 580 runs prontos, contando os encoders base (215 de 380 na última reunião, sem eles).
+\item \textbf{Experimento 0014:} 529 de 780 runs prontos, contando os encoders base e as ablações deles (215 de 380 na última reunião, sem eles).
   \begin{itemize}\small
   \item Ablação do \textbf{Albertina} completa (7 variantes $\times$ 10 seeds).
   \item Ablação \textbf{PT$\to$EN} completa.
@@ -88,12 +88,15 @@ Léxicos XL & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \que
 Encoder base EN & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 Encoder base PT & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
+Ablação base EN & RoBERTa-base & SICK & 5 variantes & 50 & \queued{} (novo) \\
+Ablação base PT & Albertina-100M & InferBR & 5 variantes & 50 & \queued{} (novo) \\
+Ablação base XL & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
 \bottomrule
 \end{tabular}}\\[8pt]
 \raggedright\footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Máquina A: 1 baseline PT$\to$EN + 40 léxicos XL ($\sim$1,1\,h por run), previsão $\sim$4/12.
-\item Máquina B: 10 runs do KGNLI no PT ($\sim$3,5\,h por run, até $\sim$3/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia), previsão $\sim$5/12.
+\item Máquina A: 1 baseline PT$\to$EN + 40 léxicos XL ($\sim$1,1\,h por run, até $\sim$4/12), depois a ablação do RoBERTa-base, previsão $\sim$5/12.
+\item Máquina B: 10 runs do KGNLI no PT ($\sim$3,5\,h por run, até $\sim$3/12), depois os 100 runs dos encoders base EN e PT ($\sim$1,5 dia) e a ablação do Albertina-100M, previsão $\sim$6/12.
 \end{itemize}
 \end{frame}
 
@@ -196,44 +199,24 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Resultados até agora: encoders large}
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & EN & PT & PT$\to$EN & EN$\to$PT \\
-\midrule
-\begin{tabular}[c]{@{}l@{}}\model{} ganha do [CLS]\\fora da distribuição?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny AX-b, Conj., FraCaS}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny ASSIN\,2, SICK-BR}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny ganha Conj., perde Break.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny perde InferBR, ASSIN}\end{tabular} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}O ganho vem da\\cobertura e da regra?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny ablação com Holm}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny nenhuma parte sozinha}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny Conj. cai sem cobertura}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{--}\\[-1pt]{\tiny sem ganho}\end{tabular} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}Léxico (todo) e grafo\\importam?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}WordNet / PT-LKB\\fazem falta?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny até 0,6 ponto}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny sem ele cai 5,6 a 7,4, sem signif.}\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\\[-1pt]{\tiny K-BERT um pouco à frente}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny KGNLI ganha no Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 6 a 15 pontos}\end{tabular} \\[1pt]
-\begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny metade do desvio}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{relneg}\large$\times$}\end{tabular} \\[1pt]
-\bottomrule
-\end{tabular}\\[0pt]
-{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad RoBERTa-large (EN), Albertina-900M (PT), XLM-R-large (entre línguas).}
-\take{\textbf{No inglês o \model{} funciona como proposto.} No português ganha, mas sem mecanismo identificável e com o K-BERT à frente. A transferência é o ponto fraco.}
+\begin{frame}{Ablação: grafo e léxico inteiro (encoders base)}
+\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_graph_lex}
+\take{\textbf{Com o XLM-R-base o léxico e o grafo importam no PT$\to$EN:} sem eles o SICK e o ConjNLI caem (\down{$-$3.7 a $-$7.0}). No EN$\to$PT, sem eles o SICK-BR sobe (+2.1$^*$). RoBERTa-base e Albertina-100M na fila ($\sim$5 e 6/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Resultados até agora: encoders base}
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & EN & PT & PT$\to$EN & EN$\to$PT \\
-\midrule
-\begin{tabular}[c]{@{}l@{}}\model{} ganha do [CLS]\\fora da distribuição?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny SICK, Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny empata}\end{tabular} \\[6pt]
-\begin{tabular}[c]{@{}l@{}}\model{} ganha dos\\baselines de grafo?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\\[-1pt]{\tiny por 20 a 30 pontos}\end{tabular} \\[6pt]
-\begin{tabular}[c]{@{}l@{}}Mais estável entre seeds\\que o [CLS]?\end{tabular} & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \begin{tabular}[c]{@{}c@{}}{\color{orange!85!black}\large$\sim$}\\[-1pt]{\tiny no SICK e no Conj.}\end{tabular} & \begin{tabular}[c]{@{}c@{}}{\color{logic}\large\checkmark}\end{tabular} \\[6pt]
-\bottomrule
-\end{tabular}\\[0pt]
-{\tiny {\color{logic}\large\checkmark} sim \quad {\color{relneg}\large$\times$} não \quad {\color{orange!85!black}\large$\sim$} em parte \qquad RoBERTa-base (EN), Albertina-100M (PT), XLM-R-base (entre línguas, do 0011).}
-\take{\textbf{Com o XLM-R-base a transferência é melhor que com o large:} o \model{} ganha do [CLS] no PT$\to$EN e não perde no EN$\to$PT, e fica muito acima dos baselines de grafo. RoBERTa-base e Albertina-100M ainda na fila ($\sim$6/12).}
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (encoders base)}
+\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_rule}
+\take{\textbf{XLM-R-base, PT$\to$EN:} a cobertura volta a importar (SICK e FraCaS$^*$) e a regra ajuda no ConjNLI$^*$; o conflito continua sem ajudar. No EN$\to$PT nada é significativo. RoBERTa-base e Albertina-100M na fila.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Construção do artigo\par}
+\vfill
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -264,49 +247,10 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \begin{frame}{Próximos passos}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e encoders base (RoBERTa-base e Albertina-100M).
+\item Terminar o 0014: baselines de grafo (PT e XL), léxicos XL e encoders base (RoBERTa-base e Albertina-100M), com as ablações deles.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Referências}
-\fontsize{6.3}{7.4}\selectfont
-\setlength{\parskip}{2pt}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.49\textwidth}
-{\usebeamercolor[fg]{frametitle}\bfseries Encoders}\par
-Liu et al. (2019). RoBERTa: A Robustly Optimized BERT Pretraining Approach. arXiv:1907.11692.\par
-Rodrigues et al. (2023). Advancing Neural Encoding of Portuguese with Transformer Albertina PT-*. EPIA.\par
-Conneau et al. (2020). Unsupervised Cross-lingual Representation Learning at Scale (XLM-R). ACL.\par
-Souza, Nogueira \& Lotufo (2020). BERTimbau: Pretrained BERT Models for Brazilian Portuguese. BRACIS.\par
-\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Léxicos}\par
-Miller (1995). WordNet: A Lexical Database for English. Communications of the ACM.\par
-Gonçalo Oliveira (2018). Learning Word Embeddings from Portuguese Lexical-Semantic Knowledge Bases (PT-LKB). PROPOR.\par
-Ylonen (2022). Wiktextract: Wiktionary as Machine-Readable Structured Data. LREC.\par
-\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Baselines de grafo}\par
-Liu et al. (2020). K-BERT: Enabling Language Representation with Knowledge Graph. AAAI.\par
-Song, Zhao \& E (2020). KGAnet: A Knowledge Graph Attention Network for Enhancing NLI. Neural Computing and Applications.\par
-Wang, Li \& Zeng (2020). Knowledge-Enhanced Natural Language Inference Based on Knowledge Graphs (KGNLI). COLING.\par
-\end{column}
-\begin{column}{0.49\textwidth}
-{\usebeamercolor[fg]{frametitle}\bfseries Dados de treino}\par
-Marelli et al. (2014). A SICK Cure for the Evaluation of Compositional Distributional Semantic Models. LREC.\par
-Bencke et al. (2024). InferBR: A Natural Language Inference Dataset in Portuguese. LREC-COLING.\par
-\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Testes}\par
-Wang et al. (2019). SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems (AX-b). NeurIPS.\par
-Saha, Nie \& Bansal (2020). ConjNLI: Natural Language Inference Over Conjunctive Sentences. EMNLP.\par
-Cooper et al. (1996). Using the Framework (FraCaS). Relatório técnico.\par
-Glockner, Shwartz \& Goldberg (2018). Breaking NLI Systems with Sentences that Require Simple Lexical Inferences. ACL.\par
-Fonseca et al. (2016). ASSIN: Avaliação de Similaridade Semântica e Inferência Textual. PROPOR.\par
-Real, Fonseca \& Gonçalo Oliveira (2020). The ASSIN 2 Shared Task: A Quick Overview. PROPOR.\par
-Real et al. (2018). SICK-BR: A Portuguese Corpus for Inference. PROPOR.\par
-\vspace{3pt}{\usebeamercolor[fg]{frametitle}\bfseries Estatística}\par
-Wilcoxon (1945). Individual Comparisons by Ranking Methods. Biometrics Bulletin.\par
-Holm (1979). A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics.\par
-\end{column}
-\end{columns}
 \end{frame}
 
 \end{document}

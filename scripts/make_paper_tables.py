@@ -578,8 +578,9 @@ XL_B = ("", "XLM-R-base, trained on InferBR (PT)", "XLM-R-base, trained on SICK 
 # Base-size encoders (all main systems): roberta-base and Albertina 100M from experiment 0014,
 # XLM-R-base from experiment 0011. Same layout as the large groups.
 BASE_HALVES = {
-    "mono": ([f"{E14}/sick_en_base", f"{E14}/sick_en_base_graph_baselines", f"{E14}/sick_en_base_kbert"],
-             [f"{E14}/inferbr_pt_base", f"{E14}/inferbr_pt_base_graph_baselines"]),
+    "mono": ([f"{E14}/sick_en_base", f"{E14}/sick_en_base_graph_baselines", f"{E14}/sick_en_base_kbert",
+              f"{E14}/sick_en_base_ablation"],
+             [f"{E14}/inferbr_pt_base", f"{E14}/inferbr_pt_base_graph_baselines", f"{E14}/inferbr_pt_base_ablation"]),
     "xl": ([f"{E11}/xling_pt_to_en_ablation", f"{E11}/xling_pt_to_en_graph_baselines"],
            [f"{E11}/xling_en_to_pt_ablation", f"{E11}/xling_en_to_pt_graph_baselines"]),
 }

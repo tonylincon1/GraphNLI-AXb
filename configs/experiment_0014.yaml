@@ -591,3 +591,33 @@ pipelines:
     validation: *pt_validation
     test: *pt_test
     save_explanations: false
+
+  # ---------------------------------------------------------------- Base-size encoders: ablation
+  # Added 2026-12-02. [CLS] and the full model come from sick_en_base / inferbr_pt_base (same seeds).
+  sick_en_base_ablation:          # machine A, after the cross-lingual lexicon ablation
+    enabled: true
+    est_minutes_per_run: 12
+    device: cuda
+    batch_size: 32
+    model_names: [FacebookAI/roberta-base]
+    variants: [coverage_pl_v1_no_conflict, coverage_pl_v1_no_symbolic, coverage_pl_v1_no_graph,
+               coverage_pl_v1_no_coverage, coverage_pl_v1_mlp_head]
+    training: *en_base_training
+    train: {dataset: sick, split: train}
+    validation: {dataset: sick, split: dev}
+    test: *en_test
+    save_explanations: false
+
+  inferbr_pt_base_ablation:       # machine B, after the base-size queue
+    enabled: true
+    est_minutes_per_run: 20
+    device: cuda
+    batch_size: 32
+    model_names: [PORTULAN/albertina-100m-portuguese-ptbr-encoder]
+    variants: [coverage_pl_v1_no_conflict, coverage_pl_v1_no_symbolic, coverage_pl_v1_no_graph,
+               coverage_pl_v1_no_coverage, coverage_pl_v1_mlp_head]
+    training: *pt_base_training
+    train: *pt_train
+    validation: *pt_validation
+    test: *pt_test
+    save_explanations: false

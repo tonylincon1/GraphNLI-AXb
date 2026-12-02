@@ -207,6 +207,16 @@ def ablation_part(keep) -> str:
         (XL_LP, full("xl"), [(mpt.rows_for("xl", abl), "holm"), (xl_lex, "holm")], order + lex_order)]))
 
 
+def base_ablation_part(keep) -> str:
+    """Base-size encoders: same rows and Holm family (all five ablations) as ablation_part."""
+    abl = [a for a in mpt.ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
+    order = [("row", 0, j, False) for j, (v, _) in enumerate(abl) if v in keep]
+    full = lambda h: mpt.base_rows(h, [mpt.ABLATIONS[0]])[0]
+    return paper_style(lambda: mpt.combined_ablation([
+        (MONO_BP, full("mono"), [(mpt.base_rows("mono", abl), "holm")], order),
+        (XL_BP, full("xl"), [(mpt.base_rows("xl", abl), "holm")], order)]))
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -281,6 +291,9 @@ def main() -> None:
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
     tables["abl_lexicons"] = ablation_part({"Wiktionary", "WordNet / PT-LKB"})
+    tables["abl_base_graph_lex"] = base_ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
+    tables["abl_base_rule"] = base_ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
+                                                  "coverage_pl_v1_mlp_head"})
     tables["abl_rule"] = ablation_part({"coverage_pl_v1_no_conflict", "coverage_pl_v1_no_coverage",
                                         "coverage_pl_v1_mlp_head"})
     tables["baselines_large"] = baselines_grid([
