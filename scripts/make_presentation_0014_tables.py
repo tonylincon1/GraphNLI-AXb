@@ -101,6 +101,57 @@ def main_large() -> str:
     return "\n".join(lines) + "\n"
 
 
+SYSTEMS = [("\\cls{}", "pair_cls"), ("K-BERT", "kbert_injection"), ("KGAnet", "kganet_rel_gat"),
+           ("KGNLI", "kgnli_dual"), ("\\model{}", "coverage_pl_v1")]
+
+
+def side(exp, cover_pipe, base_pipes, tests):
+    """Cells per system on one side (EN or PT tests); dagger = p<.05 against COVER; S = partial."""
+    data = []
+    for _, v in SYSTEMS:
+        d = {}
+        for pipe in ([cover_pipe] if v in ("pair_cls", "coverage_pl_v1") else base_pipes):
+            d = d or load(exp, pipe, v, tests)
+        data.append(d)
+    cov = data[-1]
+    if not any(data):  # nothing finished on this side yet
+        return [[f"\\multicolumn{{{len(tests)}}}{{c}}{{\\textcolor{{gray}}{{na fila}}}}"] for _ in SYSTEMS]
+    cols = [[] for _ in SYSTEMS]
+    for key, _, _ in tests:
+        means = {i: np.mean([s[key] for s in d.values()]) for i, d in enumerate(data) if d}
+        best = max(means, key=means.get) if means else None
+        for i, d in enumerate(data):
+            if not d:
+                cols[i].append("--" if cov else "")
+                continue
+            mark = ""
+            if i < len(SYSTEMS) - 1 and cov:
+                p = mpt.paired_p(d, cov, key)
+                mark = "$^{\\dagger}$" if p is not None and p < 0.05 else ""
+            if len(d) < 10:
+                mark += "$^{\\S}$"
+            cols[i].append(mpt.cell([s[key] for s in d.values()], best == i, mark))
+    return cols
+
+
+def baselines_grid(groups) -> str:
+    """groups: (title, en_label, pt_label, (exp, cover_pipe, base_pipes) for EN, same for PT)."""
+    lines = [f"\\begin{{tabular}}{{@{{}}l{'c' * len(EN)}{'c' * len(PT)}@{{}}}}", "\\toprule",
+             f" & \\multicolumn{{{len(EN)}}}{{c}}{{Testes em inglês}} & \\multicolumn{{{len(PT)}}}{{c}}{{Testes em português}} \\\\",
+             f"\\cmidrule(lr){{2-{len(EN) + 1}}}\\cmidrule(l){{{len(EN) + 2}-{len(EN) + len(PT) + 1}}}",
+             "Sistema & " + " & ".join(h for _, h, _ in EN + PT) + " \\\\"]
+    for title, en, pt, en_spec, pt_spec in groups:
+        ce, cp = side(*en_spec, EN), side(*pt_spec, PT)
+        lines += ["\\midrule", f"\\textbf{{{title}}} & \\multicolumn{{{len(EN)}}}{{c}}{{\\textit{{{en}}}}} & "
+                  f"\\multicolumn{{{len(PT)}}}{{c}}{{\\textit{{{pt}}}}} \\\\"]
+        for i, (label, _) in enumerate(SYSTEMS):
+            if i == len(SYSTEMS) - 1:
+                lines.append("\\cmidrule(l){1-10}")
+            lines.append(f"{label} & " + " & ".join(ce[i] + cp[i]) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -171,6 +222,20 @@ def main() -> None:
         ], EN, ref=0, midrules=(1, 4)),
     }
     tables["main_large"] = main_large()
+    tables["baselines_large"] = baselines_grid([
+        ("Monolíngue", "RoBERTa-large (treino SICK)", "Albertina-900M (treino InferBR)",
+         (E11, "sick_en_ablation", ["sick_en_graph_baselines", "sick_en_kbert"]),
+         (E14, "inferbr_pt_large_ablation", ["inferbr_pt_large_graph_baselines"])),
+        ("Entre línguas", "XLM-R-large (treino InferBR)", "XLM-R-large (treino SICK)",
+         (E14, "xling_large_pt_to_en_ablation", ["xling_large_pt_to_en_graph_baselines"]),
+         (E14, "xling_large_en_to_pt_ablation", ["xling_large_en_to_pt_graph_baselines"]))])
+    tables["baselines_base"] = baselines_grid([
+        ("Monolíngue", "RoBERTa-base (treino SICK)", "Albertina-100M (treino InferBR)",
+         (E14, "sick_en_base", ["sick_en_base_graph_baselines", "sick_en_base_kbert"]),
+         (E14, "inferbr_pt_base", ["inferbr_pt_base_graph_baselines"])),
+        ("Entre línguas", "XLM-R-base (treino InferBR)", "XLM-R-base (treino SICK)",
+         (E11, "xling_pt_to_en_ablation", ["xling_pt_to_en_graph_baselines"]),
+         (E11, "xling_en_to_pt_ablation", ["xling_en_to_pt_graph_baselines"]))])
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
         print(OUT / f"{name}.tex")

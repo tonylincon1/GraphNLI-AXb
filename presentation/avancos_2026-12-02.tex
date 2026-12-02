@@ -105,26 +105,17 @@ Encoder base XL & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \don
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: resumo}
-\textit{\small K-BERT, KGAnet e KGNLI com o mesmo encoder e o mesmo treino do \model{}, fora da distribuição}\\[4pt]
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.3}\resizebox{\linewidth}{!}{\begin{tabular}{@{}llcccc@{}}
-\toprule
- & & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R)} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
- & & EN & PT & PT$\to$EN & EN$\to$PT \\
-\midrule
-\multirow{3}{*}{\rotatebox{90}{\scriptsize grandes}} & K-BERT & \multirow{3}{*}{\shortstack{\up{abaixo do [CLS]}\\\up{e do \model{}}}} & \down{o melhor: um pouco acima do \model{}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{} em tudo}}} \\
- & KGAnet & & empata com o [CLS] e o \model{} & \textbf{não treinou} em 2 de 10 seeds & \\[8pt]
- & KGNLI & & \textcolor{gray}{rodando} & \shortstack{perto do [CLS]; \up{abaixo do \model{}},\\exceto no Breaking (\down{acima})$^{\S}$} & \\
-\midrule
-\multirow{3}{*}{\rotatebox{90}{\scriptsize base}} & K-BERT & \multirow{3}{*}{\textcolor{gray}{na fila}} & \multirow{3}{*}{\textcolor{gray}{na fila}} & \up{abaixo do [CLS] e do \model{}} & \multirow{3}{*}{\shortstack{\up{muito abaixo do [CLS]}\\\up{e do \model{}} (20 a 30 pontos)}} \\
- & KGAnet & & & \multirow{2}{*}{\shortstack{perto do [CLS], \up{abaixo do \model{}}\\no SICK e no FraCaS}} & \\
- & KGNLI & & & & \\
-\bottomrule
-\end{tabular}}\\[3pt]
-\raggedright\scriptsize Grandes: RoBERTa-large, Albertina-900M, XLM-R-large. Base: RoBERTa-base, Albertina-100M, XLM-R-base (este do 0011). \up{Verde}: bom para o \model{}; \down{vermelho}: baseline melhor que o \model{}. Abaixo/acima: diferença significativa ($p<.05$) na maioria dos testes. $^{\S}$Parcial: KGNLI no PT$\to$EN com 9 de 10 seeds.
-\take{\textbf{No inglês e no EN$\to$PT os baselines de grafo perdem do \model{}}, com os dois tamanhos de encoder. \textbf{No português eles empatam (KGAnet) ou ficam um pouco acima (K-BERT)}, e no PT$\to$EN o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
+\begin{frame}{Baselines de grafo: encoders grandes (MCC)}
+\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\centering\tab[0.98]{baselines_large}
+\take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT eles ficam \up{12 a 33 pontos} abaixo do [CLS]. \textbf{Português:} K-BERT e KGAnet ficam no nível do \model{} (o K-BERT ganha no SICK-BR e perde no InferBR). \textbf{PT$\to$EN:} o KGNLI fica perto do [CLS] e ganha do \model{} no Breaking.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo: encoders base (MCC)}
+\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\centering\tab[0.98]{baselines_base}
+\take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN o K-BERT fica abaixo do [CLS], e KGAnet e KGNLI ficam perto dele, todos abaixo do \model{} no SICK. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -147,27 +138,24 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: resumo dos quatro cenários}
-\textit{\small O que muda fora da distribuição ao tirar cada parte do \model{}} \hfill {\scriptsize $^*$ $p<.05$ (Wilcoxon pareado, Holm)}\\[4pt]
+\begin{frame}{Ablação: o que cada parte faz (encoders grandes)}
+\textit{\small Efeito de cada parte do \model{} fora da distribuição, medido ao tirá-la}\\[6pt]
 \centering\footnotesize
-\renewcommand{\arraystretch}{1.3}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\renewcommand{\arraystretch}{1.2}\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{Monolíngue} & \multicolumn{2}{c}{Entre línguas (XLM-R-large)} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
-Tirar\ldots & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
+Parte & EN (RoBERTa-large) & PT (Albertina-900M) & PT$\to$EN & EN$\to$PT \\
 \midrule
-conflito & \shortstack{\up{$\uparrow$} AX-b, Break.} & \shortstack{\up{$\uparrow$} ASSIN, SICK-BR} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} FraCaS} & \shortstack{\down{$\downarrow$} InferBR, ASSIN, SICK-BR} \\[3pt]
-léxico & \shortstack{\down{$\downarrow$} Conj.} & \textcolor{gray}{igual} & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} Conj.} & \shortstack{\down{$\downarrow$} ASSIN} \\[3pt]
-grafo & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} AX-b, Conj.} & \shortstack{\up{$\uparrow$} ASSIN, SICK-BR} & \shortstack{\up{$\uparrow$} Break.\\\down{$\downarrow$} Conj.} & \shortstack{\up{$\uparrow$} ASSIN} \\[3pt]
-cobertura & \shortstack{\down{$\downarrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \textcolor{gray}{igual} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} Conj.} & \textcolor{gray}{igual} \\[3pt]
-regra (MLP) & \shortstack{\down{$\downarrow$} AX-b$^*$, Break., Conj.$^*$, FraCaS} & \shortstack{\up{$\uparrow$} ASSIN} & \shortstack{\up{$\uparrow$} Break.$^*$\\\down{$\downarrow$} FraCaS$^*$} & \shortstack{\down{$\downarrow$} os quatro} \\[3pt]
-\midrule
-\model{} vs.\ [CLS] (grandes) & \shortstack{\up{$\uparrow$} AX-b$^*$, Conj.$^*$, FraCaS$^*$} & \shortstack{\up{$\uparrow$} ASSIN, ASSIN\,2$^*$, SICK-BR$^*$} & \shortstack{\up{$\uparrow$} AX-b, Conj.$^*$\\\down{$\downarrow$} Break.$^*$} & \shortstack{\down{$\downarrow$} InferBR$^*$, ASSIN$^*$} \\[12pt]
-\model{} vs.\ [CLS] (base) & \textcolor{gray}{na fila} & \textcolor{gray}{na fila} & \shortstack{\up{$\uparrow$} SICK$^*$, AX-b, Conj.$^*$, FraCaS\\\down{$\downarrow$} Break.} & \down{$\downarrow$} ASSIN \\
+conflito & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda o ASSIN}\end{tabular} \\[5pt]
+léxico & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
+grafo & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda o ConjNLI}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: atrapalha o Breaking}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
+cobertura & \begin{tabular}[c]{@{}c@{}}\up{essencial}: AX-b, ConjNLI, FraCaS\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking\\[-1pt]{\tiny tendência: ajuda o ConjNLI}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} \\[5pt]
+regra lógica & \begin{tabular}[c]{@{}c@{}}\up{essencial}: AX-b, ConjNLI\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\down{atrapalha} o Breaking,\\\up{ajuda} o FraCaS\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textcolor{gray}{sem efeito}\\[-1pt]{\tiny tendência: ajuda nos quatro}\end{tabular} \\[5pt]
 \bottomrule
-\end{tabular}}\\[3pt]
-\raggedright\scriptsize \up{$\uparrow$} melhora, \down{$\downarrow$} piora: testes em que a média muda pelo menos 1 ponto de MCC; igual: todas as mudanças abaixo de 1 ponto. Sem $^*$: diferença sem significância estatística. Ablação só com encoders grandes; base: RoBERTa-base, Albertina-100M, XLM-R-base.
-\take{\textbf{Só no inglês tirar uma parte piora com significância} (cobertura e regra). No português nada piora 1 ponto ou mais. O conflito só parece ajudar no EN$\to$PT, sem significância.}
+\end{tabular}}\\[4pt]
+\raggedright\scriptsize \up{Essencial}/\up{ajuda}/\down{atrapalha}: $p<.05$ com Holm. Sem efeito: nenhuma diferença significativa. Tendência: diferença de 3 pontos ou mais, sem significância.
+\take{\textbf{Só no inglês há partes essenciais: a cobertura e a regra lógica.} No português nenhuma parte sozinha faz diferença. No PT$\to$EN o ramo estruturado atrapalha o Breaking NLI. Léxico, grafo e conflito não têm efeito significativo em nenhum cenário (fora o conflito no PT$\to$EN).}
 \end{frame}
 
 % --------------------------------------------------------------------------
