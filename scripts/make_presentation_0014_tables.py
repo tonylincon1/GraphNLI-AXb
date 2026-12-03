@@ -270,6 +270,16 @@ def main() -> None:
         ], EN, ref=0, midrules=(1, 4)),
     }
     tables["main_large"] = main_large()
+    # deck of 09/12: only the results that arrived after 02/12
+    global SYSTEMS
+    saved, SYSTEMS = SYSTEMS, [("KGNLI", "kgnli_dual"), ("\\model{}", "coverage_pl_v1")]
+    tables["new_kgnli"] = baselines_grid([
+        ("KGNLI", "XLM-R-large, treino InferBR (PT$\\to$EN)", "Albertina-900M, treino InferBR",
+         (E14, "xling_large_pt_to_en_ablation", ["xling_large_pt_to_en_graph_baselines"]),
+         (E14, "inferbr_pt_large_ablation", ["inferbr_pt_large_graph_baselines"]))])
+    SYSTEMS = saved
+    tables["new_lex_xl"] = paper_style(lambda: mpt.combined_ablation(
+        [g[:5] for g in mpt.ablation_groups(True, {"Wiktionary", "WordNet / PT-LKB"}, ("xl_l",), PT_TITLES)]))
     tables["cls_large"] = cls_vs_cover(False)
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})

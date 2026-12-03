@@ -146,70 +146,16 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{
 % --------------------------------------------------------------------------
 \begin{frame}[plain]
 \centering\vfill
-{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries \model{} vs [CLS]\par}
-\vfill
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{\model{} vs [CLS]: \eL{encoders large} (MCC)}
-\textit{\small Mesmo encoder, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
-\centering\tab[0.98]{cls_large}
-\take{\textbf{Monolíngue:} o \model{} empata no InferBR e no SICK e ganha fora da distribuição (\up{+4.9 a +8.6} no inglês, \up{+2.3} no ASSIN\,2 e no SICK-BR). \textbf{Entre línguas:} ganha só no ConjNLI (PT$\to$EN) e perde no Breaking, no InferBR e no ASSIN.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{\model{} vs [CLS]: \eB{encoders base} (MCC)}
-\textit{\small Mesmo encoder, 10 seeds; XLM-R-base do experimento 0011} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
-\centering\tab[0.98]{cls_base}
-\take{\textbf{XLM-R-base:} o \model{} ganha no SICK e no ConjNLI (\up{+4.8} e \up{+6.3}) no PT$\to$EN e empata nos quatro testes do EN$\to$PT, melhor que o XLM-R-large na transferência. \textbf{Monolíngue} (RoBERTa-base, Albertina-100M): na fila, previsão $\sim$5/12.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}[plain]
-\centering\vfill
 {\usebeamercolor[fg]{frametitle}\fontsize{26}{32}\selectfont\bfseries \model{} vs métodos de grafo\par}
 \vspace{0.6cm}{\large K-BERT, KGAnet e KGNLI\par}
 \vfill
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: \eL{encoders large} (MCC)}
-\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
-\centering\tab[0.98]{baselines_large}
-\take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT fica \up{6 a 15 pontos} acima do melhor deles. \textbf{Português:} os três ficam no nível do \model{}; o K-BERT ganha no SICK-BR e perde no InferBR. \textbf{PT$\to$EN:} o KGNLI fica 1 a 3.4 pontos abaixo do \model{}, mas \down{5.4 acima} no Breaking.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Baselines de grafo: \eB{encoders base} (MCC)}
-\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
-\centering\tab[0.98]{baselines_base}
-\take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN todos ficam abaixo dele no SICK, e o K-BERT também no Breaking e no ConjNLI. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}[plain]
-\centering\vfill
-{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Transferência entre línguas\par}
-\vfill
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Transferência entre línguas: resumo}
-\textit{\small \model{} contra o [CLS] do mesmo encoder, treinando numa língua e testando na outra}\\[4pt]
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.6}\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccc@{}}
-\toprule
-Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\model{} pior} \\
-\midrule
-\multirow{2}{*}{PT$\to$EN} & XLM-R-large & ConjNLI & SICK, AX-b, FraCaS & Breaking NLI \\
- & XLM-R-base & SICK, ConjNLI & AX-b, Breaking, FraCaS & -- \\
-\midrule
-\multirow{2}{*}{EN$\to$PT} & XLM-R-large & -- & ASSIN\,2, SICK-BR & InferBR, ASSIN \\
- & XLM-R-base & -- & InferBR, ASSIN, ASSIN\,2, SICK-BR & -- \\
-\bottomrule
-\end{tabular}}\\[3pt]
-\raggedright\scriptsize Melhor/pior: paired Wilcoxon $p<.05$ (10 seeds). XLM-R-base do experimento 0011.
-\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o \eL{encoder large}, perde no InferBR e no ASSIN. Com o \eB{encoder base} ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
+\begin{frame}{KGNLI: resultados novos (\eL{encoders large}, MCC)}
+\textit{\small PT$\to$EN completo (10 seeds); português com 8 de 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\centering\tab[0.98]{new_kgnli}
+\take{\textbf{PT$\to$EN:} o KGNLI fica 1 a 3.4 pontos abaixo do \model{} nos testes em inglês, mas \down{5.4 acima} no Breaking$^\dagger$, onde o \model{} perde do [CLS]. \textbf{Português:} fica 0.3 a 2.2 abaixo do \model{}, sem significância; com isso os três baselines ficam no nível do \model{} no português.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -221,45 +167,10 @@ Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\m
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Ablação: grafo e léxico inteiro (\eL{encoders large})}
-\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_graph_lex}
-\take{\textbf{Nenhuma mudança é significativa.} As maiores: sem o grafo o ConjNLI cai 4.8 no inglês; no PT$\to$EN o Breaking sobe 4.0 a 4.5 sem o grafo ou sem o léxico. No português nada muda mais de 1 ponto.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Ablação: qual léxico (\eL{encoders large})}
-\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_lexicons}
-\take{\textbf{Inglês:} nenhuma fonte sozinha faz diferença (até 1.4 ponto). \textbf{Português:} sem o PT-LKB a média cai 5.6 a 7.4, sem significância: a queda vem de uma seed (1010), que não treina sem ele. \textbf{EN$\to$PT:} nenhuma fonte sozinha muda com significância (maior: ASSIN $-$4.1 sem WordNet e PT-LKB). \textbf{PT$\to$EN:} rodando ($\sim$5/12).}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eL{encoders large})}
-\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_rule}
-\take{\textbf{Inglês:} cobertura e regra são essenciais (\down{$-$5.1 a $-$11.8}$^*$). \textbf{Português:} nada muda mais de 1.3 ponto. \textbf{PT$\to$EN:} tirar conflito, cobertura ou regra \up{melhora} o Breaking (+6.3 a +7.8$^*$), e a regra ajuda no FraCaS. O conflito nunca ajuda com significância.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Ablação: grafo e léxico inteiro (\eB{encoders base})}
-\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_base_graph_lex}
-\take{\textbf{Com o XLM-R-base o léxico e o grafo importam no PT$\to$EN:} sem eles o SICK e o ConjNLI caem (\down{$-$3.7 a $-$7.0}). No EN$\to$PT, sem eles o SICK-BR sobe (+2.1$^*$). RoBERTa-base e Albertina-100M na fila ($\sim$5 e 6/12).}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Ablação: qual léxico (\eB{encoders base})}
-\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_base_lexicons}
-\take{\textbf{Ainda na fila} para os três \eB{encoders base}: RoBERTa-base e XLM-R-base na máquina A, Albertina-100M na B (previsão $\sim$6/12). Mesmo desenho do slide dos \eL{encoders large}.}
-\end{frame}
-
-% --------------------------------------------------------------------------
-\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eB{encoders base})}
-\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
-\centering\tab[0.98]{abl_base_rule}
-\take{\textbf{XLM-R-base, PT$\to$EN:} a cobertura volta a importar (SICK e FraCaS$^*$) e a regra ajuda no ConjNLI$^*$; o conflito continua sem ajudar. No EN$\to$PT nada é significativo. RoBERTa-base e Albertina-100M na fila.}
+\begin{frame}{Léxicos na transferência EN$\to$PT (\eL{encoders large}, MCC)}
+\textit{\small XLM-R-large treinado no SICK, testes em português; cada linha tira uma fonte de léxico}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{new_lex_xl}
+\take{\textbf{EN$\to$PT:} nenhuma fonte sozinha muda o resultado com significância; a maior mudança é \down{$-$4.1} no ASSIN sem WordNet e PT-LKB. \textbf{PT$\to$EN} (testes em inglês): rodando, previsão $\sim$5/12.}
 \end{frame}
 
 % --------------------------------------------------------------------------
