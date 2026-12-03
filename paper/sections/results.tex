@@ -29,18 +29,18 @@ points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.}
 ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with about half the seed standard
 deviation. Unlike in English, the knowledge-graph baselines are competitive: K-BERT improves on
 \cls{} on ASSIN, ASSIN~2 and SICK-BR ($p<0.05$) and is 0.7 to 1.5 points above \model{} there, and
-KGAnet is within 1.6 points of \model{} on every set.
-\todo{KGNLI in Portuguese (experiment 0014, running).}
+KGAnet and KGNLI are within 2.2 points of \model{} on every set.
+\todo{last two KGNLI seeds in Portuguese (experiment 0014, running).}
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR ($-3.3$)
 and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR. From Portuguese to English,
 it improves ConjNLI (+3.4, $p<0.05$), AX-b and FraCaS (n.s.), and loses on Breaking NLI ($-6.0$,
 $p<0.05$). From English to Portuguese the knowledge-graph baselines transfer much worse, 12 to 33 points
 below \cls{} on every set. From Portuguese to English, K-BERT is 4.4 to 12.9 points below \cls{} and
-KGAnet failed to train in two of ten seeds, but KGNLI stays within 2.1 points of \cls{}: above
-\model{} on Breaking NLI (+5.5) and 1.0 to 3.0 points below it on the other sets. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
+KGAnet failed to train in two of ten seeds, but KGNLI stays within 2.5 points of \cls{}: above
+\model{} on Breaking NLI (+5.4) and 1.0 to 3.4 points below it on the other sets. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
 (+6.3, both $p<0.05$) from Portuguese to English and ties \cls{} on all four Portuguese sets.
-\todo{last PT$\to$EN KGNLI seed; monolingual base-size rows (experiment 0014, running).}
+\todo{monolingual base-size rows (experiment 0014, running).}
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -62,7 +62,8 @@ means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 
 
 In transfer to Portuguese no ablation changes a score significantly, so the loss to \cls{} on InferBR
 and ASSIN comes from the structured branch trained on English pairs as a whole, not from one component
-such as the Portuguese lexicon edges. In the opposite direction, removing the lexicon or the graph changes
+such as the Portuguese lexicon edges; keeping a single lexicon source changes no score significantly
+either. In the opposite direction, removing the lexicon or the graph changes
 no English score significantly.
 
 With the smaller XLM-R-base the components matter from Portuguese to English: removing the lexicon, the

@@ -1,0 +1,305 @@
+% Progress presentation, 02/12 -> 09/12/2026 (experiment 0014 and base-size encoders, partial). Based on avancos_2026-12-02.tex.
+% Tables: poetry run python scripts/make_presentation_0014_tables.py
+%   cd presentation && latexmk -pdf avancos_2026-12-02.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs,multirow,array,graphicx,amsmath,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\input{../paper/macros}
+\renewcommand{\todo}[1]{}
+\renewcommand{\cls}{[CLS]}
+\usepackage{amssymb}
+% best value of each column in the result tables: bold with a red box
+\renewcommand{\best}[1]{{\setlength{\fboxsep}{0.8pt}\setlength{\fboxrule}{0.7pt}\fcolorbox{red}{white}{\textbf{#1}}}}
+
+\definecolor{neural}{HTML}{2F6DB5}
+\definecolor{symb}{HTML}{D9822B}
+\definecolor{logic}{HTML}{2E8B57}
+\definecolor{relneg}{HTML}{C0392B}
+% encoder sizes, same colour on every slide
+\definecolor{encL}{HTML}{2F6DB5}
+\definecolor{encB}{HTML}{8E44AD}
+\newcommand{\eL}[1]{\textcolor{encL}{#1}}
+\newcommand{\eB}[1]{\textcolor{encB}{#1}}
+
+\usetheme{default}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=neural}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\textcolor{black!45}{\scriptsize\insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+
+\newcommand{\up}[1]{\textcolor{logic}{\textbf{#1}}}
+\newcommand{\down}[1]{\textcolor{relneg}{\textbf{#1}}}
+\newcommand{\take}[1]{\vspace{4pt}\begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small #1\end{beamercolorbox}}
+\setbeamercolor{take}{bg=black!5,fg=black}
+\newcommand{\tab}[2][1]{\resizebox{#1\linewidth}{!}{\input{tables_0014/#2}}}
+\newcommand{\done}{\textcolor{logic}{\textbf{completo}}}
+\newcommand{\running}{\textcolor{symb}{\textbf{rodando}}}
+\newcommand{\queued}{\textcolor{black!50}{na fila}}
+
+\title{Experimentos em Natural Language Inference (NLI)}
+\author{}
+\date{9 de dezembro de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \centering\vfill
+  {\fontsize{30}{36}\selectfont\bfseries Experimentos em\\[4pt] Natural Language Inference (NLI)\par}
+  \vspace{1.2cm}
+  {\large 9 de dezembro de 2026\par}
+  \vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{O que aconteceu desde 02/12}
+% progress bar: 558 of 860 runs (experiment 0014 + base-size encoders)
+\begin{center}
+\begin{tikzpicture}
+\def\W{13.4}
+\fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*558/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {558 de 860 runs prontos (65\%)};
+\node[anchor=east, text=black!60, font=\scriptsize] at (\W-0.12,0.21) {previsão de término $\sim$6/12};
+\end{tikzpicture}
+\end{center}
+\vspace{-10pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=logic!8, colframe=logic, title=\textbf{Concluído}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{\eL{Encoders large}}: \model{} vs [CLS] e ablação, nos quatro cenários
+\item \textbf{Léxicos} no inglês, no português e no EN$\to$PT
+\item \textbf{Baselines de grafo} entre línguas e quase todos no português
+\end{itemize}
+\end{tcolorbox}
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Últimas seeds do \textbf{KGNLI} no português
+\item \textbf{Léxicos} no PT$\to$EN
+\end{itemize}
+\end{tcolorbox}
+\column{0.325\textwidth}
+\begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{\eB{Encoders base}} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
+\item \textbf{Ablação e léxicos} dos \eB{encoders base}
+\end{itemize}
+\end{tcolorbox}
+\end{columns}
+\vspace{4pt}
+\begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
+\textbf{Artigo:} texto completo com os resultados parciais; tabelas já com \eL{encoders large} e \eB{base}. Falta cortar para \textbf{8 páginas}.
+\end{beamercolorbox}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Experimento 0014: o que falta}
+\centering
+\resizebox{\linewidth}{!}{\renewcommand{\arraystretch}{0.95}\begin{tabular}{@{}llllrl@{}}
+\toprule
+Bloco & Encoder & Treino & O que compara & Runs & Status \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\eL{Encoders large} --- monolíngue}} \\
+Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
+Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
+Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
+Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (28) \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\eL{Encoders large} --- entre línguas}} \\
+Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
+Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
+Baselines de grafo & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \done{} \\
+Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \running{} (20) \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
+{[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \queued{} \\
+Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \queued{} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- entre línguas}} \\
+{[CLS]}, \model{}, baselines & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
+Ablação & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
+Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
+\bottomrule
+\end{tabular}}\\[4pt]
+\raggedright\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Máquina A: 20 léxicos PT$\to$EN com XLM-R-large (até $\sim$5/12), depois ablação e léxicos do RoBERTa-base e léxicos do XLM-R-base, previsão $\sim$6/12.
+\item Máquina B: 2 seeds do KGNLI no PT (até $\sim$4/12), depois RoBERTa-base e Albertina-100M ($\sim$5/12), ablação e léxicos do Albertina-100M, previsão $\sim$6/12.
+\end{itemize}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries \model{} vs [CLS]\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{\model{} vs [CLS]: \eL{encoders large} (MCC)}
+\textit{\small Mesmo encoder, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
+\centering\tab[0.98]{cls_large}
+\take{\textbf{Monolíngue:} o \model{} empata no InferBR e no SICK e ganha fora da distribuição (\up{+4.9 a +8.6} no inglês, \up{+2.3} no ASSIN\,2 e no SICK-BR). \textbf{Entre línguas:} ganha só no ConjNLI (PT$\to$EN) e perde no Breaking, no InferBR e no ASSIN.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{\model{} vs [CLS]: \eB{encoders base} (MCC)}
+\textit{\small Mesmo encoder, 10 seeds; XLM-R-base do experimento 0011} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o [CLS]}\\[3pt]
+\centering\tab[0.98]{cls_base}
+\take{\textbf{XLM-R-base:} o \model{} ganha no SICK e no ConjNLI (\up{+4.8} e \up{+6.3}) no PT$\to$EN e empata nos quatro testes do EN$\to$PT, melhor que o XLM-R-large na transferência. \textbf{Monolíngue} (RoBERTa-base, Albertina-100M): na fila, previsão $\sim$5/12.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{26}{32}\selectfont\bfseries \model{} vs métodos de grafo\par}
+\vspace{0.6cm}{\large K-BERT, KGAnet e KGNLI\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo: \eL{encoders large} (MCC)}
+\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\centering\tab[0.98]{baselines_large}
+\take{\textbf{Inglês e EN$\to$PT:} o \model{} ganha dos três baselines fora da distribuição; no EN$\to$PT fica \up{6 a 15 pontos} acima do melhor deles. \textbf{Português:} os três ficam no nível do \model{}; o K-BERT ganha no SICK-BR e perde no InferBR. \textbf{PT$\to$EN:} o KGNLI fica 1 a 3.4 pontos abaixo do \model{}, mas \down{5.4 acima} no Breaking.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Baselines de grafo: \eB{encoders base} (MCC)}
+\textit{\small Mesmo encoder e mesmo treino para todos, 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\centering\tab[0.98]{baselines_base}
+\take{\textbf{XLM-R-base (0011):} no EN$\to$PT os baselines ficam \up{20 a 30 pontos} abaixo do \model{} (exceto o KGAnet no ASSIN); no PT$\to$EN todos ficam abaixo dele no SICK, e o K-BERT também no Breaking e no ConjNLI. RoBERTa-base e Albertina-100M na fila ($\sim$5/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Transferência entre línguas\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Transferência entre línguas: resumo}
+\textit{\small \model{} contra o [CLS] do mesmo encoder, treinando numa língua e testando na outra}\\[4pt]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.6}\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccc@{}}
+\toprule
+Direção & Encoder & \up{\model{} melhor} & \textcolor{gray}{empate} & \down{\model{} pior} \\
+\midrule
+\multirow{2}{*}{PT$\to$EN} & XLM-R-large & ConjNLI & SICK, AX-b, FraCaS & Breaking NLI \\
+ & XLM-R-base & SICK, ConjNLI & AX-b, Breaking, FraCaS & -- \\
+\midrule
+\multirow{2}{*}{EN$\to$PT} & XLM-R-large & -- & ASSIN\,2, SICK-BR & InferBR, ASSIN \\
+ & XLM-R-base & -- & InferBR, ASSIN, ASSIN\,2, SICK-BR & -- \\
+\bottomrule
+\end{tabular}}\\[3pt]
+\raggedright\scriptsize Melhor/pior: paired Wilcoxon $p<.05$ (10 seeds). XLM-R-base do experimento 0011.
+\take{\textbf{A transferência é o ponto mais fraco do \model{}.} Do português para o inglês ele ainda ganha no ConjNLI; do inglês para o português ele não ganha em nenhum teste e, com o \eL{encoder large}, perde no InferBR e no ASSIN. Com o \eB{encoder base} ele nunca perde. No EN$\to$PT ele ainda transfere muito melhor que os baselines de grafo.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Ablação\par}
+\vspace{0.6cm}{\large O que cada parte do \model{} faz\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: grafo e léxico inteiro (\eL{encoders large})}
+\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_graph_lex}
+\take{\textbf{Nenhuma mudança é significativa.} As maiores: sem o grafo o ConjNLI cai 4.8 no inglês; no PT$\to$EN o Breaking sobe 4.0 a 4.5 sem o grafo ou sem o léxico. No português nada muda mais de 1 ponto.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: qual léxico (\eL{encoders large})}
+\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_lexicons}
+\take{\textbf{Inglês:} nenhuma fonte sozinha faz diferença (até 1.4 ponto). \textbf{Português:} sem o PT-LKB a média cai 5.6 a 7.4, sem significância: a queda vem de uma seed (1010), que não treina sem ele. \textbf{EN$\to$PT:} nenhuma fonte sozinha muda com significância (maior: ASSIN $-$4.1 sem WordNet e PT-LKB). \textbf{PT$\to$EN:} rodando ($\sim$5/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eL{encoders large})}
+\textit{\small Cada linha tira uma parte do \model{}}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_rule}
+\take{\textbf{Inglês:} cobertura e regra são essenciais (\down{$-$5.1 a $-$11.8}$^*$). \textbf{Português:} nada muda mais de 1.3 ponto. \textbf{PT$\to$EN:} tirar conflito, cobertura ou regra \up{melhora} o Breaking (+6.3 a +7.8$^*$), e a regra ajuda no FraCaS. O conflito nunca ajuda com significância.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: grafo e léxico inteiro (\eB{encoders base})}
+\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_graph_lex}
+\take{\textbf{Com o XLM-R-base o léxico e o grafo importam no PT$\to$EN:} sem eles o SICK e o ConjNLI caem (\down{$-$3.7 a $-$7.0}). No EN$\to$PT, sem eles o SICK-BR sobe (+2.1$^*$). RoBERTa-base e Albertina-100M na fila ($\sim$5 e 6/12).}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: qual léxico (\eB{encoders base})}
+\textit{\small Cada linha tira uma fonte de léxico (o \model{} completo usa WordNet ou PT-LKB + Wiktionary)}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_lexicons}
+\take{\textbf{Ainda na fila} para os três \eB{encoders base}: RoBERTa-base e XLM-R-base na máquina A, Albertina-100M na B (previsão $\sim$6/12). Mesmo desenho do slide dos \eL{encoders large}.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação: cobertura, regra lógica e conflito (\eB{encoders base})}
+\textit{\small Cada linha tira uma parte do \model{}; XLM-R-base do experimento 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\centering\tab[0.98]{abl_base_rule}
+\take{\textbf{XLM-R-base, PT$\to$EN:} a cobertura volta a importar (SICK e FraCaS$^*$) e a regra ajuda no ConjNLI$^*$; o conflito continua sem ajudar. No EN$\to$PT nada é significativo. RoBERTa-base e Albertina-100M na fila.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\usebeamercolor[fg]{frametitle}\fontsize{30}{36}\selectfont\bfseries Construção do artigo\par}
+\vfill
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Artigo: estado atual}
+\begin{columns}[c]
+\column{0.42\textwidth}
+\centering
+\fbox{\includegraphics[page=1,width=0.44\linewidth]{../paper/main.pdf}}\hspace{2pt}%
+\fbox{\includegraphics[page=6,width=0.44\linewidth]{../paper/main.pdf}}
+\column{0.55\textwidth}
+\footnotesize
+\textbf{Feito}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Tabelas principal e de ablação com \eL{encoders large} e \eB{base}, monolíngue e entre línguas.
+\item Baselines de grafo do português e entre línguas no texto; conclusão revista.
+\item Ablação do XLM-R-base no texto: com encoder menor, as partes passam a importar.
+\end{itemize}
+\textbf{Falta}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Resultados do RoBERTa-base e do Albertina-100M; últimas seeds do KGNLI no português.
+\item Cortar para \textbf{8 páginas}: o conteúdo vai hoje até a página 9 (prazo do ARR: 4/1/2027).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Próximos passos}
+\small
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Terminar o 0014: KGNLI no português, léxicos PT$\to$EN e \eB{encoders base} (RoBERTa-base e Albertina-100M), com as ablações deles.
+\item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
+\item Cortar o artigo para 8 páginas.
+\end{itemize}
+\end{frame}
+
+\end{document}
