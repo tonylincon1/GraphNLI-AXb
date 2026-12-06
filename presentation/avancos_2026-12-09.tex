@@ -66,9 +66,9 @@
 \begin{tikzpicture}
 \def\W{13.4}
 \fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
-\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*558/860},0.42);
-\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {558 de 860 runs prontos (65\%)};
-\node[anchor=east, text=black!60, font=\scriptsize] at (\W-0.12,0.21) {previsão de término $\sim$6/12};
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*649/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {649 de 860 runs prontos (75\%)};
+\node[anchor=east, text=black!60, font=\scriptsize] at (\W-0.12,0.21) {B sem acesso (05/12)};
 \end{tikzpicture}
 \end{center}
 \vspace{-10pt}
@@ -78,16 +78,16 @@
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item \textbf{\eL{Encoders large}}: \model{} vs [CLS] e ablação, nos quatro cenários
-\item \textbf{Léxicos} no inglês, no português e no EN$\to$PT
-\item \textbf{Baselines de grafo} entre línguas e quase todos no português
+\item \textbf{Léxicos} no inglês, no português e entre línguas
+\item \textbf{Ablação e léxicos do RoBERTa-base} (\eB{base})
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
 \begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Últimas seeds do \textbf{KGNLI} no português
-\item \textbf{Léxicos} no PT$\to$EN
+\item Últimas seeds do \textbf{KGNLI} no português (B)
+\item \textbf{Léxicos} do XLM-R-base (A, reiniciado após queda em 05/12)
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
@@ -95,7 +95,7 @@
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item \textbf{\eB{Encoders base}} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
-\item \textbf{Ablação e léxicos} dos \eB{encoders base}
+\item \textbf{Ablação e léxicos} do Albertina-100M
 \end{itemize}
 \end{tcolorbox}
 \end{columns}
@@ -122,24 +122,24 @@ Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & 
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
 Ablação PT$\to$EN & XLM-R-large & InferBR & 7 variantes & 70 & \done{} \\
 Baselines de grafo & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \done{} \\
-Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \running{} (20) \\
+Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
 {[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 {[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
-Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \queued{} \\
-Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \queued{} \\
+Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \running{} (50) \\
+Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \running{} (20) \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- entre línguas}} \\
 {[CLS]}, \model{}, baselines & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
 Ablação & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
-Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{} \\
+Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \running{} (1) \\
 \bottomrule
 \end{tabular}}\\[4pt]
 \raggedright\scriptsize
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item Máquina A: 20 léxicos PT$\to$EN com XLM-R-large (até $\sim$5/12), depois ablação e léxicos do RoBERTa-base e léxicos do XLM-R-base, previsão $\sim$6/12.
-\item Máquina B: 2 seeds do KGNLI no PT (até $\sim$4/12), depois RoBERTa-base e Albertina-100M ($\sim$5/12), ablação e léxicos do Albertina-100M, previsão $\sim$6/12.
+\item Máquina A: reiniciou em 05/12 e a fila foi retomada; faltam 39 runs dos léxicos do XLM-R-base, previsão $\sim$7/12.
+\item Máquina B: sem acesso desde 05/12; a fila era 2 seeds do KGNLI no PT, RoBERTa-base e Albertina-100M, depois ablação e léxicos do Albertina-100M. Os números acima não incluem o que B rodou desde então.
 \end{itemize}
 \end{frame}
 
@@ -167,10 +167,17 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \queued{
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{Léxicos na transferência EN$\to$PT (\eL{encoders large}, MCC)}
-\textit{\small XLM-R-large treinado no SICK, testes em português; cada linha tira uma fonte de léxico}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\begin{frame}{Léxicos na transferência (\eL{encoders large}, MCC)}
+\textit{\small XLM-R-large, 10 seeds nos dois sentidos; cada linha tira uma fonte de léxico}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{new_lex_xl}
-\take{\textbf{EN$\to$PT:} nenhuma fonte sozinha muda o resultado com significância; a maior mudança é \down{$-$4.1} no ASSIN sem WordNet e PT-LKB. \textbf{PT$\to$EN} (testes em inglês): rodando, previsão $\sim$5/12.}
+\take{Tirar uma fonte de léxico \textbf{não muda nenhum resultado com significância}, nos dois sentidos. \textbf{PT$\to$EN:} as mudanças vão de $-$0.1 a \up{$+$2.7} (Breaking, sem WordNet e PT-LKB). \textbf{EN$\to$PT:} a maior é \down{$-$4.1} no ASSIN sem WordNet e PT-LKB. Com um encoder large, uma fonte só já basta.}
+\end{frame}
+
+% --------------------------------------------------------------------------
+\begin{frame}{Ablação do RoBERTa-base (\eB{encoder base}, treino SICK, MCC)}
+\textit{\small 10 seeds; valores absolutos, pois o \model{} completo roda na máquina B}\\[3pt]
+\centering\tab[0.8]{new_roberta_base}
+\take{Ainda sem a diferença pareada contra o modelo completo. Entre as variantes, no \textbf{ConjNLI} tirar a cobertura (24.4), o grafo (28.0) ou trocar a regra por MLP (28.2) fica 6 a 10 pontos abaixo de tirar o conflito (34.4) ou uma fonte de léxico (33.9 e 34.2). No SICK todas ficam entre 82.2 e 83.0.}
 \end{frame}
 
 % --------------------------------------------------------------------------

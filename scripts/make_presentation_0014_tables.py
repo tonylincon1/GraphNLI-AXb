@@ -152,6 +152,34 @@ def baselines_grid(groups) -> str:
     return "\n".join(lines) + "\n"
 
 
+def roberta_base_variants() -> str:
+    """Absolute MCC of the RoBERTa-base ablation variants (the full model still runs on machine B)."""
+    rows = [(v, l) for v, l in mpt.ABL_ROWS] + [
+        ("lex:sick_en_base_lex_wordnet", "só WordNet ($-$ Wiktionary)"),
+        ("lex:sick_en_base_lex_wiktionary", "só Wiktionary ($-$ WordNet)")]
+    full = mpt.scores(["experiment_0014/sick_en_base"], "coverage_pl_v1", mpt.EN_TESTS)
+    rows = [("coverage_pl_v1", "\\model{} (completo)")] + rows
+    n = len(mpt.EN_TESTS)
+    lines = [f"\\begin{{tabular}}{{@{{}}l{'c' * n}@{{}}}}", "\\toprule",
+             "Variante & " + " & ".join(h for _, h, _ in mpt.EN_TESTS) + " \\\\", "\\midrule"]
+    for v, label in rows:
+        if v == "coverage_pl_v1":
+            data = full
+        elif v.startswith("lex:"):
+            data = mpt.scores([f"experiment_0014/{v[4:]}"], "coverage_pl_v1", mpt.EN_TESTS)
+        else:
+            data = mpt.scores(["experiment_0014/sick_en_base_ablation"], v, mpt.EN_TESTS)
+        if not data:
+            cells = [f"\\multicolumn{{{n}}}{{c}}{{\\textcolor{{gray}}{{na fila (máquina B)}}}}"]
+        else:
+            cells = [mpt.cell([s[k] for s in data.values()], False, "") for k, _, _ in mpt.EN_TESTS]
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+        if v == "coverage_pl_v1":
+            lines.append("\\midrule")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 PT_LABELS = [("English tests", "Testes em inglês"), ("Portuguese tests", "Testes em português"),
              ("System &", "Sistema &"), ("(full)", "(completo)"), ("$-$ conflict", "$-$ conflito"),
              ("$-$ lexicon", "$-$ léxico"), ("$-$ graph", "$-$ grafo"), ("$-$ coverage", "$-$ cobertura"),
@@ -280,6 +308,7 @@ def main() -> None:
     SYSTEMS = saved
     tables["new_lex_xl"] = paper_style(lambda: mpt.combined_ablation(
         [g[:5] for g in mpt.ablation_groups(True, {"Wiktionary", "WordNet / PT-LKB"}, ("xl_l",), PT_TITLES)]))
+    tables["new_roberta_base"] = paper_style(roberta_base_variants)
     tables["cls_large"] = cls_vs_cover(False)
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})

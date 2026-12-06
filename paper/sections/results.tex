@@ -62,14 +62,14 @@ means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 
 
 In transfer to Portuguese no ablation changes a score significantly, so the loss to \cls{} on InferBR
 and ASSIN comes from the structured branch trained on English pairs as a whole, not from one component
-such as the Portuguese lexicon edges; keeping a single lexicon source changes no score significantly
-either. In the opposite direction, removing the lexicon or the graph changes
-no English score significantly.
+such as the Portuguese lexicon edges. In the opposite direction, removing the lexicon or the graph changes
+no English score significantly. In both directions, keeping a single lexicon source changes no score
+significantly either.
 
 With the smaller XLM-R-base the components matter from Portuguese to English: removing the lexicon, the
 graph or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon, the graph or the rule lowers
 ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$).
-\todo{monolingual base-size ablations and base-size lexicon sources (experiment 0014, queued).}
+\todo{monolingual base-size ablations (RoBERTa-base done; its full model and Albertina-100M running) and base-size lexicon sources (running).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}
