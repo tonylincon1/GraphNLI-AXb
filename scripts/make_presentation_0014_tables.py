@@ -306,8 +306,12 @@ def main() -> None:
          (E14, "xling_large_pt_to_en_ablation", ["xling_large_pt_to_en_graph_baselines"]),
          (E14, "inferbr_pt_large_ablation", ["inferbr_pt_large_graph_baselines"]))])
     SYSTEMS = saved
+    saved_min, mpt.MIN_SEEDS = mpt.MIN_SEEDS, 10  # deck: hide halves that are still partial
     tables["new_lex_xl"] = paper_style(lambda: mpt.combined_ablation(
-        [g[:5] for g in mpt.ablation_groups(True, {"Wiktionary", "WordNet / PT-LKB"}, ("xl_l",), PT_TITLES)]))
+        [g[:5] for g in mpt.ablation_groups(True, {"Wiktionary", "WordNet / PT-LKB"}, ("xl_l", "xl_b"), PT_TITLES)]))
+    mpt.MIN_SEEDS = saved_min
+    tables["new_lex_xl"] = tables["new_lex_xl"].replace(
+        " &  &  &  &  &  & ", " & \\multicolumn{5}{c}{\\textcolor{gray}{rodando}} & ")
     tables["new_roberta_base"] = paper_style(roberta_base_variants)
     tables["cls_large"] = cls_vs_cover(False)
     tables["cls_base"] = cls_vs_cover(True)
