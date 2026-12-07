@@ -1,11 +1,10 @@
-updated   2026-12-03 08:14
-runs      20/40
-progress  40.0% (weighted by est_minutes_per_run)
-left      ~1d 10h44 (estimate x2.32 observed speed)
-ETA       2026-12-04 18:58 (machine local time)
-running   xling_large_pt_to_en_lex_no_wiktionary/coverage_pl_v1/seed_1001
+updated   2026-12-07 08:06
+runs      20/50
+progress  31.2% (weighted by est_minutes_per_run)
+left      ~7h25 (estimate x1.01 observed speed)
+ETA       2026-12-07 15:32 (machine local time)
+running   sick_en_base_graph_baselines/kganet_rel_gat/seed_1001
 
-  xling_large_en_to_pt_lex_no_wiktionary  10/10
-  xling_large_en_to_pt_lex_no_wordnet_ptlkb  10/10
-  xling_large_pt_to_en_lex_no_wiktionary   0/10
-  xling_large_pt_to_en_lex_no_wordnet_ptlkb   0/10
+  sick_en_base                        20/20
+  sick_en_base_graph_baselines         0/20
+  sick_en_base_kbert                   0/10
