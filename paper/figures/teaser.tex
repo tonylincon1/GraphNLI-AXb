@@ -1,0 +1,67 @@
+% Teaser figure for the introduction (Figure 1): the same pair seen by a [CLS] classifier and by COVER.
+% Illustrative example (no model scores). Included with \includestandalone; also compiles alone.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pifont}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\definecolor{neural}{HTML}{2F6DB5}
+\definecolor{neuralbg}{HTML}{E8F0FA}
+\definecolor{logic}{HTML}{2E8B57}
+\definecolor{logicbg}{HTML}{E6F4EC}
+\definecolor{relneg}{HTML}{C0392B}
+
+\tikzset{
+  tztok/.style={draw=black!35, fill=white, rounded corners=1.5pt, inner sep=1.6pt, font=\scriptsize,
+              minimum height=4mm, anchor=base},
+  tzctok/.style={tztok, draw=neural!80, fill=neural!10},
+  tzstok/.style={tztok, draw=black!15, text=black!40},
+  tzsup/.style={line width=1.1pt, draw=logic},
+  tzcon/.style={line width=1.1pt, draw=relneg},
+  tzrlab/.style={font=\tiny\itshape, fill=white, inner sep=0.6pt},
+  tzpanel/.style={rounded corners=3pt, line width=0.7pt, font=\scriptsize, align=left, inner sep=3.5pt,
+                anchor=north west, text width=3.32cm, minimum height=2.05cm},
+}
+\providecommand{\cls}{\textsc{[cls]}}
+\providecommand{\model}{COVER}
+\newcommand{\tzyes}{\textcolor{logic}{\ding{51}}}
+\newcommand{\tzno}{\textcolor{relneg}{\ding{55}}}
+
+\begin{document}
+\begin{tikzpicture}
+
+% ---------------------------------------------------------------- the pair
+\node[font=\scriptsize\bfseries, anchor=east] at (-0.3,1.6) {P};
+\node[font=\scriptsize\bfseries, anchor=east] at (-0.3,0.3) {H};
+\foreach \x/\w/\s [count=\i] in {0/A/tzstok, 0.95/man/tzctok, 1.9/is/tzstok, 2.95/slicing/tzctok, 4.0/a/tzstok,
+                                 4.95/large/tzctok, 6.05/tomato/tzctok}
+  \node[\s] (p\i) at (\x,1.6) {\w};
+\foreach \x/\w/\s [count=\i] in {0/A/tzstok, 0.95/person/tzctok, 1.9/is/tzstok, 2.95/cutting/tzctok, 4.0/a/tzstok,
+                                 4.95/small/tzctok, 6.05/tomato/tzctok}
+  \node[\s] (h\i) at (\x,0.3) {\w};
+
+% ---------------------------------------------------------------- lexical relations (H word -> P word)
+\draw[tzsup] (h2.north) -- node[tzrlab] {hypernym} (p2.south);
+\draw[tzsup] (h4.north) -- node[tzrlab] {hypernym} (p4.south);
+\draw[tzcon] (h6.north) -- node[tzrlab] {antonym} (p6.south);
+\draw[tzsup] (h7.north) -- node[tzrlab] {identical} (p7.south);
+
+% ---------------------------------------------------------------- per-word verdict
+\foreach \i/\m in {2/\tzyes, 4/\tzyes, 6/\tzno, 7/\tzyes}
+  \node[font=\footnotesize, anchor=north] at ($(h\i.south)+(0,-0.02)$) {\m};
+
+% ---------------------------------------------------------------- two readings of the pair
+\node[tzpanel, draw=neural!70, fill=neuralbg] (cls) at (-0.6,-0.45) {%
+  \textbf{{\textsc{[cls]}} classifier}\\[2pt]
+  one pooled vector $\rightarrow$ label\\[1pt]
+  high word overlap pulls\\ towards \emph{entailment}\\[1pt]
+  \textcolor{black!60}{no trace of which words decided}};
+\node[tzpanel, draw=logic, fill=logicbg, anchor=north east] (cov) at (6.6,-0.45) {%
+  \textbf{\model{}}\\[2pt]
+  \emph{entailment} needs every word\\ of H supported, none in conflict\\[1pt]
+  \emph{small} conflicts with \emph{large}\\[1pt]
+  $\Rightarrow$ \textbf{contradiction}};
+
+\end{tikzpicture}
+\end{document}

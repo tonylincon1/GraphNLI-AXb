@@ -2,51 +2,57 @@
 \label{sec:intro}
 
 Natural language inference (NLI) asks whether a premise entails, contradicts or is neutral to a
-hypothesis. Fine-tuned Transformer encoders reach high accuracy on standard benchmarks, but much of it
-comes from annotation artifacts and shallow heuristics such as lexical overlap
-\citep{gururangan2018annotation,mccoy2019right}; accuracy drops on diagnostic and challenge sets that
-isolate a single phenomenon \citep{glockner2018breaking,wang2019superglue}.
+hypothesis, and it is a standard test of whether a model grasps what a sentence implies. Fine-tuned
+Transformer encoders reach high accuracy on NLI benchmarks, but much of that accuracy comes from annotation
+artifacts and shallow heuristics such as lexical overlap \citep{gururangan2018annotation,mccoy2019right}.
+When a test set isolates a phenomenon, such as lexical knowledge, conjunctions or quantifiers, accuracy
+drops \citep{glockner2018breaking,wang2019superglue,saha2020conjnli,cooper1996fracas}.
 
-The labels themselves have a simple logical reading. A hypothesis is entailed when \emph{every} part of
-it is supported by the premise and \emph{no} part conflicts with it; one conflicting part makes it a
-contradiction; otherwise it is neutral. A cross-encoder that classifies the pair from a single pooled
-vector is free to ignore this structure, and nothing in its output shows which words drove the decision.
+Part of the problem lies in how the decision is made. A cross-encoder classifies the pair from a single
+pooled vector, so nothing forces it to check the hypothesis word by word, and nothing in its output shows
+which words decided the label (\cref{fig:teaser}). Yet the labels have a simple logical reading, long used in
+lexical approaches to entailment \citep{glickman2005probabilistic,maccartney2009extended}. A hypothesis is
+entailed when every part of it is supported by the premise and no part conflicts with it. A single
+conflict makes it a contradiction, and anything else is neutral.
+
+Checking each part requires lexical knowledge, such as knowing that a man is a person and that
+\emph{small} and \emph{large} are opposites. Lexical resources hold this knowledge explicitly, but they
+differ from language to language. Portuguese has its own resources, such as PT-LKB and Wiktionary
+\citep{goncalooliveira2018ptlkb,ylonen2022wiktextract}, and its own NLI benchmarks
+\citep{bencke2024inferbr,fonseca2016assin,real2020assin2,real2018sickbr}, but models that use lexical
+knowledge for NLI are rarely evaluated on them.
+
+\begin{figure}[t]
+  \centering
+  \includestandalone[width=\columnwidth]{figures/teaser}
+  \caption{The same pair read in two ways. A \cls{} classifier maps the pair to a label through one
+  pooled vector. \model{} checks each content word of the hypothesis against the premise through typed
+  lexical relations: one word in conflict (\emph{small} vs.\ \emph{large}) makes the pair a
+  contradiction, and the per-word checks are the explanation.}
+  \label{fig:teaser}
+\end{figure}
 
 Two lines of work address these problems separately. Knowledge-enhanced models inject lexical or
-knowledge-graph relations into the encoder \citep{chen2018neural,liu2020kbert,song2020kganet,wang2020knowledge},
-but the evidence enters as an extra feature and does not change how the label is reached. Atomic-inference
-models decide the label from per-span predictions and logical rules \citep{stacey2022logical,wu2023weakly},
-but rely on span segmentation and use no external knowledge.
+knowledge-graph relations into the encoder
+\citep{chen2018neural,kapanipathi2020infusing,liu2020kbert,song2020kganet,wang2020knowledge}, but the
+knowledge enters as an extra feature and the label is still read from a pooled vector. Atomic-inference
+models reach the label through per-span predictions and logical rules
+\citep{stacey2022logical,wu2023weakly,stacey2024atomic}, but they depend on splitting the hypothesis into
+spans or facts and use no external knowledge. None of them grounds the logical decision rule in lexical
+knowledge at the level of words.
 
-We propose \model{} (Knowledge-Grounded \emph{COVE}rage and Conflict \emph{R}easoning), which combines
-both ideas on top of any pretrained encoder. Content words of the pair become nodes of a token graph whose
-edges are typed lexical relations (synonymy, hypernymy, antonymy, numbers) from WordNet, PT-LKB,
-Wiktionary and rules. Relation-aware attention lets each hypothesis word look for its counterpart in the
-premise, or for none.
+We propose \model{} (Knowledge-Grounded \emph{COVE}rage and Conflict \emph{R}easoning), which adds this rule
+on top of any pretrained encoder. Typed lexical relations from WordNet \citep{miller1995wordnet}, PT-LKB,
+Wiktionary and simple rules link the words of the pair in a token graph. For each hypothesis word,
+\model{} estimates how strongly the premise supports it and how strongly it conflicts with it. The coverage
+of the supports and a noisy-OR of the conflicts give a distribution over the three labels, which is
+combined with the standard \cls{} classifier, and the per-word scores show why each label was chosen.
 
-Each hypothesis word then receives a support, a conflict and an importance score. A weighted product of
-supports (coverage) and a noisy-OR of conflicts define a structured distribution over the three labels,
-which is added to the logits of the standard \cls{} classifier. The new modules add about 2M parameters,
-and their per-word scores explain each decision (\cref{fig:interpretability}).
-
-We evaluate \model{} in English and Portuguese with large encoders: RoBERTa-large trained on SICK,
-Albertina-900M trained on InferBR, and XLM-R-large transferred across the two languages. Every system,
-including three re-implemented knowledge-graph baselines, is trained with the same fixed hyperparameters
-and 10 seeds, and compared with paired tests on in-distribution, out-of-distribution and challenge sets.
-
-\model{} matches the \cls{} baseline in distribution and improves on it out of distribution: by 4.9 to
-8.6 MCC points on AX-b, ConjNLI and FraCaS in English, and by 2.3 points on ASSIN~2 and SICK-BR in
-Portuguese, with about half the standard deviation across seeds. In English it also outperforms the
-three knowledge-graph baselines out of distribution. Cross-lingual transfer is mixed: from Portuguese to
-English \model{} still improves ConjNLI, but from English to Portuguese it falls below \cls{} on two of four
-test sets.
-
-Our contributions are:
-(i)~\model{}, an encoder-agnostic architecture that grounds a coverage--conflict decision rule in typed
-lexical relations over contextual token states;
-(ii)~a controlled evaluation in English, Portuguese and cross-lingual transfer, with 10 seeds, paired
-tests and knowledge-graph baselines;
-(iii)~an ablation showing that coverage, not conflict, produces the gains in English, and an AX-b analysis of the
-phenomena where coverage helps and fails;
-(iv)~word-level explanations read directly from the model.
+Our contributions are
+(i)~\model{}, an encoder-agnostic architecture that grounds a coverage and conflict decision rule in typed
+lexical relations over contextual token states,
+(ii)~a controlled evaluation in English, Portuguese and cross-lingual transfer, with large and base-size
+encoders, 10 seeds, paired tests and three knowledge-graph baselines, and
+(iii)~an ablation of each component and lexical source, together with word-level explanations read
+directly from the model.
 \todo{code and data release.}
