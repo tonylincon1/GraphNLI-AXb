@@ -349,6 +349,11 @@ def main() -> None:
         ("Entre línguas", "XLM-R-base (treino InferBR)", "XLM-R-base (treino SICK)",
          (E11, "xling_pt_to_en_ablation", ["xling_pt_to_en_graph_baselines"]),
          (E11, "xling_en_to_pt_ablation", ["xling_en_to_pt_graph_baselines"]))])
+    # deck of 09/12: RoBERTa-base baselines (new since 02/12); Albertina-100M is running on machine A
+    tables["new_baselines_rb"] = baselines_grid([
+        ("", "RoBERTa-base (treino SICK)", "Albertina-100M (treino InferBR)",
+         (E14, "sick_en_base", ["sick_en_base_graph_baselines", "sick_en_base_kbert"]),
+         (E14, "inferbr_pt_base", ["inferbr_pt_base_graph_baselines"]))]).replace("{na fila}", "{rodando}")
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
         print(OUT / f"{name}.tex")

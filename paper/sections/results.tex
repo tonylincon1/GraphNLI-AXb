@@ -41,8 +41,10 @@ KGAnet failed to train in two of ten seeds, but KGNLI stays within 2.5 points of
 \model{} on Breaking NLI (+5.4) and 1.0 to 3.4 points below it on the other sets. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
 (+6.3, both $p<0.05$) from Portuguese to English and ties \cls{} on all four Portuguese sets.
 With RoBERTa-base, \model{} improves on \cls{} on AX-b (+3.2), ConjNLI (+12.6) and FraCaS (+8.2, all
-$p<0.05$), and ties it on SICK and Breaking NLI.
-\todo{Albertina-100M and the base-size knowledge-graph baselines (experiment 0014, running).}
+$p<0.05$), and ties it on SICK and Breaking NLI. As with the larger encoder, the knowledge-graph baselines
+fall below \cls{} out of distribution (K-BERT with $p<0.05$ on AX-b, ConjNLI and FraCaS), and \model{} is
+above all three on the four out-of-distribution sets, by 3.5 to 19.7 points.
+\todo{Albertina-100M (experiment 0014, running).}
 
 \subsection{Ablation}
 \label{sec:ablation-results}
