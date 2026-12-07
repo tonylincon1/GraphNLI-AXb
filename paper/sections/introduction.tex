@@ -25,10 +25,8 @@ knowledge for NLI are rarely evaluated on them.
 \begin{figure}[t]
   \centering
   \includestandalone[width=\columnwidth]{figures/teaser}
-  \caption{The same pair read in two ways. A \cls{} classifier maps the pair to a label through one
-  pooled vector. \model{} checks each content word of the hypothesis against the premise through typed
-  lexical relations: one word in conflict (\emph{small} vs.\ \emph{large}) makes the pair a
-  contradiction, and the per-word checks are the explanation.}
+  \caption{One pair, two readings: a single pooled vector (\cls{}) or per-word lexical checks
+  (\model{}), where one conflict makes a contradiction.}
   \label{fig:teaser}
 \end{figure}
 
@@ -41,7 +39,7 @@ models reach the label through per-span predictions and logical rules
 spans or facts and use no external knowledge. None of them grounds the logical decision rule in lexical
 knowledge at the level of words.
 
-We propose \model{} (Knowledge-Grounded \emph{COVE}rage and Conflict \emph{R}easoning), which adds this rule
+We propose Knowledge-Grounded Coverage and Conflict Reasoning (\model{}), which adds this rule
 on top of any pretrained encoder. Typed lexical relations from WordNet \citep{miller1995wordnet}, PT-LKB,
 Wiktionary and simple rules link the words of the pair in a token graph. For each hypothesis word,
 \model{} estimates how strongly the premise supports it and how strongly it conflicts with it. The coverage
@@ -55,4 +53,3 @@ lexical relations over contextual token states,
 encoders, 10 seeds, paired tests and three knowledge-graph baselines, and
 (iii)~an ablation of each component and lexical source, together with word-level explanations read
 directly from the model.
-\todo{code and data release.}
