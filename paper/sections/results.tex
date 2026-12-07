@@ -92,17 +92,7 @@ as a requirement, so it cannot represent that ``every dog barks'' entails ``ever
 \subsection{Interpretability}
 \label{sec:interpretability}
 
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=0.88\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
-  \caption{A \model{} decision on an AX-b pair that swaps the verb's arguments (RoBERTa-large, seed 1001).
-  Lines: alignment (width: attention, label: relation). Bars: support $s_j$, conflict $c_j$, importance
-  $\omega_j$. No word is supported in its role, so $\Pcov\approx0$ (not entailed), while \cls{} predicts
-  entailment.}
-  \label{fig:interpretability}
-\end{figure}
-
-Each prediction of \model{} can be read from its per-word scores. In \cref{fig:interpretability},
+Each prediction of \model{} can be read from its per-word scores. In \cref{fig:interpretability} (Appendix~\ref{app:example}),
 premise and hypothesis contain the same words with agent and patient swapped, and every hypothesis word
 is aligned to its identical counterpart, which a lexical-overlap heuristic would read as entailment.
 Support nevertheless stays low (0.18 to 0.38), so $\Pcov\approx0$ and entailment is ruled out. The
