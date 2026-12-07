@@ -34,25 +34,24 @@ aligners and polarity parsers mostly available for English.
 \citet{glickman2005probabilistic} defined entailment as the product, over hypothesis words, of the
 probability that each word is entailed \citep[see also][]{shnarch2011probabilistic}. SLR-NLI
 \citep{stacey2022logical}, EPR~\citep{wu2023weakly} and FGLR~\citep{stacey2024atomic} predict labels for
-spans, phrases or generated facts and derive the pair label with logical rules.
-\model{} shares their decision rule, but its atoms are contextual tokens, so no chunker or generator is
-needed; their alignment is shaped by typed lexical relations; and the structured distribution is fused
-with the sentence-level classifier instead of replacing it.
-\todo{confirm in the SLR-NLI and EPR papers whether either combines its prediction with a sentence-level
-classifier or uses external knowledge.}
+noun-phrase spans, content phrases or LLM-generated facts, and derive the pair label from these atoms
+alone, with fixed or fuzzy logical rules and no external knowledge. \model{} shares their decision rule
+with three differences. Its atoms are contextual tokens, so no chunker or generator is needed. Their
+alignment is shaped by typed lexical relations. The structured distribution is fused with the
+sentence-level classifier instead of replacing it.
 
 \subsection{Evaluation and Portuguese NLI}
 \label{sec:rw-portuguese}
 
 NLI models exploit annotation artifacts and lexical overlap
 \citep{gururangan2018annotation,mccoy2019right}, so we also evaluate on diagnostic sets such as AX-b
-\citep{wang2018glue,wang2019superglue}; MED~\citep{yanaka2019can} shows that fine-tuned models fail on
+\citep{wang2018glue,wang2019superglue}. MED~\citep{yanaka2019can} shows that fine-tuned models fail on
 downward monotonicity.
 
 Portuguese NLI relies on ASSIN \citep{fonseca2016assin}, SICK-BR~\citep{real2018sickbr}, ASSIN~2
-\citep{real2020assin2} and InferBR \citep{bencke2024inferbr}, our main benchmark, with encoders such as
-BERTimbau~\citep{souza2020bertimbau}, Albertina~\citep{rodrigues2023albertina} and
-XLM-R~\citep{conneau2020unsupervised}; XNLI \citep{conneau2018xnli} does not include Portuguese.
+\citep{real2020assin2} and InferBR \citep{bencke2024inferbr}, our main benchmark. We use the Albertina
+encoders \citep{rodrigues2023albertina,santos2024fostering} and, for transfer between the two languages,
+XLM-R~\citep{conneau2020unsupervised}. XNLI \citep{conneau2018xnli} does not include Portuguese.
 Lexical resources such as Onto.PT~\citep{goncalooliveira2014ontopt} and PT-LKB
 \citep{goncalooliveira2018ptlkb} have, to our knowledge, not been integrated into the inference
 mechanism of Transformer-based NLI models. \todo{check this claim with a targeted search before submission.}
