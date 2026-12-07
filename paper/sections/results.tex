@@ -8,14 +8,14 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
 % runs not started yet. Numbers in the text follow the tables; update both together.
 
 \begin{table*}[t]
-  \centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
-  \input{tables/ablation}
-  \caption{Ablation: mean paired difference in binary MCC ($\times100$) to the full model of
-  \cref{tab:main} (decreases in red; variants in \cref{sec:ablations}); groups as in \cref{tab:main}, empty
-  rows still running. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
-  $^{*}$Paired Wilcoxon $p<0.05$ against the full model, Holm-corrected per test over the five ablations
-  (and over the two lexicon sources). \todo{$^{\S}$ as in \cref{tab:main}.}}
-  \label{tab:ablation}
+  \centering\small\setlength{\tabcolsep}{5pt}
+  \input{tables/ablation_summary}
+  \caption{Ablation summary: mean paired difference in binary MCC ($\times100$) to the full model over
+  the test sets of each setting (EN, PT: monolingual, EN$\to$PT, PT$\to$EN: cross-lingual), decreases in
+  red. $k\!\downarrow$ / $k\!\uparrow$: number of test sets with a significant decrease or increase
+  (paired Wilcoxon, Holm-corrected). Empty: still running. Per-test values in \cref{tab:ablation}
+  (Appendix~\ref{app:ablation}).}
+  \label{tab:ablation-summary}
 \end{table*}
 
 \subsection{Main results}
@@ -23,7 +23,7 @@ ablations, an analysis of AX-b by phenomenon, and an example of how a decision c
 
 \Cref{tab:main} reports the main results. In English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
 86.0) and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6), all
-with $p<0.05$; Breaking NLI is tied. The knowledge-graph baselines match \cls{} in distribution but fall
+with $p<0.05$. Breaking NLI is tied. The knowledge-graph baselines match \cls{} in distribution but fall
 below it out of distribution, and \model{} outperforms all three on AX-b and ConjNLI by 9.7 to 21.1
 points. In Portuguese, \model{} again matches \cls{} on InferBR (95.1 \emph{vs.} 94.7) and improves
 ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with about half the seed standard
@@ -45,19 +45,21 @@ KGAnet failed to train in two of ten seeds, but KGNLI stays within 2.5 points of
 \subsection{Ablation}
 \label{sec:ablation-results}
 
-\Cref{tab:ablation} isolates the components. In English, removing coverage costs 6.7 points on AX-b,
+\Cref{tab:ablation-summary} summarises the ablations, and \cref{tab:ablation} in Appendix~\ref{app:ablation} gives every test set. In English, removing coverage costs 6.7 points on AX-b,
 8.5 on ConjNLI and 9.6 on FraCaS (Holm-corrected $p<0.05$), as much as the whole gap to \cls{}, and
 replacing the logical rule by an MLP of the same inputs also hurts ($-5.1$ on AX-b, $-11.8$ on ConjNLI),
 so the gain is not extra capacity. Removing the conflict term never hurts, not even on Breaking NLI,
-which tests lexical contradictions; from Portuguese to English it even improves Breaking NLI by 6.3
+which tests lexical contradictions. From Portuguese to English it even improves Breaking NLI by 6.3
 points, as does removing coverage (+6.6) or the rule (+7.8), so that loss comes from the structured
 branch as a whole.
 
 The lexicon and the relational attention matter less: in English, removing them changes no score significantly after
 Holm correction, and removing Wiktionary or WordNet changes AX-b, ConjNLI and FraCaS by at most 1.4
 points, although Wiktionary alone links only 19\% of the training pairs (52\% for both). In Portuguese,
-with the larger encoder, no single component is needed: every ablation changes every score by at most
-1.3 points, yet the full model stays above \cls{} on ASSIN~2 and SICK-BR. Removing PT-LKB lowers the
+with the larger encoder, removing any one component changes every score by at most 1.3 points, although
+the full model is above \cls{} on ASSIN~2 and SICK-BR. The gain thus does not hinge on a single
+component, and the ablation cannot tell whether it comes from several components together or from the
+structured branch as a whole. Removing PT-LKB lowers the
 means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 on every set), also when rerun.
 
 In transfer to Portuguese no ablation changes a score significantly, so the loss to \cls{} on InferBR
@@ -71,22 +73,12 @@ attention or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon
 ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$). Here both lexicon sources count: without Wiktionary
 SICK drops 2.2 points, and without WordNet and PT-LKB SICK, AX-b and ConjNLI drop 2.8 to 5.3 (Holm-corrected).
 From English to Portuguese, keeping a single lexicon source changes no score significantly, as with XLM-R-large.
-\todo{monolingual base-size ablations (RoBERTa-base done, its full model running; Albertina-100M waiting for machine B).}
+\todo{monolingual base-size ablations (RoBERTa-base done and its full model running, Albertina-100M waiting for machine B).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}
 
-\begin{table}[t]
-  \centering\footnotesize
-  \setlength{\tabcolsep}{2pt}
-  \input{tables/analysis_axb_en}
-  \caption{AX-b by category and the phenomena with the largest gains and losses, English setting
-  (binary MCC $\times100$, mean over 10 seeds). $\Delta$: \model{} $-$ \cls{}. Groups with $n<40$ are
-  exploratory.}
-  \label{tab:axb-categories}
-\end{table}
-
-\Cref{tab:axb-categories} breaks AX-b down by phenomenon in English. \model{} gains most on
+\Cref{tab:axb-categories} (Appendix~\ref{app:axb}) breaks AX-b down by phenomenon in English. \model{} gains most on
 predicate--argument structure and logic (+6.3 each) and less on lexical semantics (+2.5) and knowledge
 (+2.0), in line with the small effect of the lexicon. The largest gains are where every hypothesis word
 has a counterpart but not in the same role, as in genitives and partitives (+33.1), nominalization
@@ -104,8 +96,8 @@ as a requirement, so it cannot represent that ``every dog barks'' entails ``ever
   \centering
   \includegraphics[width=0.88\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
   \caption{A \model{} decision on an AX-b pair that swaps the verb's arguments (RoBERTa-large, seed 1001).
-  Lines: alignment (width: attention; label: relation). Bars: support $s_j$, conflict $c_j$, weight
-  $\omega_j$. No word is supported in its role, so $\Pcov\approx0$ (not entailed); \cls{} predicts
+  Lines: alignment (width: attention, label: relation). Bars: support $s_j$, conflict $c_j$, importance
+  $\omega_j$. No word is supported in its role, so $\Pcov\approx0$ (not entailed), while \cls{} predicts
   entailment.}
   \label{fig:interpretability}
 \end{figure}
@@ -113,7 +105,7 @@ as a requirement, so it cannot represent that ``every dog barks'' entails ``ever
 Each prediction of \model{} can be read from its per-word scores. In \cref{fig:interpretability},
 premise and hypothesis contain the same words with agent and patient swapped, and every hypothesis word
 is aligned to its identical counterpart, which a lexical-overlap heuristic would read as entailment.
-Support nevertheless stays low (0.18 to 0.38), so $\Pcov\approx0$ and entailment is ruled out; the
+Support nevertheless stays low (0.18 to 0.38), so $\Pcov\approx0$ and entailment is ruled out. The
 moderate conflicts of the swapped arguments make contradiction the most probable structured label, a
-correct non-entailment, while \cls{} predicts entailment. These are the numbers that produce the
-prediction, not a post-hoc explanation.
+correct non-entailment, while \cls{} predicts entailment. These scores are the values from which the
+prediction is computed, not a post-hoc explanation produced afterwards by a separate attribution method.

@@ -603,6 +603,7 @@ def write_combined() -> None:
         (XL_B, base_rows("xl", main_systems), "\\cmidrule(l){1-10}"),
     ]), encoding="utf-8")
     (OUT / "ablation.tex").write_text(combined_ablation(ablation_groups(show_full=False)), encoding="utf-8")
+    (OUT / "ablation_summary.tex").write_text(ablation_summary(), encoding="utf-8")
 
 
 ABL_ROWS = [a for a in ABLATIONS if a[0] not in ("coverage_pl_v1", "pair_cls")]
@@ -641,6 +642,60 @@ def ablation_groups(show_full=True, keep=None, which=("mono_l", "mono_b", "xl_l"
         out.append((titles[g], rows(half, [ABLATIONS[0]])[0],
                     [(rows(half, ABL_ROWS), "holm"), (lex, "holm")], order, show_full, sep))
     return out
+
+
+def ablation_summary() -> str:
+    """Compact ablation table: one row per variant, one column per setting (EN, PT, EN->PT, PT->EN) and
+    encoder size. Cell: mean paired difference to the full model over the test sets of the setting, with
+    the number of sets where it is significant (Holm, as in the detailed table)."""
+    settings = [("mono", "EN"), ("mono", "PT"), ("xl", "PT"), ("xl", "EN")]  # (group, tested half)
+    names = ["EN", "PT", "EN$\\to$PT", "PT$\\to$EN"]
+    groups = {g: grp for g, grp in zip(("mono_l", "mono_b", "xl_l", "xl_b"), ablation_groups(True))}
+    # order of the methodology: lexicon (and its sources), attention, conflict, coverage, MLP head
+    idx = {v: j for j, (v, _) in enumerate(ABL_ROWS)}
+    rows = [(0, idx["coverage_pl_v1_no_symbolic"]), (1, 0), (1, 1)] + [
+        (0, idx[v]) for v in ("coverage_pl_v1_no_graph", "coverage_pl_v1_no_conflict",
+                              "coverage_pl_v1_no_coverage", "coverage_pl_v1_mlp_head")]
+    cells = {r: [] for r in rows}
+    for size in ("l", "b"):
+        for (half, side), name in zip(settings, names):
+            title, full_row, families, _, _, _ = groups[f"{half}_{size}"]
+            tests = EN_TESTS if side == "EN" else PT_TESTS
+            full = row_data(full_row)
+            fam_data = [[row_data(r) for r in fam] for fam, _ in families]
+            for f, j in rows:
+                d = fam_data[f][j]
+                keys = [k for k, _, _ in tests if k in d and k in full]
+                if len(keys) < len(tests):
+                    cells[(f, j)].append("")
+                    continue
+                deltas, down, up, partial = [], 0, 0, False
+                for k in keys:
+                    raw = {i: paired_p(dd[k], full[k], k) for i, dd in enumerate(fam_data[f]) if k in dd}
+                    p = holm(raw, len(fam_data[f])).get(j)
+                    seeds = sorted(set(d[k]) & set(full[k]))
+                    delta = 100 * np.mean([d[k][s][k] - full[k][s][k] for s in seeds])
+                    deltas.append(delta)
+                    partial |= len(d[k]) < N_SEEDS or len(full[k]) < N_SEEDS
+                    if p is not None and p < 0.05:
+                        down += delta < 0
+                        up += delta > 0
+                m = float(np.mean(deltas))
+                text = f"$-${abs(m):.1f}" if round(m, 1) < 0 else (f"$+${m:.1f}" if round(m, 1) > 0 else "0.0")
+                if round(m, 1) < 0:
+                    text = f"\\textcolor{{red}}{{{text}}}"
+                sig = "".join(s for s in (f"{down}$\\downarrow$" if down else "", f"{up}$\\uparrow$" if up else ""))
+                cells[(f, j)].append(text + (f"\\,{{\\tiny {sig}}}" if sig else "") + (PARTIAL if partial else ""))
+    labels = {(0, j): lab for j, (_, lab) in enumerate(ABL_ROWS)}
+    labels.update({(1, k): f"$-$ {lab}" for k, lab in enumerate(LEX_LABELS)})
+    lines = ["\\begin{tabular}{@{}l" + "c" * 8 + "@{}}", "\\toprule",
+             " & \\multicolumn{4}{c}{Large encoders} & \\multicolumn{4}{c}{Base-size encoders} \\\\",
+             "\\cmidrule(lr){2-5}\\cmidrule(l){6-9}",
+             "Variant & " + " & ".join(names * 2) + " \\\\", "\\midrule"]
+    for r in rows:
+        lines.append(f"{labels[r]} & " + " & ".join(cells[r]) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:

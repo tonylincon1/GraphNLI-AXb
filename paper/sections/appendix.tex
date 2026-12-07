@@ -32,3 +32,36 @@ training, and every other set is used for testing only.
   \label{tab:data}
 \end{table}
 
+
+\section{Ablation by test set}
+\label{app:ablation}
+
+\Cref{tab:ablation} gives the per-test values summarised in \cref{tab:ablation-summary}.
+
+\begin{table*}[t]
+  \centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
+  \input{tables/ablation}
+  \caption{Ablation: mean paired difference in binary MCC ($\times100$) to the full model of
+  \cref{tab:main} (decreases in red, variants in \cref{sec:ablations}). Groups are as in \cref{tab:main},
+  and empty rows are still running. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
+  $^{*}$Paired Wilcoxon $p<0.05$ against the full model, Holm-corrected per test over the five ablations
+  (and over the two lexicon sources). \todo{$^{\S}$ as in \cref{tab:main}.}}
+  \label{tab:ablation}
+\end{table*}
+
+
+\section{AX-b by phenomenon}
+\label{app:axb}
+
+\Cref{tab:axb-categories} gives the AX-b analysis discussed in \cref{sec:error-analysis}.
+
+\begin{table}[h]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \input{tables/analysis_axb_en}
+  \caption{AX-b by category and the phenomena with the largest gains and losses, English setting
+  (binary MCC $\times100$, mean over 10 seeds). $\Delta$: \model{} $-$ \cls{}. Groups with $n<40$ are
+  exploratory.}
+  \label{tab:axb-categories}
+\end{table}
+

@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Large encoders} & \multicolumn{4}{c}{Base-size encoders} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Variant & EN & PT & EN$\to$PT & PT$\to$EN & EN & PT & EN$\to$PT & PT$\to$EN \\
+\midrule
+$-$ lexicon & \textcolor{red}{$-$0.1} & 0.0 & \textcolor{red}{$-$0.7} & $+$0.9 & $+$0.5$^{\S}$ &  & $+$0.7\,{\tiny 1$\uparrow$} & \textcolor{red}{$-$3.0}\,{\tiny 2$\downarrow$} \\
+$-$ Wiktionary & $+$0.3 & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$0.2} & $+$0.5 & $+$0.6$^{\S}$ &  & $+$0.3 & \textcolor{red}{$-$1.7}\,{\tiny 1$\downarrow$} \\
+$-$ WordNet / PT-LKB & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$6.9} & \textcolor{red}{$-$1.0} & $+$0.8 & $+$0.4$^{\S}$ &  & $+$1.0 & \textcolor{red}{$-$2.6}\,{\tiny 3$\downarrow$} \\
+$-$ attention & \textcolor{red}{$-$1.1} & $+$0.5 & $+$0.1 & $+$0.3 & \textcolor{red}{$-$1.6}$^{\S}$ &  & $+$1.3\,{\tiny 1$\uparrow$} & \textcolor{red}{$-$2.7}\,{\tiny 2$\downarrow$} \\
+$-$ conflict & $+$1.0 & $+$0.6 & \textcolor{red}{$-$2.0} & $+$1.2\,{\tiny 1$\uparrow$} & \textcolor{red}{$-$1.0}$^{\S}$ &  & \textcolor{red}{$-$0.6} & $+$1.9 \\
+$-$ coverage & \textcolor{red}{$-$4.8}\,{\tiny 3$\downarrow$} & \textcolor{red}{$-$0.5} & \textcolor{red}{$-$0.2} & $+$0.6\,{\tiny 1$\uparrow$} & \textcolor{red}{$-$3.4}$^{\S}$ &  & \textcolor{red}{$-$0.6} & \textcolor{red}{$-$3.1}\,{\tiny 2$\downarrow$} \\
+MLP head & \textcolor{red}{$-$4.5}\,{\tiny 2$\downarrow$} & $+$0.1 & \textcolor{red}{$-$3.3} & $+$0.9\,{\tiny 1$\downarrow$1$\uparrow$} & \textcolor{red}{$-$2.9}$^{\S}$ &  & $+$1.3 & \textcolor{red}{$-$1.1}\,{\tiny 1$\downarrow$} \\
+\bottomrule
+\end{tabular}
