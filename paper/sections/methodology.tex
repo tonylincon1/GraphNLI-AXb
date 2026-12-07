@@ -181,7 +181,8 @@ in the result tables:
     ($r_{ij}\!=\!\textit{none}$, $o_i\!=\!\textit{none}$). The attention and head remain, but alignment is
     learned from the encoder states only.
   \item[$-$\,attention] $L=0$, so the head reads $\vect{x}^{(0)}$ directly. This removes the bipartite
-    relational attention (\cref{sec:bipartite}) and, with it, the use of the lexicon edges.
+    relational attention (\cref{sec:bipartite}) and, with it, the use of the lexicon edges. Operator types
+    and the logical aggregation are kept.
   \item[$-$\,conflict] coverage only: $z_{\E}=\log\Pcov$ and $z_{\N}=z_{\C}=\log(1-\Pcov)+\log\tfrac12$.
   \item[$-$\,coverage] conflict only: $z_{\C}=\log(1-\Pnc)$ and $z_{\E}=z_{\N}=\log\Pnc+\log\tfrac12$.
   \item[MLP head] the logical aggregation (\cref{sec:aggregation}) is replaced by an MLP over the mean and max
