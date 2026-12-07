@@ -153,31 +153,43 @@ def baselines_grid(groups) -> str:
 
 
 def roberta_base_variants() -> str:
-    """Absolute MCC of the RoBERTa-base ablation variants (the full model still runs on machine B)."""
-    rows = [(v, l) for v, l in mpt.ABL_ROWS] + [
-        ("lex:sick_en_base_lex_wordnet", "só WordNet ($-$ Wiktionary)"),
-        ("lex:sick_en_base_lex_wiktionary", "só Wiktionary ($-$ WordNet)")]
-    full = mpt.scores(["experiment_0014/sick_en_base"], "coverage_pl_v1", mpt.EN_TESTS)
-    rows = [("coverage_pl_v1", "\\model{} (completo)")] + rows
-    n = len(mpt.EN_TESTS)
+    """RoBERTa-base (SICK): [CLS] and COVER in MCC (dagger: COVER vs [CLS]), then the paired difference of
+    each ablation to COVER (asterisk: Holm over the five ablations, and over the two lexicon sources)."""
+    T = mpt.EN_TESTS
+    E = "experiment_0014/"
+    saved, mpt.EXP = mpt.EXP, ROOT / "runs"  # other builders point mpt.EXP at one experiment
+    full = mpt.scores([E + "sick_en_base"], "coverage_pl_v1", T)
+    cls = mpt.scores([E + "sick_en_base"], "pair_cls", T)
+    abl = [(v, lab, mpt.scores([E + "sick_en_base_ablation"], v, T)) for v, lab in mpt.ABL_ROWS]
+    lex = [(None, f"$-$ {lab}", mpt.scores([E + pipe], "coverage_pl_v1", T))
+           for lab, pipe in zip(mpt.LEX_LABELS, ("sick_en_base_lex_wordnet", "sick_en_base_lex_wiktionary"))]
+    n = len(T)
     lines = [f"\\begin{{tabular}}{{@{{}}l{'c' * n}@{{}}}}", "\\toprule",
-             "Variante & " + " & ".join(h for _, h, _ in mpt.EN_TESTS) + " \\\\", "\\midrule"]
-    for v, label in rows:
-        if v == "coverage_pl_v1":
-            data = full
-        elif v.startswith("lex:"):
-            data = mpt.scores([f"experiment_0014/{v[4:]}"], "coverage_pl_v1", mpt.EN_TESTS)
-        else:
-            data = mpt.scores(["experiment_0014/sick_en_base_ablation"], v, mpt.EN_TESTS)
-        if not data:
-            cells = [f"\\multicolumn{{{n}}}{{c}}{{\\textcolor{{gray}}{{na fila (máquina B)}}}}"]
-        else:
-            cells = [mpt.cell([s[k] for s in data.values()], False, "") for k, _, _ in mpt.EN_TESTS]
+             "Sistema & " + " & ".join(h for _, h, _ in T) + " \\\\", "\\midrule"]
+    for label, d, ref in (("\\cls{}", cls, None), ("\\model{}", full, cls)):
+        cells = []
+        for k, _, _ in T:
+            p = mpt.paired_p(d, ref, k) if ref else None
+            cells.append(mpt.cell([s[k] for s in d.values()], False, "$^{\\dagger}$" if p is not None and p < 0.05 else ""))
         lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
-        if v == "coverage_pl_v1":
-            lines.append("\\midrule")
+    lines.append("\\midrule")
+    marks = {}
+    for fam in (abl, lex):
+        for k, _, _ in T:
+            raw = {lab: mpt.paired_p(d, full, k) for _, lab, d in fam if d}
+            for lab, p in mpt.holm(raw, len(fam)).items():
+                if p < 0.05:
+                    marks[(lab, k)] = "$^{*}$"
+    order = [abl[1], *lex, abl[2], abl[0], abl[3], abl[4]]  # lexicon (+ sources), attention, conflict, coverage, MLP
+    for _, lab, d in order:
+        cells = [mpt.delta_cell(d, full, k, marks.get((lab, k), "")) for k, _, _ in T]
+        lines.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
-    return "\n".join(lines) + "\n"
+    out = "\n".join(lines) + "\n"
+    mpt.EXP = saved
+    for a, b in PT_LABELS:
+        out = out.replace(a, b)
+    return out
 
 
 PT_LABELS = [("English tests", "Testes em inglês"), ("Portuguese tests", "Testes em português"),
@@ -312,7 +324,7 @@ def main() -> None:
     mpt.MIN_SEEDS = saved_min
     tables["new_lex_xl"] = tables["new_lex_xl"].replace(
         " &  &  &  &  &  & ", " & \\multicolumn{5}{c}{\\textcolor{gray}{rodando}} & ")
-    tables["new_roberta_base"] = paper_style(roberta_base_variants)
+    tables["new_roberta_base"] = roberta_base_variants()
     tables["cls_large"] = cls_vs_cover(False)
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})

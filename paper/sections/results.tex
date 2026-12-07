@@ -40,7 +40,9 @@ below \cls{} on every set. From Portuguese to English, K-BERT is 4.4 to 12.9 poi
 KGAnet failed to train in two of ten seeds, but KGNLI stays within 2.5 points of \cls{}: above
 \model{} on Breaking NLI (+5.4) and 1.0 to 3.4 points below it on the other sets. With XLM-R-base the picture is more favourable: \model{} improves SICK (+4.8) and ConjNLI
 (+6.3, both $p<0.05$) from Portuguese to English and ties \cls{} on all four Portuguese sets.
-\todo{monolingual base-size rows (experiment 0014, running).}
+With RoBERTa-base, \model{} improves on \cls{} on AX-b (+3.2), ConjNLI (+12.6) and FraCaS (+8.2, all
+$p<0.05$), and ties it on SICK and Breaking NLI.
+\todo{Albertina-100M and the base-size knowledge-graph baselines (experiment 0014, running).}
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -73,7 +75,11 @@ attention or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon
 ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$). Here both lexicon sources count: without Wiktionary
 SICK drops 2.2 points, and without WordNet and PT-LKB SICK, AX-b and ConjNLI drop 2.8 to 5.3 (Holm-corrected).
 From English to Portuguese, keeping a single lexicon source changes no score significantly, as with XLM-R-large.
-\todo{monolingual base-size ablations (RoBERTa-base done and its full model running, Albertina-100M waiting for machine B).}
+With RoBERTa-base the English picture holds, and the attention matters too: removing coverage, the
+attention or the rule lowers ConjNLI by 5.9 to 9.7 points and FraCaS by 4.7 to 6.6 (Holm-corrected
+$p<0.05$). Removing the lexicon lowers FraCaS by 3.8 points, while removing a single lexicon source changes
+no score significantly.
+\todo{Albertina-100M ablations (waiting for machine B).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}
