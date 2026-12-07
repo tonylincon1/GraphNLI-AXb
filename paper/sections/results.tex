@@ -68,9 +68,10 @@ significantly either.
 
 With the smaller XLM-R-base the components matter from Portuguese to English: removing the lexicon, the
 graph or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon, the graph or the rule lowers
-ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$). From English to Portuguese, keeping a single lexicon
-source changes no score significantly, as with XLM-R-large.
-\todo{monolingual base-size ablations (RoBERTa-base done; its full model and Albertina-100M running) and the XLM-R-base lexicon sources from Portuguese to English (running).}
+ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$). Here both lexicon sources count: without Wiktionary
+SICK drops 2.2 points, and without WordNet and PT-LKB SICK, AX-b and ConjNLI drop 2.8 to 5.3 (Holm-corrected).
+From English to Portuguese, keeping a single lexicon source changes no score significantly, as with XLM-R-large.
+\todo{monolingual base-size ablations (RoBERTa-base done, its full model running; Albertina-100M waiting for machine B).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}

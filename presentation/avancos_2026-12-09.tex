@@ -66,9 +66,8 @@
 \begin{tikzpicture}
 \def\W{13.4}
 \fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
-\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*669/860},0.42);
-\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {669 de 860 runs prontos (78\%)};
-\node[anchor=east, text=black!60, font=\scriptsize] at (\W-0.12,0.21) {B sem acesso (05/12)};
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*688/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {688 de 860 runs prontos (80\%)};
 \end{tikzpicture}
 \end{center}
 \vspace{-10pt}
@@ -86,16 +85,14 @@
 \begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Últimas seeds do \textbf{KGNLI} no português (B)
-\item \textbf{Léxicos} do XLM-R-base no PT$\to$EN (A)
+\item \textbf{RoBERTa-base} (\eB{base}): \model{}, [CLS] e baselines, passados da B para a A
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
 \begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item \textbf{\eB{Encoders base}} (RoBERTa-base, Albertina-100M): \model{}, [CLS] e baselines
-\item \textbf{Ablação e léxicos} do Albertina-100M
+\item Esperando a máquina B voltar: \textbf{Albertina-100M} (\eB{base}) completo, ablação e léxicos, e 2 seeds do \textbf{KGNLI} no português
 \end{itemize}
 \end{tcolorbox}
 \end{columns}
@@ -125,7 +122,7 @@ Baselines de grafo & XLM-R-large & ambos & K-BERT, KGAnet, KGNLI & 60 & \done{} 
 Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
-{[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
+{[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \running{} (A) \\
 {[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \queued{} \\
 Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \running{} (50) \\
 Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \running{} (20) \\
@@ -133,13 +130,13 @@ Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- entre línguas}} \\
 {[CLS]}, \model{}, baselines & XLM-R-base & ambos & [CLS], \model{}, 3 baselines & 100 & \done{} (0011) \\
 Ablação & XLM-R-base & ambos & 5 variantes & 100 & \done{} (0011) \\
-Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \running{} (21) \\
+Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} \\
 \bottomrule
 \end{tabular}}\\[4pt]
 \raggedright\scriptsize
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item Máquina A: reiniciou em 05/12 e a fila foi retomada; faltam 19 runs dos léxicos do XLM-R-base (PT$\to$EN), previsão 06/12 à noite.
-\item Máquina B: sem acesso desde 05/12; a fila era 2 seeds do KGNLI no PT, RoBERTa-base e Albertina-100M, depois ablação e léxicos do Albertina-100M. Os números acima não incluem o que B rodou desde então.
+\item Máquina A: terminou tudo o que era dela em 07/12 e assumiu o inglês base da B (RoBERTa-base: [CLS], \model{} e baselines, 50 runs), previsão $\sim$8/12.
+\item Máquina B: fora do ar desde 05/12 (pedido ao Ruben para religar); fica com o português: 2 seeds do KGNLI, Albertina-100M completo, ablação e léxicos. Os números acima não incluem o que a B rodou até cair.
 \end{itemize}
 \end{frame}
 
@@ -168,9 +165,9 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \running
 
 % --------------------------------------------------------------------------
 \begin{frame}{Léxicos na transferência (\eL{large} e \eB{base}, MCC)}
-\textit{\small 10 seeds; cada linha tira uma fonte de léxico; XLM-R-base PT$\to$EN ainda rodando}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
+\textit{\small 10 seeds; cada linha tira uma fonte de léxico; \model{} completo do XLM-R-base: exp.\ 0011}\\ {\scriptsize \model{}: MCC; demais linhas: diferença ao tirar a parte (\down{vermelho} = cai) \quad $^*$ $p<.05$ com Holm}\\[3pt]
 \centering\tab[0.98]{new_lex_xl}
-\take{Tirar uma fonte de léxico \textbf{não muda nenhum resultado com significância}. \eL{XLM-R-large}: no PT$\to$EN de $-$0.1 a \up{$+$2.7} (Breaking); no EN$\to$PT a maior é \down{$-$4.1} (ASSIN). \eB{XLM-R-base} EN$\to$PT: de $-$0.5 a \up{$+$3.3} (ASSIN, sem PT-LKB). Uma fonte só já basta na transferência.}
+\take{\eL{XLM-R-large}: tirar uma fonte de léxico \textbf{não muda nada com significância} nos dois sentidos. \eB{XLM-R-base}: no EN$\to$PT também não; no \textbf{PT$\to$EN as duas fontes contam}: sem Wiktionary o SICK cai \down{2.2}$^*$; sem WordNet e PT-LKB caem SICK \down{2.9}$^*$, AX-b \down{2.8}$^*$ e ConjNLI \down{5.3}$^*$.}
 \end{frame}
 
 % --------------------------------------------------------------------------
