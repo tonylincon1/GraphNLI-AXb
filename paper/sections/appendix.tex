@@ -1,0 +1,34 @@
+% ===================================================================== Appendix
+\FloatBarrier
+\appendix
+
+\section{Datasets}
+\label{app:data}
+
+\Cref{tab:data} gives the size and label scheme of every dataset. Only SICK and InferBR are used for
+training, and every other set is used for testing only.
+
+\begin{table}[h]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l l r r r l@{}}
+    \toprule
+    Dataset & Lang. & Train & Dev & Test & Labels \\
+    \midrule
+    SICK         & EN & 4{,}439 & 495 & 4{,}906 & 3-way \\
+    AX-b         & EN & -- & -- & 1{,}104 & 2-way \\
+    Breaking NLI & EN & -- & -- & 8{,}193 & 3-way \\
+    ConjNLI      & EN & -- & -- & 623 & 3-way \\
+    FraCaS       & EN & -- & -- & 335 & 3-way \\
+    \midrule
+    InferBR      & PT & 8{,}190 & 633 & 1{,}705 & 3-way \\
+    ASSIN        & PT & -- & -- & 4{,}000 & 2-way$^{\dagger}$ \\
+    ASSIN~2      & PT & -- & -- & 2{,}448$^{\ddagger}$ & 2-way \\
+    SICK-BR      & PT & -- & -- & 4{,}906 & 3-way \\
+    \bottomrule
+  \end{tabular}
+  \caption{Datasets. Only SICK and InferBR are used for training. $^{\dagger}$Paraphrase counted as
+  entailment. $^{\ddagger}$1{,}578 pairs for SICK-trained models.}
+  \label{tab:data}
+\end{table}
+

@@ -88,7 +88,7 @@
 % (c) Bipartite relational attention           x in [6.65, 11.75]
 % =====================================================================
 \node[nblock, minimum width=5.1cm, minimum height=\ptop cm-\pbot cm, anchor=north west] (gnn) at (6.65,\ptop) {};
-\node[title] at (6.65,\ptop+0.05) {(c) Bipartite relational attention ($\times 2$)};
+\node[title] at (6.65,\ptop+0.05) {(c) Bipartite relational attention ($L{=}2$)};
 
 \node[eq] at (6.75,6.4) {$x_i^{(0)}=\mathrm{LN}\big(W_p h_i + E_{\mathrm{op}}[o_i]\big)\in\mathbb{R}^{256}$};
 
@@ -109,9 +109,9 @@
 \draw[edgenull] (gh4.north) -- node[lab, pos=0.45] {null} (gnull.south);
 
 \node[eq] at (6.75,3.45) {%
-  $s_{ij}=(W_q x_i)^{\!\top}W_k x_j/\sqrt{d}\;+\;b[r_{ij}]$\\[1pt]
+  $e_{ij}=(W_q x_i)^{\!\top}W_k x_j/\sqrt{d_g}\;+\;b[r_{ij}]$\\[1pt]
   {\tiny\color{black!60}cross-sentence pairs only ($H\!\to\!P$ and $P\!\to\!H$)}\\[3pt]
-  $\alpha_i=\mathrm{softmax}\big([\,s_{i1},\ldots,s_{iL},\;s_\varnothing\,]\big)$\\[3pt]
+  $\alpha_i=\mathrm{softmax}\big([\,e_{i1},\ldots,e_{iN},\;e_\varnothing\,]\big)$\\[3pt]
   $m_i=\textstyle\sum_j \alpha_{ij}\big(W_v x_j+e[r_{ij}]\big)+\alpha_{i\varnothing}\,v_\varnothing$\\[3pt]
   $x_i\leftarrow\mathrm{LN}\big(x_i+\mathrm{MLP}(u_i)\big)$\\[1pt]
   $u_i=[x_i;\,m_i;\,x_i\!\odot\! m_i;\,|x_i\!-\!m_i|]$};
@@ -132,7 +132,7 @@
   for each hypothesis node $k$:\\[2pt]
   support\hspace{0.55em}$s_k=\sigma(w_s^{\top}x_k)$\\[1pt]
   conflict\hspace{0.4em}$c_k=\sigma(w_c^{\top}x_k)$\\[1pt]
-  weight\hspace{0.75em}$\omega_k=\mathrm{softplus}(w_\omega^{\top}x_k)$};
+  importance\\\hspace*{1.2em}$\omega_k=\mathrm{softplus}(w_\omega^{\top}x_k)$};
 
 \def\barw{0.5}
 \newcommand{\covrow}[5]{%
@@ -164,7 +164,7 @@
 \node[title] at (16.2,\ptop+0.05) {(e) Logical aggregation};
 
 \node[eq] at (16.3,6.4) {%
-  \textit{weakest link: every word covered}\\
+  \textit{product: every word covered}\\
   $\log P_{\mathrm{cov}}=\sum_k \omega_k\log s_k$\\[3pt]
   \textit{noisy-OR: no word in conflict}\\
   $\log P_{\neg\mathrm{conf}}=\sum_k \omega_k\log(1-c_k)$};

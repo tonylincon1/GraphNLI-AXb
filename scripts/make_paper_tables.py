@@ -49,7 +49,7 @@ METRIC_LABEL = {"nli3/macro_f1": "macro-F1", "nli3/accuracy": "acc.", "binary/mc
 MAIN_SYSTEMS = [("pair_cls", "\\cls{}"), ("kbert_injection", "K-BERT"), ("kganet_rel_gat", "KGAnet"),
                 ("kgnli_dual", "KGNLI"), ("coverage_pl_v1", "\\model{}")]
 ABLATIONS = [("coverage_pl_v1", "\\model{} (full)"), ("coverage_pl_v1_no_conflict", "$-$ conflict"),
-             ("coverage_pl_v1_no_symbolic", "$-$ lexicon"), ("coverage_pl_v1_no_graph", "$-$ graph"),
+             ("coverage_pl_v1_no_symbolic", "$-$ lexicon"), ("coverage_pl_v1_no_graph", "$-$ attention"),
              ("coverage_pl_v1_no_coverage", "$-$ coverage"), ("coverage_pl_v1_mlp_head", "MLP head"),
              ("pair_cls", "\\cls{}")]
 

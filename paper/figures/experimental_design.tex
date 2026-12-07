@@ -57,7 +57,7 @@
 \node[title] at (\bx,\ptop+0.05) {(b) Systems};
 \node[card=logic, text width=3.3cm, anchor=north west] (sys1) at (\bx,\ptop-1.1) {%
   \textbf{\model{}} (full model)\\[1pt]
-  \textbf{5 ablations}: $-$conflict, $-$lexicon,\\ $-$graph, $-$coverage, MLP head\\ \textbf{2 lexicon variants}: one resource removed};
+  \textbf{5 ablations}: $-$conflict, $-$lexicon,\\ $-$attention, $-$coverage, MLP head\\ \textbf{2 lexicon variants}: one resource removed};
 \node[card=neural, text width=3.3cm, anchor=north west, ] (sys2) at ($(sys1.south west)+(0,-0.22)$) {%
   \textbf{\cls{} baseline}\\ same encoder, linear head};
 \node[card=symb, text width=3.3cm, anchor=north west, ] (sys3) at ($(sys2.south west)+(0,-0.22)$) {%
@@ -76,7 +76,7 @@
 \def\cx{9.85}
 \node[title] at (\cx,\ptop+0.05) {(c) One training run};
 \node[stp, anchor=north west] (s1) at (\cx+0.25,\ptop-1.3)
-  {\textbf{epoch} $e$: train on the train split\\ {\tiny AdamW, linear schedule; graph/head lr $\times10$}};
+  {\textbf{epoch} $e$: train on the train split\\ {\tiny AdamW, linear schedule; attention/head lr $\times10$}};
 \node[stp, below=0.32cm of s1] (s2) {evaluate macro-F1 on the dev split};
 \node[stp, below=0.32cm of s2] (s3) {best so far? $\Rightarrow$ keep checkpoint};
 \node[stp, below=0.32cm of s3] (s4) {stop? \tiny 3 epochs without gain, or $e=8$};

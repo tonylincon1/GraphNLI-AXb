@@ -65,7 +65,7 @@ XLR = "FacebookAI__xlm-roberta-large"
 
 def ABL(exp, pipeline):
     return [(lab, exp, pipeline, f"coverage_pl_v1_{v}") for lab, v in [
-        ("$-$ conflito", "no_conflict"), ("$-$ léxico", "no_symbolic"), ("$-$ grafo", "no_graph"),
+        ("$-$ conflito", "no_conflict"), ("$-$ léxico", "no_symbolic"), ("$-$ atenção", "no_graph"),
         ("$-$ cobertura", "no_coverage"), ("MLP no lugar da regra", "mlp_head")]]
 
 
@@ -182,7 +182,7 @@ def roberta_base_variants() -> str:
 
 PT_LABELS = [("English tests", "Testes em inglês"), ("Portuguese tests", "Testes em português"),
              ("System &", "Sistema &"), ("(full)", "(completo)"), ("$-$ conflict", "$-$ conflito"),
-             ("$-$ lexicon", "$-$ léxico"), ("$-$ graph", "$-$ grafo"), ("$-$ coverage", "$-$ cobertura"),
+             ("$-$ lexicon", "$-$ léxico"), ("$-$ attention", "$-$ atenção"), ("$-$ coverage", "$-$ cobertura"),
              ("MLP head", "MLP no lugar da regra"), ("{all}", "{todo}"), (" all &", " todo &")]
 MONO_LP = ("Monolíngue", "RoBERTa-large (treino SICK)", "Albertina-900M (treino InferBR)")
 XL_LP = ("Entre línguas", "XLM-R-large (treino InferBR)", "XLM-R-large (treino SICK)")

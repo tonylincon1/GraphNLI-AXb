@@ -53,7 +53,7 @@ which tests lexical contradictions; from Portuguese to English it even improves 
 points, as does removing coverage (+6.6) or the rule (+7.8), so that loss comes from the structured
 branch as a whole.
 
-The lexicon and the graph matter less: in English, removing them changes no score significantly after
+The lexicon and the relational attention matter less: in English, removing them changes no score significantly after
 Holm correction, and removing Wiktionary or WordNet changes AX-b, ConjNLI and FraCaS by at most 1.4
 points, although Wiktionary alone links only 19\% of the training pairs (52\% for both). In Portuguese,
 with the larger encoder, no single component is needed: every ablation changes every score by at most
@@ -62,12 +62,12 @@ means by 5.6 to 7.4 points only because one of ten seeds diverged (MCC below 25 
 
 In transfer to Portuguese no ablation changes a score significantly, so the loss to \cls{} on InferBR
 and ASSIN comes from the structured branch trained on English pairs as a whole, not from one component
-such as the Portuguese lexicon edges. In the opposite direction, removing the lexicon or the graph changes
+such as the Portuguese lexicon edges. In the opposite direction, removing the lexicon or the attention changes
 no English score significantly. In both directions, keeping a single lexicon source changes no score
 significantly either.
 
 With the smaller XLM-R-base the components matter from Portuguese to English: removing the lexicon, the
-graph or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon, the graph or the rule lowers
+attention or coverage lowers SICK by 3.7 to 4.7 points, and removing the lexicon, the attention or the rule lowers
 ConjNLI by 5.2 to 7.0 (Holm-corrected $p<0.05$). Here both lexicon sources count: without Wiktionary
 SICK drops 2.2 points, and without WordNet and PT-LKB SICK, AX-b and ConjNLI drop 2.8 to 5.3 (Holm-corrected).
 From English to Portuguese, keeping a single lexicon source changes no score significantly, as with XLM-R-large.

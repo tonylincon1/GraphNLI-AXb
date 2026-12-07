@@ -13,24 +13,24 @@ training, the ablations and baselines it is compared with, and the experimental 
 \begin{figure*}[t]
   \centering
   \includestandalone[width=\textwidth]{figures/cover_architecture}
-  \caption{\model{}. (a)~Token graph with typed lexical relations $r_{ij}$. (b)~Pretrained encoder.
-  (c)~Bipartite relational attention, with a \emph{null} target. (d)~Support $s_k$, conflict $c_k$ and
-  importance $\omega_k$ per hypothesis node. (e)~Coverage and noisy-OR conflict give a distribution $z$,
-  added to the \cls{} logits.}
+  \caption{\model{}. (a)~Token graph with typed lexical relations $r_{ij}$ and operator types $o_i$.
+  (b)~Pretrained encoder. (c)~Bipartite relational attention, with a \emph{null} target. (d)~Support
+  $s_k$, conflict $c_k$ and importance $\omega_k$ per hypothesis node. (e)~Coverage and noisy-OR conflict
+  give a log-distribution $z$, added to the \cls{} logits with a learned scale $\lambda$.}
   \label{fig:architecture}
 \end{figure*}
 
 \subsection{Task formulation}
 \label{sec:task}
 
-Given a premise $\Prem$ and a hypothesis $\Hyp$, natural language inference (NLI) asks whether $\Prem$
-entails $\Hyp$ (\E), contradicts it (\C), or neither (\N). Some corpora only distinguish entailment from
-its absence; we keep a single three-way output space $\mathcal{Y}=\{\E,\N,\C\}$ and evaluate two-way
-corpora through the induced binary decision \E{} \emph{vs.} $\neg$\E{} (\cref{sec:protocol}).
+Given a premise $\Prem$ and a hypothesis $\Hyp$, NLI asks whether $\Prem$ entails $\Hyp$ (\E),
+contradicts it (\C), or neither (\N). Some corpora only distinguish entailment from its absence. We keep
+a single three-way output space $\mathcal{Y}=\{\E,\N,\C\}$ and evaluate two-way corpora through the
+induced binary decision \E{} \emph{vs.} $\neg$\E{} (\cref{sec:protocol}).
 
 Our design starts from a simple observation about the label semantics. A hypothesis is entailed when
-\emph{every} part of it is supported by the premise and \emph{no} part of it conflicts with the premise;
-it is contradicted as soon as \emph{one} part conflicts; otherwise it is neutral.
+\emph{every} part of it is supported by the premise and \emph{no} part of it conflicts with the premise.
+It is contradicted as soon as \emph{one} part conflicts, and it is neutral otherwise.
 
 This view goes back to
 probabilistic lexical entailment~\citep{glickman2005probabilistic}, where $P(\Hyp\mid\Prem)$ is a
@@ -53,7 +53,7 @@ and a pooled state $\vect{h}_{\cls}$ (the pooler output, or the first token). Th
 $\mathcal{Y}$ (\cref{fig:architecture}): a token graph built from lexical resources (\cref{sec:graph}),
 bipartite relational attention over the encoder states (\cref{sec:bipartite}), and a coverage--conflict
 head with a logical aggregation (\cref{sec:head}), fused with $\vect{\ell}_{\cls}$ in logit space
-(\cref{sec:fusion}). \model{} is encoder-agnostic; the encoders we use are given in \cref{sec:protocol}.
+(\cref{sec:fusion}). \model{} is encoder-agnostic, and the encoders we use are given in \cref{sec:protocol}.
 \label{sec:encoder}
 
 \subsubsection{Token graph}
@@ -67,10 +67,10 @@ universal, existential, downward-monotone, restrictive, conditional, disjunction
 comparative, modal, temporal and number (e.g.\ \textit{not, no, without} / \textit{não, nenhum, sem}).
 
 For every premise--hypothesis word pair, a relation $r_{ij}\in\Rel$ is assigned by the first rule that
-fires: (i)~\emph{number-equal} or \emph{number-conflict} for two numerals; (ii)~\emph{identical} surface
-form; (iii)~\emph{antonym}, \emph{hypernym}, \emph{hyponym} or \emph{synonym} from a lexical resource,
-looked up over lemma candidates of each word; (iv)~\emph{same-stem} under a light suffix stripper;
-otherwise \emph{none}. Hypernymy is directional: $r_{ij}=\textit{hypernym}$ means that the hypothesis word
+fires: (i)~\emph{number-equal} or \emph{number-conflict} for two numerals, (ii)~\emph{identical} surface
+form, (iii)~\emph{antonym}, \emph{hypernym}, \emph{hyponym} or \emph{synonym} from a lexical resource,
+looked up over lemma candidates of each word, (iv)~\emph{same-stem} under a light suffix stripper, and
+\emph{none} otherwise. Hypernymy is directional: $r_{ij}=\textit{hypernym}$ means that the hypothesis word
 $j$ is more general than the premise word $i$.
 
 The resources are WordNet~3.0~\citep{miller1995wordnet} and Wiktionary~\citep{ylonen2022wiktextract} for
@@ -100,7 +100,7 @@ learned \emph{null} target $\nullnode$ for words without a counterpart:
 The relation enters twice: the bias $b[r]$ steers \emph{where} a word looks, and the vector $\vect{e}[r]$
 tells it \emph{what kind} of evidence it found (e.g.\ an antonym rather than a synonym). The bias starts
 at $2$ for lexical and number relations, $1$ for same-stem and $0$ otherwise, so that lexicon edges are
-preferred alignments at the start of training; all relation parameters are learned. The update follows
+preferred alignments at the start of training. All relation parameters are learned. The update follows
 the matching features of ESIM~\citep{chen2017enhanced}, and layers do not share weights.
 
 \subsubsection{Coverage, conflict and logical aggregation}
@@ -118,7 +118,7 @@ hypothesis is covered if \emph{all} its words are supported, and free of conflic
 \end{align}
 With $\omega_k=1$, \cref{eq:cov} is the product of word-level support probabilities of
 \citet{glickman2005probabilistic}, and \cref{eq:noconf} a noisy-OR over conflicts. The labels follow the
-rule ``any conflict $\Rightarrow$ \C; otherwise all covered $\Rightarrow$ \E; otherwise \N'':
+rule ``any conflict $\Rightarrow$ \C, otherwise all covered $\Rightarrow$ \E, otherwise \N'':
 \begin{equation}
   \begin{aligned}
     z_{\E} &= \log \Pnc + \log \Pcov,\\
@@ -158,15 +158,15 @@ With a single gold label, $Y=\{y^{*}\}$ and \cref{eq:loss} is the usual cross-en
 all experiments reported here.
 
 The encoder and the new parameters are optimised with AdamW~\citep{loshchilov2019decoupled} and a
-linear warm-up/decay schedule; the graph and head parameters use a learning rate $10\times$ larger than
-the encoder's, since they start from scratch.
+linear warm-up/decay schedule. The attention and head parameters use a learning rate $10\times$ larger
+than the encoder's, since they start from scratch.
 
 \begin{figure*}[t]
   \centering
   \includestandalone[width=\textwidth]{figures/experimental_design}
   \caption{Experimental design: three settings (cross-lingual in both directions), each with a large and a
-  base-size encoder; fixed hyperparameters, 10 seeds per system, one evaluation per selected checkpoint,
-  and paired tests over seeds.}
+  base-size encoder. Hyperparameters are fixed, with 10 seeds per system, one evaluation per selected
+  checkpoint and paired tests over seeds.}
   \label{fig:design}
 \end{figure*}
 
@@ -174,57 +174,35 @@ the encoder's, since they start from scratch.
 \label{sec:ablations}
 
 To identify which components produce the effect, we compare \model{} with five variants that remove one
-component each while keeping everything else, including the auxiliary loss, identical:
+component each while keeping everything else, including the auxiliary loss, identical. They are named as
+in the result tables:
 \begin{description}\itemsep0pt
-  \item[w/o lexicon] all relations and operators are set to \emph{none}
-    ($r_{ij}\!=\!\textit{none}$, $o_i\!=\!\textit{none}$): the graph and head remain, but alignment is
+  \item[$-$\,lexicon] all relations and operators are set to \emph{none}
+    ($r_{ij}\!=\!\textit{none}$, $o_i\!=\!\textit{none}$). The attention and head remain, but alignment is
     learned from the encoder states only.
-  \item[w/o graph] $L=0$: the head reads $\vect{x}^{(0)}$ directly; this also removes the relation-typed
-    attention, hence the lexicon edges.
-  \item[w/o conflict] coverage only: $z_{\E}=\log\Pcov$ and $z_{\N}=z_{\C}=\log(1-\Pcov)+\log\tfrac12$.
-  \item[w/o coverage] conflict only: $z_{\C}=\log(1-\Pnc)$ and $z_{\E}=z_{\N}=\log\Pnc+\log\tfrac12$.
+  \item[$-$\,attention] $L=0$, so the head reads $\vect{x}^{(0)}$ directly. This removes the bipartite
+    relational attention (\cref{sec:bipartite}) and, with it, the use of the lexicon edges.
+  \item[$-$\,conflict] coverage only: $z_{\E}=\log\Pcov$ and $z_{\N}=z_{\C}=\log(1-\Pcov)+\log\tfrac12$.
+  \item[$-$\,coverage] conflict only: $z_{\C}=\log(1-\Pnc)$ and $z_{\E}=z_{\N}=\log\Pnc+\log\tfrac12$.
   \item[MLP head] the logical aggregation (\cref{sec:aggregation}) is replaced by an MLP over the mean and max
-    of the hypothesis node states, followed by a log-softmax; this controls for the capacity of the head.
+    of the hypothesis node states, followed by a log-softmax. This controls for the capacity of the head.
 \end{description}
 
-We also remove the lexical resources one at a time: \model{} is trained
-without Wiktionary, keeping WordNet (English) or PT-LKB (Portuguese), and without WordNet or PT-LKB,
-keeping Wiktionary. Rule-based relations (identity, numbers, stems) and operators are kept in both
-variants. The \cls{} baseline (\cref{eq:cls} alone) is trained with the same hyperparameters.
-
-\begin{table}[t]
-  \centering\small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}l l r r r l@{}}
-    \toprule
-    Dataset & Lang. & Train & Dev & Test & Labels \\
-    \midrule
-    SICK         & EN & 4{,}439 & 495 & 4{,}906 & 3-way \\
-    AX-b         & EN & -- & -- & 1{,}104 & 2-way \\
-    Breaking NLI & EN & -- & -- & 8{,}193 & 3-way \\
-    ConjNLI      & EN & -- & -- & 623 & 3-way \\
-    FraCaS       & EN & -- & -- & 335 & 3-way \\
-    \midrule
-    InferBR      & PT & 8{,}190 & 633 & 1{,}705 & 3-way \\
-    ASSIN        & PT & -- & -- & 4{,}000 & 2-way$^{\dagger}$ \\
-    ASSIN~2      & PT & -- & -- & 2{,}448$^{\ddagger}$ & 2-way \\
-    SICK-BR      & PT & -- & -- & 4{,}906 & 3-way \\
-    \bottomrule
-  \end{tabular}
-  \caption{Datasets; only SICK and InferBR are used for training. $^{\dagger}$Paraphrase counted as
-  entailment. $^{\ddagger}$1{,}578 pairs for SICK-trained models.}
-  \label{tab:data}
-\end{table}
+Two further variants remove one lexical source each. \emph{$-$\,Wiktionary} keeps WordNet (English) or
+PT-LKB (Portuguese), and \emph{$-$\,WordNet\,/\,PT-LKB} keeps Wiktionary only. In the cross-lingual
+setting, which uses both lexicons, the source is removed for both languages. Rule-based relations
+(identity, numbers, stems) and operators are kept in both variants. The \cls{} baseline (\cref{eq:cls}
+alone) is trained with the same hyperparameters.
 
 \begin{table*}[t]
   \centering\footnotesize\setlength{\tabcolsep}{3pt}
   \input{tables/main}
   \caption{Main results: MCC of \E{} \emph{vs.} $\neg$\E{} ($\times100$), mean and seed standard deviation
-  over 10 seeds; best per group in bold. Each group header names the model behind each half of the rows.
+  over 10 seeds, best per group in bold. Each group header names the model behind each half of the rows.
   \emph{Monolingual}: trained and tested in the same language. \emph{Cross-lingual}: zero-shot, trained
-  only on the other language. In each group, top: large encoder; bottom: base-size encoder. $^{\dagger}$Paired
+  only on the other language. In each group, the top rows use the large encoder and the bottom rows the base-size encoder. $^{\dagger}$Paired
   Wilcoxon $p<0.05$ against \cls{}.
-  \todo{$^{\S}$Partial: fewer than 10 seeds finished; empty cells still running (RoBERTa-base and Albertina-100M queued).}}
+  \todo{$^{\S}$Partial: fewer than 10 seeds finished. Empty cells are still running (RoBERTa-base and Albertina-100M).}}
   \label{tab:main}
 \end{table*}
 
@@ -246,20 +224,20 @@ text their lexical evidence reduces to word identity.
 % Values below follow configs/experiment_0011.yaml (English) and configs/experiment_0014.yaml
 % (Portuguese: Albertina-900M; cross-lingual: XLM-R-large). Update if the final runs change.
 
-We evaluate three settings (\cref{fig:design,tab:data}), each with a large and a base-size encoder,
+We evaluate three settings (\cref{fig:design}, dataset sizes in Appendix~\ref{app:data}), each with a large and a base-size encoder,
 both used for all systems and ablations.
 \emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
-tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets:
-Breaking NLI~\citep{glockner2018breaking}, single-word substitutions in SNLI premises; ConjNLI
-\citep{saha2020conjnli}, conjunctive sentences (labelled development set); and FraCaS
-\citep{cooper1996fracas}, formal semantic phenomena (premises concatenated, 11 problems without a
+tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets.
+These are Breaking NLI~\citep{glockner2018breaking}, with single-word substitutions in SNLI premises,
+ConjNLI \citep{saha2020conjnli}, with conjunctive sentences (labelled development set), and FraCaS
+\citep{cooper1996fracas}, with formal semantic phenomena (premises concatenated, 11 problems without a
 definite answer discarded).
 
 \emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina} (DeBERTa-v2) and 100M
 \citep{santos2024fostering} (DeBERTa-v1) trained on InferBR~\citep{bencke2024inferbr}, tested on InferBR,
 ASSIN \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr}.
 \emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or
-InferBR and tested on all nine sets, with the union of both lexicons; relation types are shared across
+InferBR and tested on all nine sets, with the union of both lexicons. Relation types are shared across
 languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK training or
 trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
 
@@ -271,10 +249,10 @@ Albertina-900M and XLM-R-large use 8-bit AdamW states~\citep{dettmers2022optimiz
 checkpointing to fit a 12\,GB GPU, for every system of their setting. Training inputs are truncated to
 64 (SICK) or 96 tokens (InferBR), K-BERT uses 160, and no test pair is truncated.
 
-The main metric is the MCC of the binary decision \E{} \emph{vs.} $\neg$\E{}. It is the only metric
-defined for all test sets (AX-b, ASSIN and ASSIN~2 are binary; MCC is the official AX-b metric), and it
-is needed for Breaking NLI, whose contradictions SICK-trained models label as neutral, following the SICK
-convention. Every system is trained with the same
-10 seeds (1001--1010); two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
+The main metric is the Matthews correlation coefficient~\citep{matthews1975comparison} (MCC) of the
+binary decision \E{} \emph{vs.} $\neg$\E{}. It is the only metric defined for all test sets, since AX-b,
+ASSIN and ASSIN~2 are binary, and it is the official AX-b metric. It is also needed for Breaking NLI,
+whose contradictions SICK-trained models label as neutral, following the SICK convention. Every system is
+trained with the same 10 seeds (1001--1010). Two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
 per-seed differences~\citep{wilcoxon1945individual}, with Holm's correction~\citep{holm1979simple} within
 the ablation family.
