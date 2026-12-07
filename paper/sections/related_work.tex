@@ -52,6 +52,8 @@ Portuguese NLI relies on ASSIN \citep{fonseca2016assin}, SICK-BR~\citep{real2018
 \citep{real2020assin2} and InferBR \citep{bencke2024inferbr}, our main benchmark. We use the Albertina
 encoders \citep{rodrigues2023albertina,santos2024fostering} and, for transfer between the two languages,
 XLM-R~\citep{conneau2020unsupervised}. XNLI \citep{conneau2018xnli} does not include Portuguese.
-Lexical resources such as Onto.PT~\citep{goncalooliveira2014ontopt} and PT-LKB
-\citep{goncalooliveira2018ptlkb} have, to our knowledge, not been integrated into the inference
-mechanism of Transformer-based NLI models. \todo{check this claim with a targeted search before submission.}
+PT-LKB \citep{goncalooliveira2018survey} merges the relations of ten Portuguese lexical resources and
+follows the Onto.PT project, an automatically built Portuguese wordnet \citep{goncalooliveira2014ontopt}.
+In Transformer-based Portuguese NLI, such relations have entered only as extra features: synonym and
+hypernym counts added to multilingual BERT for ASSIN~2 did not improve it \citep{cabezudo2020nilc}. To
+our knowledge, they have not been integrated into the inference mechanism itself.
