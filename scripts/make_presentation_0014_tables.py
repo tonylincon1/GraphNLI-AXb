@@ -240,6 +240,20 @@ def ablation_part(keep, size="l") -> str:
         [g[:5] for g in mpt.ablation_groups(True, keep, which, PT_TITLES)]))
 
 
+
+def _hide_partial_pt(tex):
+    """Replace the 4 PT cells of partial (§) or not-started (--) rows by a gray status."""
+    out = []
+    for line in tex.splitlines():
+        cells = line.split(" & ")
+        if len(cells) == 10 and line.rstrip().endswith("\\\\"):
+            pt = " & ".join(cells[6:])
+            status = "rodando" if "$^{\\S}$" in pt else "na fila" if pt.startswith("--") else None
+            if status:
+                line = " & ".join(cells[:6]) + f" & \\multicolumn{{4}}{{c}}{{\\textcolor{{gray}}{{{status}}}}} \\\\"
+        out.append(line)
+    return "\n".join(out) + ("\n" if tex.endswith("\n") else "")
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {
@@ -354,6 +368,7 @@ def main() -> None:
         ("", "RoBERTa-base (treino SICK)", "Albertina-100M (treino InferBR)",
          (E14, "sick_en_base", ["sick_en_base_graph_baselines", "sick_en_base_kbert"]),
          (E14, "inferbr_pt_base", ["inferbr_pt_base_graph_baselines"]))]).replace("{na fila}", "{rodando}")
+    tables["new_baselines_rb"] = _hide_partial_pt(tables["new_baselines_rb"])
     for name, tex in tables.items():
         (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
         print(OUT / f"{name}.tex")

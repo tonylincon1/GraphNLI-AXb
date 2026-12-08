@@ -61,13 +61,13 @@
 
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 02/12}
-% progress bar: 558 of 860 runs (experiment 0014 + base-size encoders)
+% progress bar: 769 of 860 runs (experiment 0014 + base-size encoders)
 \begin{center}
 \begin{tikzpicture}
 \def\W{13.4}
 \fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
-\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*738/860},0.42);
-\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {738 de 860 runs prontos (86\%)};
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*769/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {769 de 860 runs prontos (89\%)};
 \end{tikzpicture}
 \end{center}
 \vspace{-10pt}
@@ -78,14 +78,14 @@
 \begin{itemize}\setlength{\itemsep}{5pt}
 \item \textbf{\eL{Encoders large}}: \model{} vs [CLS] e ablação, nos quatro cenários
 \item \textbf{Léxicos} no inglês, no português e entre línguas
-\item \textbf{RoBERTa-base} (\eB{base}): todos os sistemas e ablações
+\item \textbf{RoBERTa-base} (\eB{base}): tudo; \textbf{Albertina-100M}: [CLS], \model{}, K-BERT
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
 \begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item \textbf{Albertina-100M} (\eB{base}) na máquina A: [CLS], \model{} e baselines
+\item \textbf{Albertina-100M} (\eB{base}) na máquina A: KGAnet e KGNLI
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
@@ -98,7 +98,7 @@
 \end{columns}
 \vspace{4pt}
 \begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
-\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 4 linhas.
+\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 13 linhas (3 são TODO).
 \end{beamercolorbox}
 \end{frame}
 
@@ -123,7 +123,7 @@ Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{}
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
 {[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \done{} \\
-{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \running{} (A) \\
+{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \running{} (31) \\
 Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \running{} (50) \\
 Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \running{} (20) \\
 \midrule
@@ -135,7 +135,7 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \end{tabular}}\\[4pt]
 \raggedright\scriptsize
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item Máquina A: assumiu tudo o que era da B. Ordem: Albertina-100M ([CLS], \model{}, baselines, ablação, léxicos) e, por último, as 2 seeds do KGNLI (Albertina-900M, perto do limite de memória). Previsão de término: manhã de 10/12.
+\item Máquina A: assumiu tudo o que era da B. Ordem: Albertina-100M (baselines KGAnet e KGNLI, ablação, léxicos) e, por último, as 2 seeds do KGNLI (Albertina-900M, perto do limite de memória). Previsão de término: manhã de 10/12.
 \item Máquina B: desligada por tempo indeterminado desde 05/12.
 \end{itemize}
 \end{frame}
@@ -156,10 +156,10 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \end{frame}
 
 % --------------------------------------------------------------------------
-\begin{frame}{RoBERTa-base: \model{} vs métodos de grafo (\eB{encoder base}, MCC)}
-\textit{\small treino SICK, 10 seeds; Albertina-100M rodando na máquina A} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{}}\\[3pt]
+\begin{frame}{Encoders base: \model{} vs métodos de grafo (\eB{encoder base}, MCC)}
+\textit{\small 10 seeds; KGAnet e KGNLI do Albertina-100M rodando na máquina A} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{}}\\[3pt]
 \centering\tab[0.98]{new_baselines_rb}
-\take{Como com o RoBERTa-large, o \model{} fica acima dos três baselines em todos os testes fora da distribuição: AX-b, ConjNLI e FraCaS com $p<.05$ contra os três (de \up{+5.3} a \up{+19.7}), Breaking sem significância. No SICK todos empatam, exceto o K-BERT, que fica 1.5 abaixo.}
+\take{Como com o RoBERTa-large, o \model{} fica acima dos três baselines em todos os testes fora da distribuição: AX-b, ConjNLI e FraCaS com $p<.05$ contra os três (de \up{+5.3} a \up{+19.7}), Breaking sem significância. No SICK todos empatam, exceto o K-BERT, que fica 1.5 abaixo. \textbf{Albertina-100M:} o \model{} fica 0.7 a 2.3 acima do [CLS] e o K-BERT fica abaixo do \model{} em todos (\down{$-$2.3} no InferBR e \down{$-$8.9} no ASSIN, $p<.05$).}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -208,7 +208,7 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \end{itemize}
 \textbf{Falta}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Resultados do RoBERTa-base e do Albertina-100M; últimas seeds do KGNLI no português.
+\item Resto do Albertina-100M (KGAnet, KGNLI, ablação, léxicos); últimas seeds do KGNLI no português.
 \item Cortar para \textbf{8 páginas}: o conteúdo vai hoje até a página 9 (prazo do ARR: 4/1/2027).
 \end{itemize}
 \end{columns}
@@ -218,7 +218,7 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \begin{frame}{Próximos passos}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Terminar o 0014: KGNLI no português, léxicos PT$\to$EN e \eB{encoders base} (RoBERTa-base e Albertina-100M), com as ablações deles.
+\item Terminar o 0014: baselines, ablação e léxicos do \eB{Albertina-100M} e as 2 últimas seeds do KGNLI no português.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
