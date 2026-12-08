@@ -1,9 +1,9 @@
-updated   2026-12-08 04:54
-runs      31/50
-progress  56.2% (weighted by est_minutes_per_run)
-left      ~10h55 (estimate x1.15 observed speed)
-ETA       2026-12-08 15:50 (machine local time)
-running   inferbr_pt_base_graph_baselines/kganet_rel_gat/seed_1002
+updated   2026-12-08 09:52
+runs      38/50
+progress  72.3% (weighted by est_minutes_per_run)
+left      ~7h15 (estimate x1.21 observed speed)
+ETA       2026-12-08 17:08 (machine local time)
+running   inferbr_pt_base_graph_baselines/kganet_rel_gat/seed_1009
 
   inferbr_pt_base                     20/20
-  inferbr_pt_base_graph_baselines     11/30
+  inferbr_pt_base_graph_baselines     18/30

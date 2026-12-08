@@ -248,7 +248,7 @@ def _hide_partial_pt(tex):
         cells = line.split(" & ")
         if len(cells) == 10 and line.rstrip().endswith("\\\\"):
             pt = " & ".join(cells[6:])
-            status = "rodando" if "$^{\\S}$" in pt else "na fila" if pt.startswith("--") else None
+            status = "na fila" if pt.startswith("--") else None
             if status:
                 line = " & ".join(cells[:6]) + f" & \\multicolumn{{4}}{{c}}{{\\textcolor{{gray}}{{{status}}}}} \\\\"
         out.append(line)

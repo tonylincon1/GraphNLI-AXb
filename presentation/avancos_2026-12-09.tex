@@ -61,13 +61,13 @@
 
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 02/12}
-% progress bar: 769 of 860 runs (experiment 0014 + base-size encoders)
+% progress bar: 776 of 860 runs (experiment 0014 + base-size encoders)
 \begin{center}
 \begin{tikzpicture}
 \def\W{13.4}
 \fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
-\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*769/860},0.42);
-\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {769 de 860 runs prontos (89\%)};
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*776/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {776 de 860 runs prontos (90\%)};
 \end{tikzpicture}
 \end{center}
 \vspace{-10pt}
@@ -98,7 +98,7 @@
 \end{columns}
 \vspace{4pt}
 \begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
-\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 13 linhas (3 são TODO).
+\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 15 linhas (3 são TODO).
 \end{beamercolorbox}
 \end{frame}
 
@@ -123,7 +123,7 @@ Léxicos & XLM-R-large & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{}
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eB{Encoders base} --- monolíngue}} \\
 {[CLS]}, \model{}, baselines & RoBERTa-base & SICK & [CLS], \model{}, 3 baselines & 50 & \done{} \\
-{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \running{} (31) \\
+{[CLS]}, \model{}, baselines & Albertina-100M & InferBR & [CLS], \model{}, 3 baselines & 50 & \running{} (38) \\
 Ablação & RoBERTa-base / Albertina-100M & ambos & 5 variantes & 100 & \running{} (50) \\
 Léxicos & RoBERTa-base / Albertina-100M & ambos & $-$ Wikt. / $-$ WordNet ou PT-LKB & 40 & \running{} (20) \\
 \midrule
@@ -157,9 +157,9 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 
 % --------------------------------------------------------------------------
 \begin{frame}{Encoders base: \model{} vs métodos de grafo (\eB{encoder base}, MCC)}
-\textit{\small 10 seeds; KGAnet e KGNLI do Albertina-100M rodando na máquina A} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{}}\\[3pt]
+\textit{\small 10 seeds; $^\S$ KGAnet do Albertina-100M com 8 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{}}\\[3pt]
 \centering\tab[0.98]{new_baselines_rb}
-\take{Como com o RoBERTa-large, o \model{} fica acima dos três baselines em todos os testes fora da distribuição: AX-b, ConjNLI e FraCaS com $p<.05$ contra os três (de \up{+5.3} a \up{+19.7}), Breaking sem significância. No SICK todos empatam, exceto o K-BERT, que fica 1.5 abaixo. \textbf{Albertina-100M:} o \model{} fica 0.7 a 2.3 acima do [CLS] e o K-BERT fica abaixo do \model{} em todos (\down{$-$2.3} no InferBR e \down{$-$8.9} no ASSIN, $p<.05$).}
+\take{Como com o RoBERTa-large, o \model{} fica acima dos três baselines em todos os testes fora da distribuição: AX-b, ConjNLI e FraCaS com $p<.05$ contra os três (de \up{+5.3} a \up{+19.7}), Breaking sem significância. No SICK todos empatam, exceto o K-BERT, que fica 1.5 abaixo. \textbf{Albertina-100M:} o \model{} fica 0.7 a 2.3 acima do [CLS] e o K-BERT fica abaixo do \model{} em todos (\down{$-$2.3} no InferBR e \down{$-$8.9} no ASSIN, $p<.05$), e o KGAnet também (\down{$-$5.7} no ASSIN e \down{$-$2.8} no SICK-BR, $p<.05$).}
 \end{frame}
 
 % --------------------------------------------------------------------------
