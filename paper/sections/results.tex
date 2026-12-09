@@ -47,9 +47,9 @@ above all three on the four out-of-distribution sets, by 3.5 to 19.7 points.
 With Albertina-100M, \model{} improves on \cls{} on InferBR (+0.7, $p<0.05$) and is above it on
 ASSIN, ASSIN~2 and SICK-BR (+0.8 to +2.3, n.s.). Unlike with the larger encoder, K-BERT does not beat
 \cls{}: it falls below it on InferBR and ASSIN ($-1.6$ and $-6.6$, $p<0.05$) and is 0.5 to 8.9 points
-below \model{} on every set. KGAnet ties \cls{} on InferBR and is 1.3 to 3.4 points below it
-on the other three sets (n.s.).
-\todo{last two KGAnet seeds and KGNLI with Albertina-100M (experiment 0014, running).}
+below \model{} on every set. KGAnet and KGNLI stay within 2.8 points of \cls{} (n.s.), and
+\model{} is above both on every set, by 0.5 to 5.1 points. With the base-size Portuguese encoder,
+\model{} is thus the best system on all four sets.
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -86,7 +86,7 @@ With RoBERTa-base the English picture holds, and the attention matters too: remo
 attention or the rule lowers ConjNLI by 5.9 to 9.7 points and FraCaS by 4.7 to 6.6 (Holm-corrected
 $p<0.05$). Removing the lexicon lowers FraCaS by 3.8 points, while removing a single lexicon source changes
 no score significantly.
-\todo{Albertina-100M ablations (experiment 0014, running).}
+\todo{Albertina-100M ablations (experiment 0014, running; $-$\,conflict done, no significant change).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}
