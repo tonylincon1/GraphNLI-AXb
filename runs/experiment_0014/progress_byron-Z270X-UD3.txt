@@ -1,10 +1,10 @@
-updated   2026-12-09 04:42
-runs      11/70
-progress  15.7% (weighted by est_minutes_per_run)
-left      ~1d 17h07 (estimate x2.09 observed speed)
-ETA       2026-12-10 21:50 (machine local time)
-running   inferbr_pt_base_ablation/coverage_pl_v1_no_symbolic/seed_1002
+updated   2026-12-09 16:36
+runs      39/70
+progress  55.7% (weighted by est_minutes_per_run)
+left      ~15h33 (estimate x1.51 observed speed)
+ETA       2026-12-10 08:10 (machine local time)
+running   inferbr_pt_base_ablation/coverage_pl_v1_no_coverage/seed_1010
 
-  inferbr_pt_base_ablation            11/50
+  inferbr_pt_base_ablation            39/50
   inferbr_pt_base_lex_ptlkb            0/10
   inferbr_pt_base_lex_wiktionary       0/10

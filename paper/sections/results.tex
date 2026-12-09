@@ -86,7 +86,9 @@ With RoBERTa-base the English picture holds, and the attention matters too: remo
 attention or the rule lowers ConjNLI by 5.9 to 9.7 points and FraCaS by 4.7 to 6.6 (Holm-corrected
 $p<0.05$). Removing the lexicon lowers FraCaS by 3.8 points, while removing a single lexicon source changes
 no score significantly.
-\todo{Albertina-100M ablations (experiment 0014, running; $-$\,conflict done, no significant change).}
+With Albertina-100M, removing the lexicon, the attention or the conflict term changes every score by at most
+2.4 points (n.s.), while removing coverage lowers ASSIN by 4.9 points (Holm-corrected $p<0.05$).
+\todo{Albertina-100M: last coverage seed, MLP head and lexicon sources (experiment 0014, running).}
 
 \subsection{Error analysis}
 \label{sec:error-analysis}

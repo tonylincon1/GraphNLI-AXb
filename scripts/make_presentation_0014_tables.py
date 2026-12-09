@@ -153,16 +153,20 @@ def baselines_grid(groups) -> str:
 
 
 def roberta_base_variants() -> str:
-    """RoBERTa-base (SICK): [CLS] and COVER in MCC (dagger: COVER vs [CLS]), then the paired difference of
-    each ablation to COVER (asterisk: Holm over the five ablations, and over the two lexicon sources)."""
-    T = mpt.EN_TESTS
+    return base_variants("sick_en_base", mpt.EN_TESTS, ("sick_en_base_lex_wordnet", "sick_en_base_lex_wiktionary"))
+
+
+def base_variants(prefix: str, T, lex_pipes) -> str:
+    """Base encoder: [CLS] and COVER in MCC (dagger: COVER vs [CLS]), then the paired difference of
+    each ablation to COVER (asterisk: Holm over the five ablations, and over the two lexicon sources;
+    section sign: fewer than 10 seeds; empty rows: gray status)."""
     E = "experiment_0014/"
     saved, mpt.EXP = mpt.EXP, ROOT / "runs"  # other builders point mpt.EXP at one experiment
-    full = mpt.scores([E + "sick_en_base"], "coverage_pl_v1", T)
-    cls = mpt.scores([E + "sick_en_base"], "pair_cls", T)
-    abl = [(v, lab, mpt.scores([E + "sick_en_base_ablation"], v, T)) for v, lab in mpt.ABL_ROWS]
+    full = mpt.scores([E + prefix], "coverage_pl_v1", T)
+    cls = mpt.scores([E + prefix], "pair_cls", T)
+    abl = [(v, lab, mpt.scores([E + prefix + "_ablation"], v, T)) for v, lab in mpt.ABL_ROWS]
     lex = [(None, f"$-$ {lab}", mpt.scores([E + pipe], "coverage_pl_v1", T))
-           for lab, pipe in zip(mpt.LEX_LABELS, ("sick_en_base_lex_wordnet", "sick_en_base_lex_wiktionary"))]
+           for lab, pipe in zip(mpt.LEX_LABELS, lex_pipes)]
     n = len(T)
     lines = [f"\\begin{{tabular}}{{@{{}}l{'c' * n}@{{}}}}", "\\toprule",
              "Sistema & " + " & ".join(h for _, h, _ in T) + " \\\\", "\\midrule"]
@@ -182,7 +186,11 @@ def roberta_base_variants() -> str:
                     marks[(lab, k)] = "$^{*}$"
     order = [abl[1], *lex, abl[2], abl[0], abl[3], abl[4]]  # lexicon (+ sources), attention, conflict, coverage, MLP
     for _, lab, d in order:
-        cells = [mpt.delta_cell(d, full, k, marks.get((lab, k), "")) for k, _, _ in T]
+        if not d:
+            lines.append(f"{lab} & \\multicolumn{{{n}}}{{c}}{{\\textcolor{{gray}}{{na fila}}}} \\\\")
+            continue
+        part = "$^{\\S}$" if len(d) < 10 else ""
+        cells = [mpt.delta_cell(d, full, k, marks.get((lab, k), "") + part) for k, _, _ in T]
         lines.append(f"{lab} & " + " & ".join(cells) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     out = "\n".join(lines) + "\n"
@@ -339,6 +347,9 @@ def main() -> None:
     tables["new_lex_xl"] = tables["new_lex_xl"].replace(
         " &  &  &  &  &  & ", " & \\multicolumn{5}{c}{\\textcolor{gray}{rodando}} & ")
     tables["new_roberta_base"] = roberta_base_variants()
+    tables["new_albertina_base"] = base_variants("inferbr_pt_base", mpt.PT_TESTS,
+                                                 ("inferbr_pt_base_lex_ptlkb", "inferbr_pt_base_lex_wiktionary")
+                                                 ).replace("WordNet / PT-LKB", "PT-LKB")
     tables["cls_large"] = cls_vs_cover(False)
     tables["cls_base"] = cls_vs_cover(True)
     tables["abl_graph_lex"] = ablation_part({"coverage_pl_v1_no_graph", "coverage_pl_v1_no_symbolic"})
