@@ -5,22 +5,17 @@ We presented \model{}, which decides NLI from the coverage of each hypothesis wo
 from conflicts between them, using contextual token states aligned through typed lexical relations. The
 structured decision is added to the logits of the standard classifier, at a cost of about 2M parameters.
 
-Across English and Portuguese, with large encoders, 10 seeds and paired tests, \model{} matches the
-\cls{} baseline in distribution and improves on it out of distribution, by up to 8.6 MCC points in English
-and 2.3 in Portuguese, with lower variance across seeds. In English it also outperforms three
-knowledge-graph baselines, which fall below \cls{} out of distribution. With base-size encoders the gains
-hold, up to 12.6 points on ConjNLI, and \model{} is above all three baselines in both languages.
+Across English and Portuguese, with 10 seeds and paired tests, \model{} matches the \cls{} baseline in
+distribution and improves on it out of distribution, by up to 8.6 MCC points with large encoders and 12.6
+with base-size ones, with lower variance across seeds. It outperforms three knowledge-graph baselines in
+English and, with base-size encoders, in Portuguese.
 
-In English, the ablation locates the effect in the coverage term and the logical aggregation. In
-Portuguese, removing any one component changes no score by more than 1.3 points, so the gain does not
-hinge on a single component. With large encoders, the conflict term, the lexicon and the choice of
-lexicon source contribute little. With base-size encoders the components matter more: coverage and the
-logical aggregation in both languages, and the lexicon and its sources in transfer from Portuguese to English. The AX-b analysis shows where the rule helps, on argument
-structure and logical operators, and where it fails, on restrictivity, universal quantifiers and
-downward monotonicity.
+In English, the gain comes from coverage and the logical aggregation. In Portuguese with the larger
+encoder, no single component accounts for it, and with base-size encoders the components matter more.
+The conflict term contributes little. On AX-b the rule helps on argument structure and logical operators
+and fails on restrictivity, universal quantifiers and downward monotonicity.
 
 Two directions follow. Extending coverage with the monotonicity of the context would address its main
-failure mode, and the conflict term needs either a different training signal or removal. Cross-lingual
-transfer is the weak point: the structured branch learned in English does not transfer to Portuguese,
-and from Portuguese to English its gains shrink to ConjNLI. In Portuguese with the larger encoder, the
-knowledge-graph baselines are as strong as \model{} out of distribution.
+failure mode, and the conflict term needs a different training signal or removal. Cross-lingual transfer
+is the weak point: the branch learned in English does not transfer to Portuguese, and from Portuguese to
+English its gains shrink to ConjNLI.
