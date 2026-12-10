@@ -87,8 +87,9 @@ attention or the rule lowers ConjNLI by 5.9 to 9.7 points and FraCaS by 4.7 to 6
 $p<0.05$). Removing the lexicon lowers FraCaS by 3.8 points, while removing a single lexicon source changes
 no score significantly.
 With Albertina-100M, removing the lexicon, the attention or the conflict term changes every score by at most
-2.4 points (n.s.), while removing coverage lowers ASSIN by 4.9 points (Holm-corrected $p<0.05$).
-\todo{Albertina-100M: last coverage seed, MLP head and lexicon sources (experiment 0014, running).}
+2.4 points (n.s.), but the logical aggregation counts: removing coverage lowers ASSIN by 4.9 points and
+SICK-BR by 2.3, and the MLP head lowers InferBR by 0.8 and ASSIN by 3.4 (Holm-corrected $p<0.05$).
+Removing a single lexicon source lowers every score by 0.5 to 2.2 points, none significantly.
 
 \subsection{Error analysis}
 \label{sec:error-analysis}
