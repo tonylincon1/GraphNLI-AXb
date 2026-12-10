@@ -1,6 +1,6 @@
 % ===================================================================== Appendix
-\clearpage
 \appendix
+\raggedbottom
 
 \section{Datasets}
 \label{app:data}
@@ -32,22 +32,7 @@ training, and every other set is used for testing only.
   \label{tab:data}
 \end{table}
 
-\section{AX-b by phenomenon}
-\label{app:axb}
-
-\Cref{tab:axb-categories} gives the AX-b analysis discussed in \cref{sec:error-analysis}.
-
-\begin{table}[H]
-  \centering\footnotesize
-  \setlength{\tabcolsep}{2pt}
-  \input{tables/analysis_axb_en}
-  \caption{AX-b by category and the phenomena with the largest gains and losses, English setting
-  (binary MCC $\times100$, mean over 10 seeds). $\Delta$: \model{} $-$ \cls{}. Groups with $n<40$ are
-  exploratory.}
-  \label{tab:axb-categories}
-\end{table}
-
-% Wide per-test ablation table (Appendix D): issued here so that it opens the next page.
+% Wide per-test ablation table: issued on the first appendix page so that it opens the next one.
 \begin{table*}[t!]
   \centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
   \input{tables/ablation}
@@ -58,13 +43,33 @@ training, and every other set is used for testing only.
   \label{tab:ablation}
 \end{table*}
 
-\newpage  % column break: keeps the heading with its figure
+\section{Ablation by test set}
+\label{app:ablation}
+
+\Cref{tab:ablation} gives, for every test set, the values summarised in \cref{tab:ablation-summary}.
+Rows are grouped by encoder and training setting as in \cref{tab:main}.
+
+\section{AX-b by phenomenon}
+\label{app:axb}
+
+\Cref{tab:axb-categories} gives the AX-b analysis discussed in \cref{sec:error-analysis}.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \input{tables/analysis_axb_en}
+  \caption{AX-b by category and the phenomena with the largest gains and losses, English setting
+  (binary MCC $\times100$, mean over 10 seeds). $\Delta$: \model{} $-$ \cls{}. Groups with $n<40$ are
+  exploratory.}
+  \label{tab:axb-categories}
+\end{table}
+
 \section{Interpretability example}
 \label{app:example}
 
 \Cref{fig:interpretability} shows the decision discussed in \cref{sec:interpretability}.
 
-\begin{figure}[H]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.88\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
   \caption{A \model{} decision on an AX-b pair that swaps the verb's arguments (RoBERTa-large, seed 1001).
@@ -74,8 +79,3 @@ training, and every other set is used for testing only.
   \label{fig:interpretability}
 \end{figure}
 
-\section{Ablation by test set}
-\label{app:ablation}
-
-\Cref{tab:ablation} gives, for every test set, the values summarised in \cref{tab:ablation-summary}.
-Rows are grouped by encoder and training setting as in \cref{tab:main}.
