@@ -1,8 +1,7 @@
-updated   2026-12-10 06:18
-runs      28/30
-progress  93.3% (weighted by est_minutes_per_run)
-left      ~5h00 (estimate x1.00 observed speed)
-ETA       2026-12-10 11:18 (machine local time)
-running   inferbr_pt_large_graph_baselines/kgnli_dual/seed_1009
+updated   2026-12-10 15:43
+runs      30/30
+progress  100.0% (weighted by est_minutes_per_run)
+left      ~0h00 (estimate x1.88 observed speed)
+ETA       2026-12-10 15:43 (machine local time)
 
-  inferbr_pt_large_graph_baselines    28/30
+  inferbr_pt_large_graph_baselines    30/30

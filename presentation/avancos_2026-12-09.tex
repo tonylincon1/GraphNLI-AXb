@@ -61,13 +61,13 @@
 
 % --------------------------------------------------------------------------
 \begin{frame}{O que aconteceu desde 02/12}
-% progress bar: 858 of 860 runs (experiment 0014 + base-size encoders)
+% progress bar: 860 of 860 runs (experiment 0014 + base-size encoders)
 \begin{center}
 \begin{tikzpicture}
 \def\W{13.4}
 \fill[black!8, rounded corners=3pt] (0,0) rectangle (\W,0.42);
-\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*858/860},0.42);
-\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {858 de 860 runs prontos (99\%)};
+\fill[logic, rounded corners=3pt] (0,0) rectangle ({\W*860/860},0.42);
+\node[anchor=west, text=white, font=\small\bfseries] at (0.15,0.21) {860 de 860 runs prontos (100\%)};
 \end{tikzpicture}
 \end{center}
 \vspace{-10pt}
@@ -85,20 +85,20 @@
 \begin{tcolorbox}[colback=symb!8, colframe=symb, title=\textbf{Em andamento}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Na máquina A: as 2 últimas seeds do \textbf{KGNLI} com o Albertina-900M (\eL{large})
+\item Nada: o 0014 terminou em 10/12, às 15h43
 \end{itemize}
 \end{tcolorbox}
 \column{0.325\textwidth}
 \begin{tcolorbox}[colback=black!4, colframe=black!45, title=\textbf{Na fila}, fonttitle=\small, boxsep=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt, height=4.3cm]
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Nada: B segue desligada e a A termina a fila
+\item Nada
 \end{itemize}
 \end{tcolorbox}
 \end{columns}
 \vspace{4pt}
 \begin{beamercolorbox}[sep=5pt,rounded=true]{take}\small
-\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 23 linhas.
+\textbf{Artigo:} revisão de introdução, metodologia e resultados; tabelas detalhadas no apêndice. O corpo está em \textbf{8 páginas} mais 28 linhas.
 \end{beamercolorbox}
 \end{frame}
 
@@ -113,7 +113,7 @@ Bloco & Encoder & Treino & O que compara & Runs & Status \\
 Ablação PT & Albertina-900M & InferBR & 7 variantes (como no 0011) & 70 & \done{} \\
 Léxicos EN & RoBERTa-large & SICK & só WordNet / só Wikt. & 20 & \done{} \\
 Léxicos PT & Albertina-900M & InferBR & só PT-LKB / só Wikt. & 20 & \done{} \\
-Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \running{} (28) \\
+Baselines de grafo PT & Albertina-900M & InferBR & K-BERT, KGAnet, KGNLI & 30 & \done{} \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{\eL{Encoders large} --- entre línguas}} \\
 Ablação EN$\to$PT & XLM-R-large & SICK & 7 variantes & 70 & \done{} \\
@@ -135,7 +135,7 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \end{tabular}}\\[4pt]
 \raggedright\scriptsize
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item Máquina A: assumiu tudo o que era da B. Falta só o KGNLI com o Albertina-900M: seed 1009 termina perto das 11h e a 1010 por volta das 15h30 de 10/12 (usa 11 GB, sem erro de memória até agora).
+\item Máquina A: assumiu tudo o que era da B e terminou o 0014 em 10/12, às 15h43.
 \item Máquina B: desligada por tempo indeterminado desde 05/12.
 \end{itemize}
 \end{frame}
@@ -150,9 +150,9 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 
 % --------------------------------------------------------------------------
 \begin{frame}{KGNLI: resultados novos (\eL{encoders large}, MCC)}
-\textit{\small PT$\to$EN completo (10 seeds); português com 8 de 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{} \quad $^\S$ parcial}\\[3pt]
+\textit{\small 10 seeds} \hfill {\scriptsize $^\dagger$ $p<.05$ contra o \model{}}\\[3pt]
 \centering\tab[0.98]{new_kgnli}
-\take{\textbf{PT$\to$EN:} o KGNLI fica 1 a 3.4 pontos abaixo do \model{} nos testes em inglês, mas \down{5.4 acima} no Breaking$^\dagger$, onde o \model{} perde do [CLS]. \textbf{Português:} fica 0.3 a 2.2 abaixo do \model{}, sem significância; com isso os três baselines ficam no nível do \model{} no português.}
+\take{\textbf{PT$\to$EN:} o KGNLI fica 1 a 3.4 pontos abaixo do \model{} nos testes em inglês, mas \down{5.4 acima} no Breaking$^\dagger$, onde o \model{} perde do [CLS]. \textbf{Português:} fica 0.3 a 1.8 abaixo do \model{}, sem significância. Com isso os três baselines ficam no nível do \model{} no português.}
 \end{frame}
 
 % --------------------------------------------------------------------------
@@ -210,12 +210,12 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \textbf{Feito}
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item Tabelas principal e de ablação com \eL{encoders large} e \eB{base}, monolíngue e entre línguas.
-\item Baselines de grafo do português e entre línguas no texto; conclusão revista.
+\item Baselines de grafo do português e entre línguas no texto; conclusão e limitações revistas com os encoders base.
 \item Ablação do XLM-R-base no texto: com encoder menor, as partes passam a importar.
 \end{itemize}
 \textbf{Falta}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Últimas seeds do KGNLI com o Albertina-900M.
+\item Escrever o resumo (último TODO). Nenhum resultado pendente: o 0014 está completo.
 \item Cortar para \textbf{8 páginas}: o conteúdo vai hoje até a página 9 (prazo do ARR: 4/1/2027).
 \end{itemize}
 \end{columns}
@@ -225,7 +225,6 @@ Léxicos & XLM-R-base & ambos & $-$ Wikt. / $-$ WordNet e PT-LKB & 40 & \done{} 
 \begin{frame}{Próximos passos}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Terminar o 0014: as 2 últimas seeds do KGNLI com o Albertina-900M.
 \item Discutir a mensagem do artigo no português: ganho sem um componente responsável, e o K-BERT à frente fora da distribuição.
 \item Cortar o artigo para 8 páginas.
 \end{itemize}
