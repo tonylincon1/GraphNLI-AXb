@@ -1,5 +1,5 @@
 % ===================================================================== Appendix
-\FloatBarrier
+\clearpage
 \appendix
 
 \section{Datasets}
@@ -8,7 +8,7 @@
 \Cref{tab:data} gives the size and label scheme of every dataset. Only SICK and InferBR are used for
 training, and every other set is used for testing only.
 
-\begin{table}[h]
+\begin{table}[H]
   \centering\small
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}l l r r r l@{}}
@@ -32,30 +32,12 @@ training, and every other set is used for testing only.
   \label{tab:data}
 \end{table}
 
-
-\section{Ablation by test set}
-\label{app:ablation}
-
-\Cref{tab:ablation} gives the per-test values summarised in \cref{tab:ablation-summary}.
-
-\begin{table*}[t]
-  \centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
-  \input{tables/ablation}
-  \caption{Ablation: mean paired difference in binary MCC ($\times100$) to the full model of
-  \cref{tab:main} (decreases in red, variants in \cref{sec:ablations}). Groups are as in \cref{tab:main},
-  and empty rows are still running. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
-  $^{*}$Paired Wilcoxon $p<0.05$ against the full model, Holm-corrected per test over the five ablations
-  (and over the two lexicon sources).}
-  \label{tab:ablation}
-\end{table*}
-
-
 \section{AX-b by phenomenon}
 \label{app:axb}
 
 \Cref{tab:axb-categories} gives the AX-b analysis discussed in \cref{sec:error-analysis}.
 
-\begin{table}[h]
+\begin{table}[H]
   \centering\footnotesize
   \setlength{\tabcolsep}{2pt}
   \input{tables/analysis_axb_en}
@@ -65,13 +47,24 @@ training, and every other set is used for testing only.
   \label{tab:axb-categories}
 \end{table}
 
+% Wide per-test ablation table (Appendix D): issued here so that it opens the next page.
+\begin{table*}[t!]
+  \centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
+  \input{tables/ablation}
+  \caption{Ablation: mean paired difference in binary MCC ($\times100$) to the full model of
+  \cref{tab:main} (decreases in red, variants in \cref{sec:ablations}). Groups are as in \cref{tab:main}. $-$\,lexicon: removes all lexical resources, or only the one named (the full model uses WordNet or PT-LKB, plus Wiktionary).
+  $^{*}$Paired Wilcoxon $p<0.05$ against the full model, Holm-corrected per test over the five ablations
+  (and over the two lexicon sources).}
+  \label{tab:ablation}
+\end{table*}
 
+\newpage  % column break: keeps the heading with its figure
 \section{Interpretability example}
 \label{app:example}
 
 \Cref{fig:interpretability} shows the decision discussed in \cref{sec:interpretability}.
 
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.88\columnwidth]{figures/explanations/en_cover_1_compact.pdf}
   \caption{A \model{} decision on an AX-b pair that swaps the verb's arguments (RoBERTa-large, seed 1001).
@@ -81,3 +74,8 @@ training, and every other set is used for testing only.
   \label{fig:interpretability}
 \end{figure}
 
+\section{Ablation by test set}
+\label{app:ablation}
+
+\Cref{tab:ablation} gives, for every test set, the values summarised in \cref{tab:ablation-summary}.
+Rows are grouped by encoder and training setting as in \cref{tab:main}.

@@ -25,6 +25,7 @@
 \usepackage[subpreambles=true]{standalone}
 \usepackage{booktabs,multirow,array}
 \usepackage{placeins}
+\usepackage{float}  % [H] floats in the appendix
 % let column floats share a page with a full-width table
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\topfraction}{0.85}
@@ -45,7 +46,19 @@
 \maketitle
 
 \begin{abstract}
-\todo{Write last.}
+Natural language inference (NLI) models built on pretrained encoders classify a sentence pair from a
+single pooled vector, which leaves the use of lexical knowledge implicit and the decision hard to inspect.
+We propose Knowledge-Grounded Coverage and Conflict Reasoning (\model{}), an encoder-agnostic module that
+grounds a logical decision rule in typed lexical relations from WordNet, PT-LKB and Wiktionary. For each
+hypothesis word, \model{} estimates how strongly the premise supports it and how strongly it conflicts
+with it, and combines the coverage of the supports and a noisy-OR of the conflicts with the standard
+\cls{} classifier. We evaluate it in English, Portuguese and cross-lingual transfer, with large and
+base-size encoders, 10 seeds and paired tests. \model{} matches the \cls{} baseline in distribution and
+improves on it out of distribution, by up to 8.6 MCC points with large encoders and 12.6 with base-size
+ones, and outperforms three knowledge-graph baselines in English and, with base-size encoders, in
+Portuguese. Ablations locate the English gain in coverage and the logical aggregation, while in Portuguese
+no single component accounts for it. Transfer from English to Portuguese remains the weak point. The
+per-word scores show which words decide each label.
 \end{abstract}
 
 \input{sections/introduction}
