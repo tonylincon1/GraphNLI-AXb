@@ -1,10 +1,8 @@
-updated   2026-12-10 05:51
-runs      69/70
-progress  98.6% (weighted by est_minutes_per_run)
-left      ~0h28 (estimate x1.43 observed speed)
-ETA       2026-12-10 06:19 (machine local time)
-running   inferbr_pt_base_lex_wiktionary/coverage_pl_v1/seed_1010
+updated   2026-12-10 06:18
+runs      28/30
+progress  93.3% (weighted by est_minutes_per_run)
+left      ~5h00 (estimate x1.00 observed speed)
+ETA       2026-12-10 11:18 (machine local time)
+running   inferbr_pt_large_graph_baselines/kgnli_dual/seed_1009
 
-  inferbr_pt_base_ablation            50/50
-  inferbr_pt_base_lex_ptlkb           10/10
-  inferbr_pt_base_lex_wiktionary       9/10
+  inferbr_pt_large_graph_baselines    28/30
