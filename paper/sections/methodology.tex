@@ -226,8 +226,8 @@ text their lexical evidence reduces to word identity.
 
 We evaluate three settings (\cref{fig:design}, dataset sizes in Appendix~\ref{app:data}), each with a large and a base-size encoder,
 both used for all systems and ablations.
-\emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick},
-tested on SICK, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets.
+\emph{English}: RoBERTa-large and RoBERTa-base~\citep{liu2019roberta} trained on SICK~\citep{marelli2014sick}, here SICK-EN,
+tested on SICK-EN, on the SuperGLUE diagnostic AX-b~\citep{wang2019superglue} and on three challenge sets.
 These are Breaking NLI~\citep{glockner2018breaking}, with single-word substitutions in SNLI premises,
 ConjNLI \citep{saha2020conjnli}, with conjunctive sentences (labelled development set), and FraCaS
 \citep{cooper1996fracas}, with formal semantic phenomena (premises concatenated, 11 problems without a
@@ -236,23 +236,23 @@ definite answer discarded).
 \emph{Portuguese}: Albertina PT-BR 900M~\citep{rodrigues2023albertina} (DeBERTa-v2) and 100M
 \citep{santos2024fostering} (DeBERTa-v1) trained on InferBR~\citep{bencke2024inferbr}, tested on InferBR,
 ASSIN \citep{fonseca2016assin}, ASSIN~2 \citep{real2020assin2} and SICK-BR~\citep{real2018sickbr}.
-\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK or
+\emph{Cross-lingual}: XLM-R-large and XLM-R-base~\citep{conneau2020unsupervised} trained on SICK-EN or
 InferBR and tested on all nine sets, with the union of both lexicons. Relation types are shared across
-languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK training or
-trial pairs, so SICK-trained models are scored on the remaining 1{,}578.
+languages. ASSIN~2 was built from SICK-BR, and 870 of its 2{,}448 test pairs translate SICK-EN training or
+trial pairs, so SICK-EN-trained models are scored on the other 1{,}578.
 
-Hyperparameters are fixed in advance and shared by all systems of a setting, without tuning: at most 8
+Hyperparameters are fixed in advance and shared by all systems of a setting: at most 8
 epochs, effective batch 32, weight decay $3.5\times10^{-4}$, dropout $0.103$, and the checkpoint with the
 best development macro-F1, with early stopping after 3 epochs. The learning rate is $10^{-5}$ with 6\%
 warm-up for large encoders \citep{mosbach2021stability} and $2\times10^{-5}$ for base-size ones.
 Albertina-900M and XLM-R-large use 8-bit AdamW states~\citep{dettmers2022optimizers} and gradient
-checkpointing to fit a 12\,GB GPU, for every system of their setting. Training inputs are truncated to
-64 (SICK) or 96 tokens (InferBR), K-BERT uses 160, and no test pair is truncated.
+checkpointing to fit a 12\,GB GPU. Training inputs are truncated to
+64 (SICK-EN) or 96 tokens (InferBR), K-BERT uses 160, and no test pair is truncated.
 
 The main metric is the Matthews correlation coefficient~\citep{matthews1975comparison} (MCC) of the
-binary decision \E{} \emph{vs.} $\neg$\E{}. It is the only metric defined for all test sets, since AX-b,
-ASSIN and ASSIN~2 are binary, and it is the official AX-b metric. It is also needed for Breaking NLI,
-whose contradictions SICK-trained models label as neutral, following the SICK convention. Every system is
-trained with the same 10 seeds (1001--1010). Two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
+binary decision \E{} \emph{vs.} $\neg$\E{}. It is defined for all test sets, since AX-b,
+ASSIN and ASSIN~2 are binary, and is the official AX-b metric. It is also needed for Breaking NLI,
+whose contradictions SICK-EN-trained models label as neutral, as SICK-EN does. All systems use the same
+10 seeds (1001--1010). Two systems are compared with the two-sided exact Wilcoxon signed-rank test on the
 per-seed differences~\citep{wilcoxon1945individual}, with Holm's correction~\citep{holm1979simple} within
 the ablation family.

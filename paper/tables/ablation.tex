@@ -2,9 +2,9 @@
 \toprule
  & \multicolumn{5}{c}{English tests} & \multicolumn{4}{c}{Portuguese tests} \\
 \cmidrule(lr){2-6}\cmidrule(l){7-10}
-System & SICK & AX-b & Break. & Conj. & FraCaS & InferBR & ASSIN & ASSIN\,2 & SICK-BR \\
+System & SICK-EN & AX-b & Break. & Conj. & FraCaS & InferBR & ASSIN & ASSIN\,2 & SICK-BR \\
 \midrule
-\textbf{Monolingual} & \multicolumn{5}{c}{\textit{RoBERTa-large, trained on SICK}} & \multicolumn{4}{c}{\textit{Albertina-900M, trained on InferBR}} \\
+\textbf{Monolingual} & \multicolumn{5}{c}{\textit{RoBERTa-large, trained on SICK-EN}} & \multicolumn{4}{c}{\textit{Albertina-900M, trained on InferBR}} \\
 $-$ conflict & $+$0.2 & $+$2.0 & $+$2.8 & $+$0.4 & \textcolor{red}{$-$0.2} & $+$0.2 & $+$1.0 & $+$0.1 & $+$1.0 \\
 $-$ lexicon & \textcolor{red}{$-$0.4} & $+$0.2 & $+$0.7 & \textcolor{red}{$-$1.6} & $+$0.5 & \textcolor{red}{$-$0.5} & $+$0.4 & \textcolor{red}{$-$0.3} & $+$0.3 \\
 $-$ Wiktionary & $+$0.4 & $+$0.4 & $+$0.5 & \textcolor{red}{$-$1.4} & $+$1.4 & \textcolor{red}{$-$0.4} & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$0.5} & $+$0.2 \\
@@ -13,7 +13,7 @@ $-$ attention & $+$0.2 & \textcolor{red}{$-$1.8} & $+$1.1 & \textcolor{red}{$-$4
 $-$ coverage & $+$0.2 & \textcolor{red}{$-$6.7$^{*}$} & $+$0.4 & \textcolor{red}{$-$8.5$^{*}$} & \textcolor{red}{$-$9.6$^{*}$} & \textcolor{red}{$-$0.3} & \textcolor{red}{$-$0.5} & \textcolor{red}{$-$0.8} & \textcolor{red}{$-$0.5} \\
 MLP head & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$5.1$^{*}$} & \textcolor{red}{$-$3.2} & \textcolor{red}{$-$11.8$^{*}$} & \textcolor{red}{$-$2.0} & \textcolor{red}{$-$0.3} & $+$1.3 & \textcolor{red}{$-$0.4} & \textcolor{red}{$-$0.2} \\
 \cmidrule(l){1-10}
- & \multicolumn{5}{c}{\textit{RoBERTa-base, trained on SICK}} & \multicolumn{4}{c}{\textit{Albertina-100M, trained on InferBR}} \\
+ & \multicolumn{5}{c}{\textit{RoBERTa-base, trained on SICK-EN}} & \multicolumn{4}{c}{\textit{Albertina-100M, trained on InferBR}} \\
 $-$ conflict & \textcolor{red}{$-$0.2} & $+$1.0 & \textcolor{red}{$-$1.6} & $+$0.4 & \textcolor{red}{$-$1.9} & \textcolor{red}{$-$0.1} & \textcolor{red}{$-$2.4} & \textcolor{red}{$-$0.6} & \textcolor{red}{$-$0.3} \\
 $-$ lexicon & $+$0.2 & $+$0.1 & $+$4.4 & \textcolor{red}{$-$3.4} & \textcolor{red}{$-$3.8$^{*}$} & \textcolor{red}{$-$1.2} & $+$1.2 & \textcolor{red}{$-$0.3} & 0.0 \\
 $-$ Wiktionary & $+$0.1 & $+$0.6 & \textcolor{red}{$-$0.1} & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$2.6} & \textcolor{red}{$-$0.6} & \textcolor{red}{$-$1.7} & \textcolor{red}{$-$1.3} & \textcolor{red}{$-$1.1} \\
@@ -22,7 +22,7 @@ $-$ attention & $+$0.6 & \textcolor{red}{$-$0.2} & $+$2.6 & \textcolor{red}{$-$6
 $-$ coverage & $+$0.1 & \textcolor{red}{$-$3.2} & $+$3.1 & \textcolor{red}{$-$9.7$^{*}$} & \textcolor{red}{$-$6.6$^{*}$} & \textcolor{red}{$-$0.9} & \textcolor{red}{$-$4.9$^{*}$} & \textcolor{red}{$-$2.1} & \textcolor{red}{$-$2.3$^{*}$} \\
 MLP head & 0.0 & \textcolor{red}{$-$0.2} & \textcolor{red}{$-$4.6} & \textcolor{red}{$-$5.9$^{*}$} & \textcolor{red}{$-$4.7$^{*}$} & \textcolor{red}{$-$0.8$^{*}$} & \textcolor{red}{$-$3.4$^{*}$} & \textcolor{red}{$-$1.7} & \textcolor{red}{$-$1.3} \\
 \midrule
-\textbf{Cross-lingual} & \multicolumn{5}{c}{\textit{XLM-R-large, trained on InferBR (PT)}} & \multicolumn{4}{c}{\textit{XLM-R-large, trained on SICK (EN)}} \\
+\textbf{Cross-lingual} & \multicolumn{5}{c}{\textit{XLM-R-large, trained on InferBR (PT)}} & \multicolumn{4}{c}{\textit{XLM-R-large, trained on SICK-EN}} \\
 $-$ conflict & $+$0.9 & \textcolor{red}{$-$0.3} & $+$6.3$^{*}$ & $+$0.8 & \textcolor{red}{$-$1.6} & \textcolor{red}{$-$1.9} & \textcolor{red}{$-$4.1} & \textcolor{red}{$-$0.8} & \textcolor{red}{$-$1.1} \\
 $-$ lexicon & $+$0.5 & $+$0.3 & $+$4.5 & \textcolor{red}{$-$1.7} & $+$0.8 & 0.0 & \textcolor{red}{$-$2.6} & \textcolor{red}{$-$0.2} & 0.0 \\
 $-$ Wiktionary & $+$0.3 & $+$0.6 & $+$1.7 & \textcolor{red}{$-$0.1} & $+$0.1 & \textcolor{red}{$-$0.4} & \textcolor{red}{$-$0.4} & $+$0.4 & \textcolor{red}{$-$0.2} \\
@@ -31,7 +31,7 @@ $-$ attention & \textcolor{red}{$-$0.5} & $+$0.1 & $+$4.0 & \textcolor{red}{$-$2
 $-$ coverage & \textcolor{red}{$-$0.1} & \textcolor{red}{$-$0.4} & $+$6.6$^{*}$ & \textcolor{red}{$-$3.2} & $+$0.1 & \textcolor{red}{$-$0.9} & $+$0.9 & \textcolor{red}{$-$0.8} & 0.0 \\
 MLP head & $+$0.4 & \textcolor{red}{$-$0.2} & $+$7.8$^{*}$ & \textcolor{red}{$-$0.3} & \textcolor{red}{$-$2.9$^{*}$} & \textcolor{red}{$-$4.0} & \textcolor{red}{$-$3.8} & \textcolor{red}{$-$2.6} & \textcolor{red}{$-$2.6} \\
 \cmidrule(l){1-10}
- & \multicolumn{5}{c}{\textit{XLM-R-base, trained on InferBR (PT)}} & \multicolumn{4}{c}{\textit{XLM-R-base, trained on SICK (EN)}} \\
+ & \multicolumn{5}{c}{\textit{XLM-R-base, trained on InferBR (PT)}} & \multicolumn{4}{c}{\textit{XLM-R-base, trained on SICK-EN}} \\
 $-$ conflict & $+$1.6 & $+$3.1 & $+$6.0 & $+$1.9 & \textcolor{red}{$-$3.1} & \textcolor{red}{$-$2.4} & $+$0.2 & \textcolor{red}{$-$0.5} & $+$0.3 \\
 $-$ lexicon & \textcolor{red}{$-$4.5$^{*}$} & \textcolor{red}{$-$3.1} & $+$0.6 & \textcolor{red}{$-$6.8$^{*}$} & \textcolor{red}{$-$1.2} & \textcolor{red}{$-$1.9} & $+$1.5 & $+$1.3 & $+$2.1$^{*}$ \\
 $-$ Wiktionary & \textcolor{red}{$-$2.2$^{*}$} & $+$0.1 & \textcolor{red}{$-$1.3} & \textcolor{red}{$-$2.3} & \textcolor{red}{$-$2.6} & \textcolor{red}{$-$0.1} & $+$1.1 & $+$0.3 & \textcolor{red}{$-$0.1} \\

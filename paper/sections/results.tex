@@ -19,15 +19,15 @@
 \subsection{Main results}
 \label{sec:main-results}
 
-\Cref{tab:main} reports the main results. With large encoders, in English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
+\Cref{tab:main} reports the main results. With large encoders, in English, \model{} matches \cls{} on SICK-EN (85.9 \emph{vs.}
 86.0), ties it on Breaking NLI and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6, all $p<0.05$).
 The knowledge-graph baselines fall below \cls{} out of distribution, and \model{} outperforms all three
-on AX-b and ConjNLI by 9.7 to 21.1 points. In Portuguese, \model{} matches \cls{} on InferBR (95.1
+on AX-b and ConjNLI by 9.7 to 21.1 points.\footnote{Inside \model{}, the structured branch changes the binary decision of the model's own \cls{}
+term on 25.4\% of the English test pairs (RoBERTa-large, seed 1001), and 75.1\% of these changes are
+correct, from 89.5\% on SICK-EN to 45.9\% on ConjNLI.} In Portuguese, \model{} matches \cls{} on InferBR (95.1
 \emph{vs.} 94.7) and improves ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with
 about half the seed standard deviation. Here the knowledge-graph baselines are competitive: K-BERT is 0.7
-to 1.5 points above \model{} on ASSIN, ASSIN~2 and SICK-BR, and KGAnet and KGNLI are within 1.8 points.\footnote{Inside \model{}, the structured branch changes the binary decision of the model's own \cls{}
-term on 25.4\% of the English test pairs (RoBERTa-large, seed 1001), and 75.1\% of these changes are
-correct, from 89.5\% on SICK to 45.9\% on ConjNLI.}
+to 1.5 points above \model{} on ASSIN, ASSIN~2 and SICK-BR, and KGAnet and KGNLI are within 1.8 points.
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR
 ($-3.3$) and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR, while the knowledge-graph
@@ -39,7 +39,7 @@ With base-size encoders \model{} keeps its advantage. With RoBERTa-base it impro
 (+3.2), ConjNLI (+12.6) and FraCaS (+8.2, all $p<0.05$) and is above the three knowledge-graph baselines
 out of distribution by 3.5 to 19.7 points. With Albertina-100M it is above \cls{} on all four sets (+0.7
 to +2.3, significant on InferBR) and is the best system on each, 0.5 to 8.9 points above the baselines.
-With XLM-R-base it improves SICK (+4.8) and ConjNLI (+6.3, both $p<0.05$) from Portuguese to English.
+With XLM-R-base it improves SICK-EN (+4.8) and ConjNLI (+6.3, both $p<0.05$) from Portuguese to English.
 
 \subsection{Ablation}
 \label{sec:ablation-results}
@@ -65,8 +65,8 @@ that loss to \cls{} comes from the structured branch as a whole, and no single l
 either direction.
 
 Base-size encoders rely more on the components (Holm-corrected $p<0.05$). From Portuguese to English
-with XLM-R-base, removing the lexicon, the attention or coverage lowers SICK by 3.7 to 4.7 points, and
-each lexicon source counts (drops of 2.2 to 5.3 on SICK, AX-b and ConjNLI). With RoBERTa-base, removing
+with XLM-R-base, removing the lexicon, the attention or coverage lowers SICK-EN by 3.7 to 4.7 points, and
+each lexicon source counts (drops of 2.2 to 5.3 on SICK-EN, AX-b and ConjNLI). With RoBERTa-base, removing
 coverage, the attention or the rule lowers ConjNLI by 5.9 to 9.7 points and FraCaS by 4.7 to 6.6, and
 removing the lexicon lowers FraCaS by 3.8. With Albertina-100M only the logical aggregation counts:
 removing coverage lowers ASSIN by 4.9 and SICK-BR by 2.3, and the MLP head lowers ASSIN by 3.4.

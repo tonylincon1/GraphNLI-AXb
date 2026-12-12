@@ -44,11 +44,11 @@
 % =====================================================================
 \node[title] at (0,\ptop+0.05) {(a) Settings};
 \node[setting, anchor=north west] (en) at (0,\ptop-1.2) {%
-  \textbf{English}\\ encoders: RoBERTa-large, -base\\ train / dev: SICK\\ lexicon: WordNet, Wiktionary\textsubscript{EN}};
+  \textbf{English}\\ encoders: RoBERTa-large, -base\\ train / dev: SICK-EN\\ lexicon: WordNet, Wiktionary\textsubscript{EN}};
 \node[setting, anchor=north west] (pt) at ($(en.south west)+(0,-0.22)$) {%
   \textbf{Portuguese}\\ encoders: Albertina-900M, -100M\\ train / dev: InferBR\\ lexicon: PT-LKB, Wiktionary\textsubscript{PT}};
 \node[setting, anchor=north west] (xl) at ($(pt.south west)+(0,-0.22)$) {%
-  \textbf{Cross-lingual} (two directions)\\ encoders: XLM-R-large, -base\\ train / dev: SICK \emph{or} InferBR\\ lexicon: union of EN and PT};
+  \textbf{Cross-lingual} (two directions)\\ encoders: XLM-R-large, -base\\ train / dev: SICK-EN \emph{or} InferBR\\ lexicon: union of EN and PT};
 
 % =====================================================================
 % (b) Systems
@@ -110,7 +110,7 @@
   }%
 }
 \node[font=\tiny\itshape, text=black!60, anchor=west] at (\dx+0.05,5.4) {English};
-\trow{5.0}{SICK}{i}{-}{h}
+\trow{5.0}{SICK-EN}{i}{-}{h}
 \trow{4.56}{AX-b}{o}{-}{o}
 \trow{4.12}{Breaking NLI}{o}{-}{o}
 \trow{3.68}{ConjNLI}{o}{-}{o}
@@ -127,7 +127,7 @@
   \tikz\node[circle, draw=black, inner sep=0pt, minimum size=1.6mm, path picture={\fill[black]
   (path picture bounding box.south west) rectangle (path picture bounding box.north);}]{};
   in-distribution for one direction only\\
-  $^{\ddagger}$SICK-trained models: 1{,}578 clean pairs};
+  $^{\ddagger}$SICK-EN-trained models: 1{,}578 clean pairs};
 
 \draw[flow] (best.east) -- (best.east -| 14.63,0);
 

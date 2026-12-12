@@ -38,7 +38,7 @@ MIN_SEEDS = 1  # partial seed sets are reported, with their n in the row label
 PROVENANCE = ROOT / "data" / "raw" / "challenge" / "assin2_test_sick_provenance.json"
 
 # (key, header, metric); key "assin2_clean" is computed from predictions.
-EN_TESTS = [("sick_test", "SICK", "binary/mcc"), ("axb", "AX-b", "binary/mcc"),
+EN_TESTS = [("sick_test", "SICK-EN", "binary/mcc"), ("axb", "AX-b", "binary/mcc"),
             ("breaking_nli", "Break.", "binary/mcc"), ("conjnli_dev", "Conj.", "binary/mcc"),
             ("fracas_en", "FraCaS", "binary/mcc")]
 PT_TESTS = [("inferbr_test", "InferBR", "binary/mcc"), ("assin_test", "ASSIN", "binary/mcc"),
@@ -573,10 +573,10 @@ LEXICON_SOURCES = [
 
 # Group headers: (left label, English-half model, Portuguese-half model). Monolingual = trained and tested
 # in the same language; cross-lingual = zero-shot, trained in the other language.
-MONO_L = ("Monolingual", "RoBERTa-large, trained on SICK", "Albertina-900M, trained on InferBR")
-XL_L = ("Cross-lingual", "XLM-R-large, trained on InferBR (PT)", "XLM-R-large, trained on SICK (EN)")
-MONO_B = ("", "RoBERTa-base, trained on SICK", "Albertina-100M, trained on InferBR")
-XL_B = ("", "XLM-R-base, trained on InferBR (PT)", "XLM-R-base, trained on SICK (EN)")
+MONO_L = ("Monolingual", "RoBERTa-large, trained on SICK-EN", "Albertina-900M, trained on InferBR")
+XL_L = ("Cross-lingual", "XLM-R-large, trained on InferBR (PT)", "XLM-R-large, trained on SICK-EN")
+MONO_B = ("", "RoBERTa-base, trained on SICK-EN", "Albertina-100M, trained on InferBR")
+XL_B = ("", "XLM-R-base, trained on InferBR (PT)", "XLM-R-base, trained on SICK-EN")
 
 # Base-size encoders (all main systems): roberta-base and Albertina 100M from experiment 0014,
 # XLM-R-base from experiment 0011. Same layout as the large groups.
