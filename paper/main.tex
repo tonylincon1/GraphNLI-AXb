@@ -57,7 +57,9 @@ base-size encoders. \model{} matches the \cls{} baseline in distribution and
 improves on it out of distribution, by up to 8.6 MCC points with large encoders and 12.6 with base-size
 ones, and outperforms three knowledge-graph baselines in English and, with base-size encoders, in
 Portuguese. Ablations locate the English gain in coverage and the logical aggregation, while in Portuguese
-no single component alone accounts for it.
+no single component alone accounts for it. Grounding the decision in explicit word-level checks thus makes
+NLI models more robust out of distribution, at a cost of about 2M parameters, while keeping each
+prediction open to inspection.
 \end{abstract}
 
 \input{sections/introduction}
