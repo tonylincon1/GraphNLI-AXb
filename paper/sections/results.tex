@@ -19,13 +19,17 @@
 \subsection{Main results}
 \label{sec:main-results}
 
-\Cref{tab:main} reports the main results. In English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
+\Cref{tab:main} reports the main results. With large encoders, in English, \model{} matches \cls{} on SICK (85.9 \emph{vs.}
 86.0), ties it on Breaking NLI and improves AX-b (+4.9), ConjNLI (+5.9) and FraCaS (+8.6, all $p<0.05$).
 The knowledge-graph baselines fall below \cls{} out of distribution, and \model{} outperforms all three
 on AX-b and ConjNLI by 9.7 to 21.1 points. In Portuguese, \model{} matches \cls{} on InferBR (95.1
 \emph{vs.} 94.7) and improves ASSIN~2 and SICK-BR (+2.3 each, $p<0.05$) and ASSIN (+3.0, n.s.), with
 about half the seed standard deviation. Here the knowledge-graph baselines are competitive: K-BERT is 0.7
-to 1.5 points above \model{} on ASSIN, ASSIN~2 and SICK-BR, and KGAnet and KGNLI are within 1.8 points.
+to 1.5 points above \model{} on ASSIN, ASSIN~2 and SICK-BR, and KGAnet and KGNLI are within 1.8 points.\footnote{Pooled over seeds and test sets, \model{} and \cls{} take
+different binary decisions on 7.2\% of the English and 7.4\% of the Portuguese test pairs, and \model{} is
+right on 52.4\% and 59.8\% of these. On AX-b, ConjNLI and FraCaS it is right on 57.2\% to 65.3\%.
+With base-size encoders, the decisions differ on 10.6\% and 10.1\% of the pairs, and \model{} is right
+on 56.8\% and 54.8\% of them.}
 
 Cross-lingual transfer is mixed. From English to Portuguese, \model{} is below \cls{} on InferBR
 ($-3.3$) and ASSIN ($-4.1$, both $p<0.05$) and tied on ASSIN~2 and SICK-BR, while the knowledge-graph
