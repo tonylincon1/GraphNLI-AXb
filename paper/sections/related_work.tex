@@ -8,9 +8,12 @@ the evaluation and Portuguese resources we build on.
 \subsection{External knowledge in NLI}
 \label{sec:rw-knowledge}
 
-KIM~\citep{chen2018neural} feeds WordNet relations as pairwise features into ESIM, and
-\citet{glockner2018breaking} showed that models trained on SNLI fail on pairs that differ by a single
-lexical substitution. With pretrained Transformers, K-BERT \citep{liu2020kbert} appends knowledge-graph
+Early work added lexical knowledge to recurrent NLI models. The Knowledge-based Inference Model
+(KIM)~\citep{chen2018neural} feeds WordNet relations between premise and hypothesis words, such as
+synonymy, antonymy and hypernymy, as pairwise features into the Enhanced Sequential Inference Model
+(ESIM)~\citep{chen2017enhanced}. \citet{glockner2018breaking} showed that models trained on the Stanford
+NLI corpus (SNLI)~\citep{bowman2015large} fail on pairs that differ by a single lexical substitution,
+such as a word replaced by its antonym or by a co-hyponym. With pretrained Transformers, K-BERT \citep{liu2020kbert} appends knowledge-graph
 triples to the input, KnowBert~\citep{peters2019knowledge} and ERNIE~\citep{zhang2019ernie} link
 mentions to entity embeddings, and graph-based models encode a retrieved subgraph with a graph neural
 network \citep{kapanipathi2020infusing}, as in KGAnet~\citep{song2020kganet} and KGNLI~\citep{wang2020knowledge}.
@@ -26,7 +29,7 @@ states, and the word-level evidence is combined by explicit logical rules.
 \label{sec:rw-atomic}
 
 Alignment is a classic ingredient of NLI, from phrase-based aligners \citep{maccartney2008phrase} to the
-soft attention of decomposable attention \citep{parikh2016decomposable} and ESIM~\citep{chen2017enhanced},
+soft attention of decomposable attention \citep{parikh2016decomposable} and ESIM,
 whose matching features we reuse in \cref{eq:update}. Natural logic \citep{maccartney2009extended,angeli2014naturalli,feng2020exploring,feng2022neuro}
 composes lexical relations along an alignment with the monotonicity of the context, but depends on
 aligners and polarity parsers mostly available for English.
@@ -44,14 +47,14 @@ sentence-level classifier instead of replacing it.
 \label{sec:rw-portuguese}
 
 NLI models exploit annotation artifacts and lexical overlap
-\citep{gururangan2018annotation,mccoy2019right}, so we also evaluate on diagnostic sets such as AX-b
-\citep{wang2018glue,wang2019superglue}. MED~\citep{yanaka2019can} shows that fine-tuned models fail on
-downward monotonicity.
+\citep{gururangan2018annotation,mccoy2019right}, so we also evaluate out of distribution, on the AX-b diagnostic
+\citep{wang2018glue,wang2019superglue}, Breaking NLI, ConjNLI~\citep{saha2020conjnli} and
+FraCaS~\citep{cooper1996fracas}.
 
 Portuguese NLI relies on ASSIN \citep{fonseca2016assin}, SICK-BR~\citep{real2018sickbr}, ASSIN~2
 \citep{real2020assin2} and InferBR \citep{bencke2024inferbr}, our main benchmark. We use the Albertina
 encoders \citep{rodrigues2023albertina,santos2024fostering} and, for transfer between the two languages,
-XLM-R~\citep{conneau2020unsupervised}. XNLI \citep{conneau2018xnli} does not include Portuguese.
+XLM-R~\citep{conneau2020unsupervised}.
 PT-LKB \citep{goncalooliveira2018survey} merges the relations of ten Portuguese lexical resources and
 follows the Onto.PT project, an automatically built Portuguese wordnet \citep{goncalooliveira2014ontopt}.
 In Transformer-based Portuguese NLI, such relations have entered only as extra features: synonym and
